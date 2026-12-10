@@ -10,13 +10,16 @@ Notes: Matplotlib is optional; comments in ENGLISH; emojis sparingly.
 from __future__ import annotations
 
 import tkinter as tk
+from collections.abc import Callable, Mapping
+from datetime import date
 from pathlib import Path
 from tkinter import filedialog, ttk
-from typing import Any, Callable, Mapping
+from typing import Any
 
 from .analytics import DashboardStats
 from .charts import CHART_VIEWS, create_dashboard_figure, normalize_chart_view, save_dashboard_chart
 from .config import AppSettings
+from .daily_view import DayChart, TodayStrip, daily_series
 from .i18n import direction_for, normalize_language, tr
 from .models import HealthEntry
 
@@ -46,6 +49,8 @@ class DashboardPanel(ttk.Frame):
         palette_provider: PaletteProvider,
         status_callback: StatusCallback,
         error_callback: ErrorCallback,
+        *,
+        open_today: Callable[[], None],
     ) -> None:
         super().__init__(master, style="Panel.TFrame", padding=12)
         self.settings = settings
@@ -54,17 +59,16 @@ class DashboardPanel(ttk.Frame):
         self._error_callback = error_callback
         self._entries: list[HealthEntry] = []
         self._stats = DashboardStats.empty()
-        self._chart_canvas: Any = None
-        self._toolbar: Any = None
+        self._open_today = open_today
+        self._details = False
         self._chart_image: Any = None
         self.language = normalize_language(settings.language)
         self._rtl = direction_for(self.language) == "rtl"
         self._chart_labels = {key: tr(self.language, f"chart_view_{key}") for key in CHART_VIEWS}
 
+        self._daily_label = tr(self.language, "daily_rhythm")
         self.range_var = tk.StringVar(value=str(settings.chart_days))
-        self.view_var = tk.StringVar(
-            value=self._chart_labels.get(settings.chart_view, self._chart_labels["command_center"])
-        )
+        self.view_var = tk.StringVar(value=self._default_view())
         self.metric_vars = {
             key: tk.StringVar(value="—")
             for key in (
@@ -86,55 +90,100 @@ class DashboardPanel(ttk.Frame):
         self.latest_var = tk.StringVar(value=tr(self.language, "no_latest_record"))
         self._build()
 
-    def _build(self) -> None:
-        start_side = "right" if self._rtl else "left"
-        end_side = "left" if self._rtl else "right"
-        anchor = "e" if self._rtl else "w"
-        justify = "right" if self._rtl else "left"
-        controls = ttk.Frame(self, style="Panel.TFrame")
-        controls.pack(fill="x", pady=(0, 10))
-        ttk.Label(controls, text=tr(self.language, "analytics_view"), style="Panel.TLabel").pack(
-            side=start_side
-        )
-        view = ttk.Combobox(
-            controls,
-            textvariable=self.view_var,
-            values=tuple(self._chart_labels.values()),
-            state="readonly",
-            width=18,
-            justify="right" if self._rtl else "left",
-        )
-        view.pack(side=start_side, padx=7)
-        ttk.Label(controls, text=tr(self.language, "calendar_range"), style="Panel.TLabel").pack(
-            side=start_side, padx=(9, 0)
-        )
-        range_box = ttk.Combobox(
-            controls,
-            textvariable=self.range_var,
-            values=("7", "14", "30", "60", "90", "180", "365"),
-            state="readonly",
-            width=7,
-            justify="right" if self._rtl else "left",
-        )
-        range_box.pack(side=start_side, padx=7)
-        ttk.Label(controls, text=tr(self.language, "days"), style="Panel.TLabel").pack(side=start_side)
-        ttk.Button(
-            controls,
-            text=tr(self.language, "refresh_charts"),
-            style="Accent.TButton",
-            command=self.refresh_chart,
-        ).pack(side=end_side)
-        ttk.Button(controls, text=tr(self.language, "export_png"), command=self.export_png).pack(
-            side=end_side, padx=8
-        )
-        view.bind("<<ComboboxSelected>>", lambda _event: self.refresh_chart())
-        range_box.bind("<<ComboboxSelected>>", lambda _event: self.refresh_chart())
+    def _default_view(self) -> str:
+        if self.settings.chart_view == "command_center":
+            return self._daily_label
+        return self._chart_labels[self.settings.chart_view]
 
-        cards = ttk.Frame(self, style="Panel.TFrame")
-        cards.pack(fill="x", pady=(0, 10))
-        for column in range(5):
-            cards.columnconfigure(column, weight=1)
-        specs = [
+    def _build(self) -> None:
+        start = "right" if self._rtl else "left"
+        end = "left" if self._rtl else "right"
+        anchor = "e" if self._rtl else "w"
+        self.today = TodayStrip(self, self.language, self._open_today)
+        self.today.pack(fill="x")
+        controls = ttk.Frame(self, style="Panel.TFrame")
+        controls.pack(fill="x", pady=(10, 8))
+        for label, variable, options, width in (
+            ("analytics_view", self.view_var, (self._daily_label, *self._chart_labels.values()), 26),
+            ("calendar_range", self.range_var, ("7", "14", "30", "60", "90", "180", "365"), 7),
+        ):
+            field = ttk.Frame(controls, style="Panel.TFrame")
+            field.pack(side=start, padx=5)
+            caption = tr(self.language, label)
+            if label == "calendar_range":
+                caption += f" ({tr(self.language, 'days')})"
+            ttk.Label(field, text=caption, style="Subtitle.TLabel").pack(anchor=anchor)
+            combo = ttk.Combobox(
+                field,
+                textvariable=variable,
+                values=options,
+                state="readonly",
+                width=width,
+                justify=start,
+                font=("Segoe UI", -12),
+            )
+            combo.pack(fill="x", pady=(2, 0))
+            combo.bind("<<ComboboxSelected>>", lambda _event: self._show_chart())
+        ttk.Button(controls, text=tr(self.language, "export_report_png"), command=self.export_png).pack(
+            side=end, padx=5, anchor="s"
+        )
+        ttk.Button(controls, text=tr(self.language, "refresh_charts"), command=self._show_chart).pack(
+            side=end, padx=3, anchor="s"
+        )
+
+        self.content = ttk.Frame(self, style="Panel.TFrame")
+        self.content.pack(fill="both", expand=True)
+        self.content.columnconfigure(0, weight=1)
+        self.content.rowconfigure(0, weight=1)
+        self.day_chart = DayChart(self.content, self.language)
+        # A place-managed image contributes no requested size. A 1×1 frame can
+        # remain unmapped after grid_remove on Tk 8.6 until the next resize.
+        self.chart_host = ttk.Frame(self.content, style="Panel.TFrame", width=32, height=32)
+        self.chart_host.bind("<Configure>", self._schedule_fit)
+        self.chart_host.bind("<Map>", self._schedule_fit)
+        self._report: Any = None
+        self._resize_id: str | None = None
+        self._preview = tk.Label(self.chart_host, borderwidth=0, highlightthickness=0)
+        self._preview.place(relwidth=1, relheight=1)
+        self.details = ttk.Frame(self.content, style="Panel.TFrame")
+        self._build_details()
+
+        summary = ttk.Frame(self, style="Card.TFrame", padding=(10, 9))
+        summary.pack(fill="x", pady=(8, 0))
+        self.range_metrics = {}
+        for i, (title, key) in enumerate(
+            (
+                ("metric_tracked_days", "tracked"),
+                ("metric_average_steps", "average_steps"),
+                ("metric_average_water", "average_water"),
+                ("metric_both_goals", "combined_goals"),
+            )
+        ):
+            col = 4 - i if self._rtl else i
+            summary.columnconfigure(col, weight=1, uniform="highlights")
+            ttk.Label(
+                summary, text=tr(self.language, title), style="CardTitle.TLabel", font=("Segoe UI", -12)
+            ).grid(row=0, column=col, sticky=anchor, padx=6)
+            self.range_metrics[key] = tk.StringVar()
+            ttk.Label(
+                summary,
+                textvariable=self.range_metrics[key],
+                style="CardValue.TLabel",
+                font=("Segoe UI", -17, "bold"),
+            ).grid(row=1, column=col, sticky=anchor, padx=6)
+        self.toggle = ttk.Button(summary, text=tr(self.language, "all_metrics"), command=self.toggle_metrics)
+        self.toggle.grid(row=0, column=0 if self._rtl else 4, rowspan=2, padx=4)
+
+    def _build_details(self) -> None:
+        anchor = "e" if self._rtl else "w"
+        side = "right" if self._rtl else "left"
+        info = ttk.Frame(self.details, style="Card.TFrame", padding=12)
+        info.pack(side=side, fill="both", expand=True, padx=4)
+        info.columnconfigure(0 if self._rtl else 1, weight=1)
+        ttk.Label(info, text=tr(self.language, "history_title"), style="CardValue.TLabel").grid(
+            row=0, column=0, columnspan=2, sticky=anchor, pady=(0, 5)
+        )
+        specs = (
             ("metric_consistency", "momentum"),
             ("metric_tracked_days", "tracked"),
             ("metric_coverage_30", "coverage"),
@@ -145,94 +194,79 @@ class DashboardPanel(ttk.Frame):
             ("metric_current_longest", "streak"),
             ("metric_best_day", "best_day"),
             ("metric_recent_trend", "trend"),
-        ]
-        for index, (label_key, key) in enumerate(specs):
-            column = 4 - (index % 5) if self._rtl else index % 5
-            card = ttk.Frame(cards, style="Card.TFrame", padding=(13, 10))
-            card.grid(row=index // 5, column=column, sticky="nsew", padx=4, pady=4)
-            ttk.Label(card, text=tr(self.language, label_key).upper(), style="CardTitle.TLabel").pack(
-                anchor=anchor
-            )
-            ttk.Label(card, textvariable=self.metric_vars[key], style="CardValue.TLabel").pack(
-                anchor=anchor, pady=(4, 0)
-            )
-
-        self.content_pane = ttk.Panedwindow(self, orient="horizontal")
-        self.content_pane.pack(fill="both", expand=True)
-        # Both panes must be direct children of the Panedwindow. Keeping the
-        # analytics canvas wide preserves the exported dashboard's 1.74:1
-        # visual ratio while the signal rail remains readable beside it.
-        chart_shell = ttk.Frame(self.content_pane, style="Card.TFrame", padding=6, width=1040)
-        insights_shell = ttk.Frame(self.content_pane, style="Card.TFrame", padding=15, width=270)
-        self.content_pane.add(chart_shell, weight=5)
-        self.content_pane.add(insights_shell, weight=1)
-
-        self.chart_host = ttk.Frame(chart_shell, style="Card.TFrame")
-        self.chart_host.pack(fill="both", expand=True)
-        self.toolbar_host = ttk.Frame(chart_shell, style="Card.TFrame")
-        self.toolbar_host.pack(fill="x")
-
-        ttk.Label(insights_shell, text=tr(self.language, "signal_summary"), style="CardValue.TLabel").pack(
+        )
+        for row, (title, key) in enumerate(specs, 1):
+            info.rowconfigure(row, weight=1)
+            ttk.Label(
+                info, text=tr(self.language, title), style="CardTitle.TLabel", font=("Segoe UI", -12)
+            ).grid(row=row, column=int(self._rtl), sticky=anchor)
+            ttk.Label(
+                info,
+                textvariable=self.metric_vars[key],
+                style="CardValue.TLabel",
+                font=("Segoe UI", -13, "bold"),
+            ).grid(row=row, column=int(not self._rtl), sticky="w" if self._rtl else "e", padx=4)
+        notes = ttk.Frame(self.details, style="Card.TFrame", padding=12)
+        notes.pack(side=side, fill="both", expand=True, padx=4)
+        ttk.Label(notes, text=tr(self.language, "signal_summary"), style="CardValue.TLabel").pack(
             anchor=anchor
         )
-        ttk.Label(
-            insights_shell,
-            text=tr(self.language, "signal_summary_body"),
-            style="CardTitle.TLabel",
-            wraplength=225,
-            justify=justify,
-        ).pack(anchor=anchor, pady=(5, 12))
-        ttk.Label(
-            insights_shell,
-            textvariable=self.latest_var,
-            style="Panel.TLabel",
-            wraplength=225,
-            justify=justify,
-        ).pack(anchor=anchor)
-
+        for name, variable in (
+            ("step_progress", self.step_goal_var),
+            ("water_progress", self.water_goal_var),
+            ("both_progress", self.both_goal_var),
+        ):
+            line = ttk.Frame(notes, style="Card.TFrame")
+            line.pack(fill="x", pady=2)
+            ttk.Label(line, textvariable=variable, style="CardTitle.TLabel", font=("Segoe UI", -12)).pack(
+                side=side
+            )
+            meter = ttk.Progressbar(line, maximum=100, length=75)
+            meter.pack(side=side, fill="x", expand=True, padx=10)
+            setattr(self, name, meter)
+        scroll = ttk.Scrollbar(notes)
+        scroll.pack(side="left" if self._rtl else "right", fill="y", pady=(6, 0))
         self.insight_text = tk.Text(
-            insights_shell,
-            height=11,
-            width=34,
+            notes,
+            height=1,
+            width=35,
             wrap="word",
             relief="flat",
             borderwidth=0,
-            highlightthickness=0,
-            padx=2,
-            pady=10,
-            font=("Segoe UI", 9),
+            highlightthickness=1,
+            padx=5,
+            pady=5,
+            font=("Segoe UI", -13),
             state="disabled",
+            takefocus=1,
+            yscrollcommand=scroll.set,
         )
-        self.insight_text.pack(fill="both", expand=True)
-
-        ttk.Separator(insights_shell).pack(fill="x", pady=8)
-        for variable in (self.step_goal_var, self.water_goal_var, self.both_goal_var):
-            ttk.Label(insights_shell, textvariable=variable, style="CardTitle.TLabel").pack(
-                anchor=anchor, pady=2
-            )
-        self.step_progress = ttk.Progressbar(insights_shell, maximum=100)
-        self.step_progress.pack(fill="x", pady=(2, 7))
-        self.water_progress = ttk.Progressbar(insights_shell, maximum=100)
-        self.water_progress.pack(fill="x", pady=(2, 7))
-        self.both_progress = ttk.Progressbar(insights_shell, maximum=100)
-        self.both_progress.pack(fill="x", pady=(2, 0))
+        self.insight_text.pack(fill="both", expand=True, pady=(6, 0))
+        scroll.configure(command=self.insight_text.yview)
         self._apply_text_palette()
 
-    def finalize_layout(self) -> None:
-        """Set a stable analytics/insight split after Tk has mapped the window.
-
-        Returns:
-            None.
-
-        Example:
-            >>> panel.finalize_layout()  # doctest: +SKIP
-        """
-        self.update_idletasks()
-        width = self.content_pane.winfo_width()
-        if width > 400:
-            self.content_pane.sashpos(0, int(width * 0.82))
-            self.update_idletasks()
+    def _show_chart(self) -> None:
+        self._details = False
         self.refresh_chart()
+
+    def toggle_metrics(self) -> None:
+        """Switch in place without resizing or hiding any chart controls."""
+        self._details = not self._details
+        self._select_content()
+
+    def _select_content(self) -> None:
+        self.toggle.configure(text=tr(self.language, "back_chart" if self._details else "all_metrics"))
+        selected = self.day_chart if self.view_var.get() == self._daily_label else self.chart_host
+        for frame in (self.details, self.day_chart, self.chart_host):
+            if frame is (self.details if self._details else selected):
+                frame.grid(row=0, column=0, sticky="nsew")
+            else:
+                frame.grid_remove()
+
+    def finalize_layout(self) -> None:
+        """Fit the existing chart to its actual, mapped viewport."""
+        self.update_idletasks()
+        self._fit_report()
 
     def refresh(
         self,
@@ -255,84 +289,85 @@ class DashboardPanel(ttk.Frame):
         """
         self._entries = list(entries)
         self._stats = stats
+        if settings.chart_days != self.settings.chart_days:
+            self.range_var.set(str(settings.chart_days))
+        previous_view = self.settings.chart_view
         self.settings = settings
-        self.range_var.set(str(settings.chart_days))
-        self.view_var.set(self._chart_labels.get(settings.chart_view, self._chart_labels["command_center"]))
+        if previous_view != settings.chart_view:
+            self.view_var.set(self._default_view())
         self._update_metrics()
         self._update_insights()
         self._apply_text_palette()
         self.refresh_chart()
 
     def refresh_chart(self) -> None:
-        """Recreate the selected chart view from the current local records.
-
-        Returns:
-            None.
-
-        Example:
-            >>> panel.refresh_chart()  # doctest: +SKIP
-        """
+        """Refresh the daily view, or render a full analytics report on demand."""
+        days = int(self.range_var.get())
+        rows = daily_series(self._entries, days, date.today())
+        palette = self._palette_provider()
+        self.today.update_today(rows[-1], self.settings, palette)
+        tracked = [row for row in rows if row["tracked"]]
+        count = len(tracked)
+        both = sum(
+            row["steps"] >= self.settings.step_goal and row["water_l"] >= self.settings.water_goal_l
+            for row in tracked
+        )
+        self.range_metrics["tracked"].set(f"{count} / {days}")
+        self.range_metrics["average_steps"].set(
+            f"{sum(row['steps'] for row in tracked) / count:,.0f}" if count else "—"
+        )
+        self.range_metrics["average_water"].set(
+            f"{sum(row['water_l'] for row in tracked) / count:.2f} L" if count else "—"
+        )
+        self.range_metrics["combined_goals"].set(self._days(both) if count else "—")
+        self.day_chart.set_data(rows, self.settings, palette, bool(self._entries))
+        self._select_content()
+        if self.view_var.get() == self._daily_label:
+            return
         try:
             from io import BytesIO
 
-            from PIL import Image, ImageTk
+            from PIL import Image
 
-            days = int(self.range_var.get())
-            view = self._selected_view_id()
-            self.chart_host.update_idletasks()
-            pane_width = max(1, self.content_pane.winfo_width())
-            pane_height = max(1, self.content_pane.winfo_height())
-            host_width = max(720, self.chart_host.winfo_width(), int(pane_width * 0.80))
-            host_height = max(410, self.chart_host.winfo_height(), pane_height - 48)
-
-            # Render through the non-interactive Agg path and display one exact
-            # raster preview. This stays crisp, theme-aware, and avoids TkAgg
-            # buffer tiling on high-DPI Windows configurations.
+            # Fit the complete report at its designed aspect ratio. Enlarging a
+            # fixed minimum-size widget cropped the axes on laptop screens.
             figure = create_dashboard_figure(
                 self._entries,
                 self.settings,
                 days=days,
                 theme=self.settings.theme,
-                view=view,
-                figure_size=(host_width / 100.0, host_height / 100.0),
+                view=self._selected_view_id(),
             )
-            buffer = BytesIO()
-            figure.savefig(
-                buffer,
-                format="png",
-                dpi=100,
-                facecolor=figure.get_facecolor(),
-                edgecolor="none",
-            )
-            buffer.seek(0)
-            image = Image.open(buffer).convert("RGB")
-            if image.size != (host_width, host_height):
-                image = image.resize((host_width, host_height), Image.Resampling.LANCZOS)
-
-            for child in self.chart_host.winfo_children():
-                child.destroy()
-            for child in self.toolbar_host.winfo_children():
-                child.destroy()
-
-            self._chart_image = ImageTk.PhotoImage(image)
-            preview = tk.Label(
-                self.chart_host,
-                image=self._chart_image,
-                background=self._palette_provider()["bg"],
-                borderwidth=0,
-                highlightthickness=0,
-            )
-            preview.pack(fill="both", expand=True)
-            ttk.Label(
-                self.toolbar_host,
-                text=tr(self.language, "local_chart_preview"),
-                style="CardTitle.TLabel",
-                anchor="center",
-            ).pack(fill="x", pady=(4, 0))
+            with BytesIO() as buffer:
+                figure.savefig(buffer, format="png", dpi=110, facecolor=figure.get_facecolor())
+                buffer.seek(0)
+                self._report = Image.open(buffer).convert("RGB")
             figure.clear()
-            buffer.close()
+            self._fit_report()
         except (ImportError, ValueError, tk.TclError) as exc:
+            self._report = None
+            self._preview.configure(image="", text=tr(self.language, "dashboard_chart_error"))
             self._error_callback(tr(self.language, "dashboard_chart_error"), exc)
+
+    def _schedule_fit(self, _event: tk.Event) -> None:
+        if self._resize_id:
+            self.chart_host.after_cancel(self._resize_id)
+        self._resize_id = self.chart_host.after(90, self._fit_report)
+
+    def _fit_report(self) -> None:
+        if self._resize_id:
+            self.chart_host.after_cancel(self._resize_id)
+            self._resize_id = None
+        if self._report is None or not self.chart_host.winfo_ismapped():
+            return
+        from PIL import Image, ImageOps, ImageTk
+
+        size = self.chart_host.winfo_width(), self.chart_host.winfo_height()
+        if min(size) < 10:
+            return
+        image = ImageOps.contain(self._report, size, method=Image.Resampling.LANCZOS)
+        self._chart_image = ImageTk.PhotoImage(image, master=self)
+        self._preview.configure(image=self._chart_image, background=self._palette_provider()["panel"])
 
     def export_png(self) -> None:
         """Export the selected view and range as a high-resolution PNG.
@@ -391,10 +426,17 @@ class DashboardPanel(ttk.Frame):
     def _selected_view_id(self) -> str:
         """Resolve a localized chart label to its stable storage identifier."""
         selected = self.view_var.get()
+        if selected == self._daily_label:
+            return "command_center"
         for key, label in self._chart_labels.items():
             if selected == label:
                 return key
         return normalize_chart_view(selected)
+
+    def _days(self, count: int) -> str:
+        if count == 1:
+            return tr(self.language, "single_day")
+        return tr(self.language, "day_count", count=count)
 
     def _update_metrics(self) -> None:
         stats = self._stats
@@ -414,12 +456,16 @@ class DashboardPanel(ttk.Frame):
         self.metric_vars["total_steps"].set(f"{stats.total_steps:,}")
         self.metric_vars["average_steps"].set(f"{stats.average_steps:,}")
         self.metric_vars["average_water"].set(f"{stats.average_water_l:.2f} L")
-        self.metric_vars["combined_goals"].set(tr(self.language, "day_count", count=stats.perfect_goal_days))
+        self.metric_vars["combined_goals"].set(self._days(stats.perfect_goal_days))
         self.metric_vars["streak"].set(f"{stats.current_streak_days} / {stats.longest_tracking_streak_days}")
         self.metric_vars["best_day"].set(
             "—" if stats.best_date is None else f"{stats.best_steps:,} · {stats.best_date[5:]}"
         )
         self.metric_vars["trend"].set(trend)
+        if not stats.entry_count:
+            for key, var in self.metric_vars.items():
+                if key != "tracked":
+                    var.set("—")
         latest = max(self._entries, key=lambda item: item.entry_date) if self._entries else None
         latest_line = (
             tr(self.language, "no_latest_record")
@@ -480,6 +526,8 @@ class DashboardPanel(ttk.Frame):
         self.insight_text.configure(state="normal")
         self.insight_text.delete("1.0", "end")
         self.insight_text.tag_configure("body", justify="right" if self._rtl else "left")
+        self.insight_text.insert("end", tr(self.language, "signal_summary_body") + "\n\n", "body")
+        self.insight_text.insert("end", self.latest_var.get() + "\n\n", "body")
         for index, line in enumerate(lines, start=1):
             self.insight_text.insert("end", f"{index}. {line}\n\n", "body")
         self.insight_text.configure(state="disabled")
@@ -552,6 +600,8 @@ class DashboardPanel(ttk.Frame):
             background=palette["panel_alt"],
             foreground=palette["text"],
             insertbackground=palette["text"],
+            highlightbackground=palette["panel_alt"],
+            highlightcolor=palette["accent"],
             selectbackground=palette["accent_alt"],
             selectforeground="#ffffff",
         )
