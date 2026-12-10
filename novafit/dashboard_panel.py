@@ -349,15 +349,22 @@ class DashboardPanel(ttk.Frame):
             self._preview.configure(image="", text=tr(self.language, "dashboard_chart_error"))
             self._error_callback(tr(self.language, "dashboard_chart_error"), exc)
 
-    def _schedule_fit(self, _event: tk.Event) -> None:
-        if self._resize_id:
-            self.chart_host.after_cancel(self._resize_id)
-        self._resize_id = self.chart_host.after(90, self._fit_report)
-
-    def _fit_report(self) -> None:
+    def _cancel_resize(self) -> None:
         if self._resize_id:
             self.chart_host.after_cancel(self._resize_id)
             self._resize_id = None
+
+    def destroy(self) -> None:
+        """Release the Tcl timer before a profile or language change removes its host."""
+        self._cancel_resize()
+        super().destroy()
+
+    def _schedule_fit(self, _event: tk.Event) -> None:
+        self._cancel_resize()
+        self._resize_id = self.chart_host.after(90, self._fit_report)
+
+    def _fit_report(self) -> None:
+        self._cancel_resize()
         if self._report is None or not self.chart_host.winfo_ismapped():
             return
         from PIL import Image, ImageOps, ImageTk
