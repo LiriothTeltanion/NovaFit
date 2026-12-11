@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/novafit-ultimate-gui.png" />
-  <img src="./assets/novafit-ultimate-banner-animated.svg" width="100%" alt="NovaFit Ultimate 4.2 animated wellness intelligence banner" />
-</picture>
+<img src="./assets/readme/circuit-cover.webp" width="640" alt="A circuit illustration for the local wellness studio"><br>
+  <strong>NovaFit · A local Windows journal for steps, hydration, mood and training.</strong><br>
+  <sub>Concept artwork generated for this project.</sub>
 
 # NovaFit Ultimate 4.2 💙
 
@@ -749,3 +748,20 @@ MIT License. See [LICENSE](LICENSE).
 **NovaFit Ultimate 4.2 · Wellness Intelligence Studio · 2026-07-16**
 
 </div>
+
+<details>
+<summary>Previous project artwork</summary>
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/novafit-ultimate-gui.png" />
+  <img src="./assets/novafit-ultimate-banner-animated.svg" width="100%" alt="NovaFit Ultimate 4.2 animated wellness intelligence banner" />
+</picture>
+
+</details>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/kc-lt-signature-v3b-on-dark.svg">
+    <img src="./assets/readme/kc-lt-signature-v3b-on-light.svg" width="160" alt="Kevin Cusnir / Lirioth Teltanion signature">
+  </picture>
+</p>
