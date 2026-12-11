@@ -231,6 +231,10 @@ function applyLanguage(language, { persist = true } = {}) {
   const root = document.documentElement;
   root.lang = language;
   root.dir = language === "he" ? "rtl" : "ltr";
+  const portfolioRoutes = { en: "en/", es: "", he: "he/" };
+  document.querySelector("[data-creator-portfolio]")?.setAttribute(
+    "href", `https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/${portfolioRoutes[language]}`,
+  );
   document.title = getCopy("meta.title");
   document.querySelector('meta[name="description"]')?.setAttribute("content", getCopy("meta.description"));
 
