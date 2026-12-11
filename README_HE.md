@@ -1,11 +1,6 @@
 <div align="center" dir="rtl">
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/hebrew-rtl-command-center.png" />
-  <img src="./assets/novafit-ultimate-banner-animated.svg" width="100%" alt="NovaFit Ultimate 4.2" />
-</picture>
-
-# NovaFit Ultimate 4.2 💙
+# NovaFit Ultimate 4.3 💙
 
 ### מערכת מקומית לתיעוד, ניתוח ומוטיבציה · פרופילים מרובים · אנגלית/ספרדית/עברית · 12 ערכות נושא
 
@@ -19,6 +14,14 @@
 ---
 
 <div dir="rtl">
+
+## בחירת יום בתצוגת המחשב
+
+אפשר לבחור יום בעזרת העכבר או מקשי החצים, ולעבור לתחילת הטווח או לסופו בעזרת Home ו־End. בשני התרשימים מוצג אותו תאריך, ולכל מדד סולם משלו. יום ללא רישום מוצג כרווח. ערך אפס שהוזן נשאר גלוי.
+
+![צעדים ושתייה של פרופיל לדוגמה](./assets/daily-overview-he.png)
+
+_צילום מסך מגרסת הפיתוח 4.3 עם נתוני הדגמה. קובץ ההורדה ל־Windows שייך לגרסה שפורסמה._
 
 ## 🌌 מהי NovaFit?
 
@@ -206,6 +209,16 @@ python -m novafit.cli \
 
 MIT — ראו [LICENSE](LICENSE).
 
+<details>
+<summary>עיצוב קודם של גרסת המחשב · 4.2</summary>
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/hebrew-rtl-command-center.png" />
+  <img src="./assets/novafit-ultimate-banner-animated.svg" width="100%" alt="NovaFit Ultimate 4.2" />
+</picture>
+
 **NovaFit Ultimate 4.2 · Wellness Intelligence Studio · 2026-07-16**
+
+</details>
 
 </div>
