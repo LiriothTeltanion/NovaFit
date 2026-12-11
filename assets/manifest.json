@@ -1,7 +1,7 @@
 {
   "schema": "novafit-asset-manifest-v1",
-  "asset_count": 58,
-  "total_bytes": 27945959,
+  "asset_count": 61,
+  "total_bytes": 28017283,
   "assets": [
     {
       "path": "assets/analytics-command-center-animated.svg",
@@ -477,6 +477,48 @@
       "animated": true,
       "referenced_by": [],
       "status": "gallery",
+      "privacy": "public-demo"
+    },
+    {
+      "path": "assets/readme/circuit-cover.webp",
+      "bytes": 58138,
+      "sha256": "ff809ea13e5ae8c6a80d5ce7dd693a20c6cf4ecd4c8160a50d7110f3283bf3e9",
+      "media_type": "application/octet-stream",
+      "width": null,
+      "height": null,
+      "animated": false,
+      "referenced_by": [
+        "README.md"
+      ],
+      "status": "current",
+      "privacy": "public-demo"
+    },
+    {
+      "path": "assets/readme/kc-lt-signature-v3b-on-dark.svg",
+      "bytes": 6780,
+      "sha256": "8551abc6ab547e8ae58c10b8ff752a3d0baaf200f2ad31d62c2c3edf6acc1e1e",
+      "media_type": "image/svg+xml",
+      "width": 720,
+      "height": 260,
+      "animated": false,
+      "referenced_by": [
+        "README.md"
+      ],
+      "status": "current",
+      "privacy": "public-demo"
+    },
+    {
+      "path": "assets/readme/kc-lt-signature-v3b-on-light.svg",
+      "bytes": 6406,
+      "sha256": "91a4f1efdc0f08f29cf4e1f1baf2829f5244bc26c04b2347d652e9de999c5e6a",
+      "media_type": "image/svg+xml",
+      "width": 720,
+      "height": 260,
+      "animated": false,
+      "referenced_by": [
+        "README.md"
+      ],
+      "status": "current",
       "privacy": "public-demo"
     },
     {
