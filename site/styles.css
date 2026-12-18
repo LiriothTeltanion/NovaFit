@@ -2094,3 +2094,8 @@ img {
   .hero-console { break-inside: avoid; }
   * { box-shadow: none !important; }
 }
+
+/* Keep creator destinations separate from product help and release links. */
+.creator-credit { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 18px; margin-block-end: 18px; padding: 9px 16px; color: #e4eef0; background: #14242b; border-radius: 6px; font-size: .85rem; }
+.creator-credit a { display: inline-flex; align-items: center; min-block-size: 32px; color: #a9e7d6; text-decoration: underline; text-underline-offset: .2em; }
+.creator-credit a:focus-visible { outline: 2px solid #ffe49e; outline-offset: 3px; }
