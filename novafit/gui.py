@@ -12,12 +12,13 @@ from __future__ import annotations
 import logging
 import sqlite3
 import tkinter as tk
+from collections.abc import Callable
 from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import replace
 from datetime import date, timedelta
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
-from typing import Callable, TypeVar
+from typing import TypeVar
 
 from . import APP_NAME, __version__
 from .analytics import calculate_dashboard
@@ -34,7 +35,6 @@ from .config import (
 )
 from .dashboard_panel import DashboardPanel
 from .database import NovaFitDatabase
-from .icon_factory import IconFactory
 from .i18n import (
     direction_for,
     language_label,
@@ -42,6 +42,7 @@ from .i18n import (
     normalize_language,
     tr,
 )
+from .icon_factory import IconFactory
 from .io_utils import (
     ImportResult,
     export_csv,
@@ -64,7 +65,6 @@ from .themes import (
     theme_label,
     theme_labels,
 )
-from .ui_components import UltimateHeroCanvas
 from .weather import format_weather, get_weather
 
 LOGGER = logging.getLogger(__name__)
@@ -110,6 +110,8 @@ class NovaFitApp(tk.Tk):
         self.language_choice_var = tk.StringVar(value=language_label(self.settings.language))
         self.profile_choice_var = tk.StringVar()
         self._create_variables()
+        self._saved_form = self._entry_fields()
+        self._drafts: dict[int | None, tuple[str, ...]] = {}
         self.icon_factory = IconFactory(self)
         self._apply_window_icon()
         self._configure_style()
@@ -117,8 +119,6 @@ class NovaFitApp(tk.Tk):
         self._build_layout()
         self._bind_shortcuts()
         self.refresh_all()
-        self.after(350, self.dashboard_panel.finalize_layout)
-        self.after(700, self.dashboard_panel.finalize_layout)
         self.after_idle(self._animate_window_entry)
 
     @property
@@ -209,8 +209,8 @@ class NovaFitApp(tk.Tk):
             pass
         font_scale = max(0.9, min(1.25, self.settings.ui_scale))
         body = max(9, round(10 * font_scale))
-        small = max(8, round(8 * font_scale))
-        hero = max(19, round(24 * font_scale))
+        small = max(9, round(9 * font_scale))
+        hero = max(18, round(21 * font_scale))
         style.configure("TFrame", background=palette["bg"])
         style.configure("Panel.TFrame", background=palette["panel"])
         style.configure("Card.TFrame", background=palette["panel_alt"], relief="flat")
@@ -244,7 +244,7 @@ class NovaFitApp(tk.Tk):
             "Subtitle.TLabel",
             background=palette["panel"],
             foreground=palette["muted"],
-            font=("Segoe UI", body),
+            font=("Segoe UI", -12),
             anchor=anchor,
         )
         style.configure(
@@ -252,7 +252,11 @@ class NovaFitApp(tk.Tk):
             padding=(12, 8),
             background=palette["panel_alt"],
             foreground=palette["text"],
-            font=("Segoe UI", body, "bold"),
+            bordercolor=palette["border"],
+            lightcolor=palette["panel_alt"],
+            darkcolor=palette["panel_alt"],
+            focuscolor=palette["text"],
+            font=("Segoe UI", -12, "bold"),
         )
         style.map(
             "TButton",
@@ -262,6 +266,10 @@ class NovaFitApp(tk.Tk):
         style.configure(
             "Accent.TButton",
             background=palette["accent"],
+            bordercolor=palette["accent"],
+            lightcolor=palette["accent"],
+            darkcolor=palette["accent"],
+            focuscolor=on_accent,
             foreground=on_accent,
             padding=(14, 9),
         )
@@ -289,6 +297,10 @@ class NovaFitApp(tk.Tk):
             fieldbackground=palette["panel_alt"],
             foreground=palette["text"],
             arrowcolor=palette["accent"],
+            background=palette["panel_alt"],
+            bordercolor=palette["border"],
+            lightcolor=palette["panel_alt"],
+            darkcolor=palette["panel_alt"],
             padding=6,
         )
         style.map(
@@ -316,7 +328,15 @@ class NovaFitApp(tk.Tk):
             background=[("selected", palette["accent"])],
             foreground=[("selected", on_accent)],
         )
-        style.configure("Hidden.TNotebook", background=palette["bg"], borderwidth=0)
+        style.configure(
+            "Hidden.TNotebook",
+            background=palette["bg"],
+            borderwidth=0,
+            bordercolor=palette["bg"],
+            lightcolor=palette["bg"],
+            darkcolor=palette["bg"],
+        )
+        style.configure("TSeparator", background=palette["border"])
         style.configure("Hidden.TNotebook.Tab", padding=0, width=0, borderwidth=0)
         # The sidebar is the visible navigation. Removing the tab layout avoids
         # duplicate English tabs and keeps Hebrew/Spanish workspaces fully coherent.
@@ -334,14 +354,14 @@ class NovaFitApp(tk.Tk):
             "SidebarSubtitle.TLabel",
             background=palette["panel"],
             foreground=palette["muted"],
-            font=("Segoe UI", small),
+            font=("Segoe UI", -12),
             anchor=anchor,
         )
         style.configure(
             "SidebarMuted.TLabel",
             background=palette["panel_alt"],
             foreground=palette["muted"],
-            font=("Segoe UI", small),
+            font=("Segoe UI", -12),
             anchor=anchor,
         )
         style.configure(
@@ -349,9 +369,9 @@ class NovaFitApp(tk.Tk):
             background=palette["panel"],
             foreground=palette["muted"],
             anchor=anchor,
-            padding=(13, 10),
+            padding=(8, 9),
             borderwidth=0,
-            font=("Segoe UI", body, "bold"),
+            font=("Segoe UI", -13, "bold"),
         )
         style.map(
             "Nav.TButton",
@@ -363,9 +383,9 @@ class NovaFitApp(tk.Tk):
             background=palette["panel_alt"],
             foreground=palette["accent"],
             anchor=anchor,
-            padding=(13, 10),
+            padding=(8, 9),
             borderwidth=0,
-            font=("Segoe UI", body, "bold"),
+            font=("Segoe UI", -13, "bold"),
         )
         style.configure(
             "Horizontal.TProgressbar",
@@ -421,16 +441,13 @@ class NovaFitApp(tk.Tk):
         rtl = direction_for(self.language) == "rtl"
         root = ttk.Frame(self)
         root.pack(fill="both", expand=True)
-        topbar = ttk.Frame(root, style="Topbar.TFrame", padding=(20, 11))
+        topbar = ttk.Frame(root, style="Topbar.TFrame", padding=(17, 9))
         topbar.pack(fill="x")
-        title_block = ttk.Frame(topbar, style="Topbar.TFrame")
-        title_block.pack(side="right" if rtl else "left", fill="x", expand=True)
-        ttk.Label(title_block, text=self.t("app_title") + " 💙", style="Hero.TLabel").pack(
-            anchor="e" if rtl else "w"
+        self.brand = ttk.Label(
+            topbar, text=self.t("app_title"), style="Hero.TLabel", compound="right" if rtl else "left"
         )
-        ttk.Label(title_block, text=self.t("app_subtitle"), style="Subtitle.TLabel").pack(
-            anchor="e" if rtl else "w", pady=(2, 0)
-        )
+        self._refresh_brand()
+        self.brand.pack(side="right" if rtl else "left")
         selectors = ttk.Frame(topbar, style="Topbar.TFrame")
         selectors.pack(side="left" if rtl else "right")
         self._selector(
@@ -453,25 +470,13 @@ class NovaFitApp(tk.Tk):
             selectors, self.t("theme"), self.theme_choice_var, theme_labels(), self._theme_changed, width=17
         )
 
-        self.hero = UltimateHeroCanvas(
-            root,
-            self.palette,
-            reduced_motion=self.settings.reduce_motion,
-            profile_name=self.active_profile.display_name,
-            language=self.language,
-        )
-        self.hero.pack(fill="x", padx=18, pady=(3, 8))
-
         workspace = ttk.Frame(root)
         workspace.pack(fill="both", expand=True)
-        sidebar = ttk.Frame(workspace, style="Sidebar.TFrame", padding=(13, 14), width=246)
+        sidebar = ttk.Frame(
+            workspace, style="Sidebar.TFrame", padding=(10, 12), width=235 if self.language == "es" else 208
+        )
         sidebar.pack(side="right" if rtl else "left", fill="y")
         sidebar.pack_propagate(False)
-        ttk.Label(sidebar, text="NOVA / FIT 4", style="SidebarTitle.TLabel").pack(anchor="e" if rtl else "w")
-        ttk.Label(sidebar, text=f"ULTIMATE {__version__} · LOCAL-FIRST", style="SidebarSubtitle.TLabel").pack(
-            anchor="e" if rtl else "w", pady=(1, 14)
-        )
-
         self.nav_buttons: dict[str, ttk.Button] = {}
         navigation = (
             ("analytics", "dashboard", self.t("nav_dashboard")),
@@ -498,10 +503,9 @@ class NovaFitApp(tk.Tk):
             )
             button.pack(fill="x", pady=2)
             self.nav_buttons[key] = button
-        ttk.Separator(sidebar).pack(fill="x", pady=(15, 12))
         privacy = ttk.Frame(sidebar, style="SidebarCard.TFrame", padding=12)
-        privacy.pack(fill="x")
-        ttk.Label(privacy, text="🔒  " + self.t("privacy_title"), style="CardTitle.TLabel").pack(
+        privacy.pack(side="bottom", fill="x")
+        ttk.Label(privacy, text=self.t("privacy_title"), style="CardTitle.TLabel").pack(
             anchor="e" if rtl else "w"
         )
         ttk.Label(
@@ -509,19 +513,14 @@ class NovaFitApp(tk.Tk):
             text=self.t("privacy_body"),
             style="SidebarMuted.TLabel",
             justify="right" if rtl else "left",
-            wraplength=190,
+            wraplength=160,
         ).pack(anchor="e" if rtl else "w", pady=(7, 0))
-        ttk.Frame(sidebar, style="Sidebar.TFrame").pack(fill="both", expand=True)
-        ttk.Label(
-            sidebar,
-            text="Python · ttk · SQLite\nMatplotlib · Pillow · i18n\nProfiles · CLI · JSON/CSV",
-            style="SidebarSubtitle.TLabel",
-            justify="right" if rtl else "left",
-        ).pack(anchor="e" if rtl else "w", pady=(10, 0))
-
-        content = ttk.Frame(workspace, padding=(16, 4, 18, 10))
+        content = ttk.Frame(workspace, padding=(10, 8, 10, 8))
         content.pack(side="left" if rtl else "right", fill="both", expand=True)
         self.notebook = ttk.Notebook(content, style="Hidden.TNotebook")
+        ttk.Label(
+            content, textvariable=self.status_var, style="Subtitle.TLabel", anchor="e" if rtl else "w"
+        ).pack(side="bottom", fill="x", pady=(5, 0))
         self.notebook.pack(fill="both", expand=True)
         self.dashboard_tab = ttk.Frame(self.notebook, style="Panel.TFrame", padding=0)
         self.motivation_tab = ttk.Frame(self.notebook, style="Panel.TFrame", padding=0)
@@ -557,11 +556,12 @@ class NovaFitApp(tk.Tk):
         self._build_entries_tab()
         self._build_profiles_tab()
         self._build_tools_tab()
-        ttk.Label(
-            content, textvariable=self.status_var, style="Subtitle.TLabel", anchor="e" if rtl else "w"
-        ).pack(fill="x", pady=(7, 0))
         self.current_page = getattr(self, "current_page", "analytics")
         self._select_page(self.current_page if self.current_page in self.page_frames else "analytics")
+
+    def _refresh_brand(self) -> None:
+        self.brand_icon = self.icon_factory.get("app", self.palette, 38, state="active")
+        self.brand.configure(image=self.brand_icon)
 
     def _selector(
         self,
@@ -585,6 +585,7 @@ class NovaFitApp(tk.Tk):
             width=width,
             justify="right" if rtl else "left",
         )
+        combo.configure(font=("Segoe UI", -12))
         combo.pack()
         combo.bind("<<ComboboxSelected>>", callback, add="+")
 
@@ -609,8 +610,6 @@ class NovaFitApp(tk.Tk):
 
     def _update_motion_activity(self) -> None:
         """Run decorative motion only for the currently visible workspace."""
-        if hasattr(self, "hero"):
-            self.hero.set_active(True)
         if hasattr(self, "motivation_panel"):
             active = self.current_page == "motivation"
             self.motivation_panel.galaxy.set_active(active)
@@ -673,7 +672,12 @@ class NovaFitApp(tk.Tk):
 
     def _build_dashboard_tab(self) -> None:
         self.dashboard_panel = DashboardPanel(
-            self.dashboard_tab, self.settings, lambda: self.palette, self._set_status, self._show_error
+            self.dashboard_tab,
+            self.settings,
+            lambda: self.palette,
+            self._set_status,
+            self._show_error,
+            open_today=self._open_today,
         )
         self.dashboard_panel.pack(fill="both", expand=True)
 
@@ -995,15 +999,7 @@ class NovaFitApp(tk.Tk):
             self.recommendations_panel.refresh(entries, self.settings, self.active_profile)
             self.profile_panel.refresh()
             self._refresh_profile_selector()
-            self.hero.set_profile_name(self.active_profile.display_name)
-            self._set_status(
-                self.t(
-                    "records_status",
-                    profile=self.active_profile.display_name,
-                    count=len(entries),
-                    path=self.database.path,
-                )
-            )
+            self._set_status(self.t("local_records", count=len(entries)))
         except Exception as exc:
             LOGGER.exception("GUI refresh failed")
             self._show_error(self.t("refresh_failed"), exc)
@@ -1035,6 +1031,7 @@ class NovaFitApp(tk.Tk):
                 self.note_var.get(),
             )
             self.database.upsert(entry)
+            self._saved_form = self._entry_fields()
             self._set_status(
                 f"{self.t('success_saved')}: {entry.entry_date} · {self.active_profile.display_name} ✅"
             )
@@ -1049,6 +1046,30 @@ class NovaFitApp(tk.Tk):
         self.calories_var.set("")
         self.mood_var.set(self.t("mood_focused"))
         self.note_var.set("")
+        self._saved_form = self._entry_fields()
+
+    def _entry_fields(self) -> tuple[str, ...]:
+        """Keep a draft intact when opening a different date from the dashboard."""
+        return (
+            self.entry_date_var.get(),
+            self.steps_var.get(),
+            self.water_var.get(),
+            self.calories_var.get(),
+            self._canonical_mood(self.mood_var.get()),
+            self.note_var.get(),
+        )
+
+    def _open_today(self) -> None:
+        if self._entry_fields() != self._saved_form:
+            self._select_page("add")
+            self._set_status(self.t("resume_draft"))
+            return
+        entry = self.database.get(date.today().isoformat())
+        if entry is None:
+            self._clear_entry_form()
+            self._select_page("add")
+        else:
+            self._open_entry(entry)
 
     def _selected_date(self) -> str | None:
         selected = self.entries_tree.selection()
@@ -1065,12 +1086,16 @@ class NovaFitApp(tk.Tk):
         if entry is None:
             self._set_status(self.t("record_missing"))
             return
+        self._open_entry(entry)
+
+    def _open_entry(self, entry: HealthEntry) -> None:
         self.entry_date_var.set(entry.entry_date.isoformat())
         self.steps_var.set(str(entry.steps))
         self.water_var.set(str(entry.water_l))
         self.calories_var.set("" if entry.calories is None else str(entry.calories))
         self.mood_var.set(self._localized_mood(entry.mood))
         self.note_var.set(entry.note or "")
+        self._saved_form = self._entry_fields()
         self._select_page("add")
 
     def _delete_selected(self) -> None:
@@ -1370,6 +1395,23 @@ class NovaFitApp(tk.Tk):
             self._show_error(self.t("profile_switch_error"), exc)
 
     def _profile_activated(self, profile: UserProfile) -> None:
+        # Hold unsaved edits in memory only, keyed to their original profile.
+        if profile.profile_id != self.active_profile.profile_id:
+            if self._entry_fields() != self._saved_form:
+                self._drafts[self.active_profile.profile_id] = self._entry_fields()
+            self._clear_entry_form()
+            draft = self._drafts.pop(profile.profile_id, None)
+            if draft:
+                fields = (
+                    self.entry_date_var,
+                    self.steps_var,
+                    self.water_var,
+                    self.calories_var,
+                    self.mood_var,
+                    self.note_var,
+                )
+                for field, value in zip(fields, draft, strict=True):
+                    field.set(value)
         self.active_profile = profile
         self._sync_settings_from_profile(profile)
         self.theme_var.set(profile.theme)
@@ -1445,11 +1487,7 @@ class NovaFitApp(tk.Tk):
         self._configure_style()
         self.icon_factory.clear()
         self._apply_window_icon()
-        self.hero.set_palette(self.palette)
-        self.hero.set_reduced_motion(self.settings.reduce_motion)
-        self.hero.set_language(self.language)
-        self.dashboard_panel.settings = self.settings
-        self.dashboard_panel.apply_theme()
+        self._refresh_brand()
         self.motivation_panel.settings = self.settings
         self.motivation_panel.apply_theme()
         self.motivation_panel.galaxy.set_language(self.language)
@@ -1480,7 +1518,6 @@ class NovaFitApp(tk.Tk):
         self.current_page = current_page
         self._build_layout()
         self.refresh_all()
-        self.after(300, self.dashboard_panel.finalize_layout)
 
     def _show_about(self) -> None:
         messagebox.showinfo(

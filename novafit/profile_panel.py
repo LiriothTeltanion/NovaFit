@@ -199,6 +199,10 @@ class ProfileManagerPanel(ttk.Frame):
         Example:
             >>> panel.refresh()  # doctest: +SKIP
         """
+        # Selecting a profile can rebuild the whole window before the caller
+        # returns. The new profile panel already owns the refreshed selection.
+        if not self.winfo_exists():
+            return
         active_id = self.database.active_profile_id
         self.tree.delete(*self.tree.get_children())
         selected_item: str | None = None

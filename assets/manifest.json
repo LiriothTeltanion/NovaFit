@@ -1,7 +1,7 @@
 {
   "schema": "novafit-asset-manifest-v1",
-  "asset_count": 58,
-  "total_bytes": 27945959,
+  "asset_count": 61,
+  "total_bytes": 28179408,
   "assets": [
     {
       "path": "assets/analytics-command-center-animated.svg",
@@ -98,6 +98,48 @@
       "animated": true,
       "referenced_by": [],
       "status": "gallery",
+      "privacy": "public-demo"
+    },
+    {
+      "path": "assets/daily-overview-en.png",
+      "bytes": 79892,
+      "sha256": "374b2077e27c6c104cd614f2229f8488e30cd9b4bcb6ed1652c10190f85d8fac",
+      "media_type": "image/png",
+      "width": 1366,
+      "height": 830,
+      "animated": false,
+      "referenced_by": [
+        "README.md"
+      ],
+      "status": "current",
+      "privacy": "public-demo"
+    },
+    {
+      "path": "assets/daily-overview-es.png",
+      "bytes": 80192,
+      "sha256": "138dbcfb18e1114a0fa219a21709b82b6a2dca17e94f10b0c84b7604f617ea3d",
+      "media_type": "image/png",
+      "width": 1366,
+      "height": 830,
+      "animated": false,
+      "referenced_by": [
+        "README_ES.md"
+      ],
+      "status": "current",
+      "privacy": "public-demo"
+    },
+    {
+      "path": "assets/daily-overview-he.png",
+      "bytes": 73365,
+      "sha256": "3587c80c5eb60b5be6e53cd9fabd545fe5bae89a120ff3126eda3aa8974278f2",
+      "media_type": "image/png",
+      "width": 1366,
+      "height": 830,
+      "animated": false,
+      "referenced_by": [
+        "README_HE.md"
+      ],
+      "status": "current",
       "privacy": "public-demo"
     },
     {

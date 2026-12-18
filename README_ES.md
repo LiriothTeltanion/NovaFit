@@ -1,11 +1,6 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/novafit-ultimate-gui.png" />
-  <img src="./assets/novafit-ultimate-banner-animated.svg" width="100%" alt="Banner animado de NovaFit Ultimate 4.2" />
-</picture>
-
-# NovaFit Ultimate 4.2 💙
+# NovaFit Ultimate 4.3 💙
 
 ### Inteligencia de bienestar local · perfiles múltiples · EN/ES/HE · 12 temas · recomendaciones explicables · analítica avanzada
 
@@ -17,6 +12,14 @@
 </div>
 
 ---
+
+## Explora un día en el escritorio
+
+Elige un día con el puntero o las flechas. Inicio y Fin saltan a los extremos del intervalo. Los gráficos comparten la fecha y cada uno usa su propia escala. Los días sin registro dejan un hueco. Un cero anotado se conserva.
+
+![Pasos y agua de un perfil de ejemplo](./assets/daily-overview-es.png)
+
+_Captura de la rama de desarrollo 4.3 con datos ficticios. La descarga para Windows corresponde a la versión publicada._
 
 ## 🌌 Visión
 
@@ -358,6 +361,16 @@ MIT. Consulta [LICENSE](LICENSE).
 
 **Construye con constancia. Lee los datos con honestidad. Protege la recuperación.** 💙
 
+<details>
+<summary>Diseño de escritorio anterior · 4.2</summary>
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/novafit-ultimate-gui.png" />
+  <img src="./assets/novafit-ultimate-banner-animated.svg" width="100%" alt="Banner animado de NovaFit Ultimate 4.2" />
+</picture>
+
 **NovaFit Ultimate 4.2 · Wellness Intelligence Studio · 2026-07-16**
+
+</details>
 
 </div>

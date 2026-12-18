@@ -1,11 +1,6 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/novafit-ultimate-gui.png" />
-  <img src="./assets/novafit-ultimate-banner-animated.svg" width="100%" alt="NovaFit Ultimate 4.2 animated wellness intelligence banner" />
-</picture>
-
-# NovaFit Ultimate 4.2 💙
+# NovaFit Ultimate 4.3 💙
 
 ### Local-first wellness intelligence · full EN/ES/HE · purposeful motion · verified backups · explainable analytics
 
@@ -34,6 +29,14 @@
 - **What I built:** the Python app, the Tkinter interface in English, Spanish and Hebrew (right-to-left), the analytics, the backups, the tests and the Windows releases.
 - **Built with:** Python, Tkinter/ttk, SQLite, unittest and GitHub Actions.
 - **Try it:** open the [live showcase](https://liriothteltanion.github.io/NovaFit/) or download the [Windows build from release v4.2.0](https://github.com/LiriothTeltanion/NovaFit/releases/tag/v4.2.0).
+
+## Explore a day on the desktop
+
+Select a day with the pointer or arrow keys. Home and End jump to the edges of the range. The two charts share one date and use separate scales for steps and water. A gap means the day was left blank. A recorded zero stays visible.
+
+![Daily steps and water for one sample profile](./assets/daily-overview-en.png)
+
+_Screenshot from the 4.3 development branch with generated data. Windows downloads follow the published releases._
 
 ## 🌌 Product vision
 
@@ -746,6 +749,16 @@ MIT License. See [LICENSE](LICENSE).
 
 **Build steadily. Read the data honestly. Protect recovery. Keep ownership of the system.** 💙
 
+<details>
+<summary>Earlier desktop design · 4.2</summary>
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/novafit-ultimate-gui.png" />
+  <img src="./assets/novafit-ultimate-banner-animated.svg" width="100%" alt="NovaFit Ultimate 4.2 animated wellness intelligence banner" />
+</picture>
+
 **NovaFit Ultimate 4.2 · Wellness Intelligence Studio · 2026-07-16**
+
+</details>
 
 </div>
