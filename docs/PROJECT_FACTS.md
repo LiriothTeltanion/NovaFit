@@ -4,7 +4,7 @@
 
 - **Version:** `4.3.0`
 - **Default branch:** `main`
-- **Automated tests discovered:** 131
+- **Automated tests discovered:** 133
 - **Interface languages:** en, es, he
 - **Themes:** 12
 - **Public visual assets:** 61 (26.87 MiB)
