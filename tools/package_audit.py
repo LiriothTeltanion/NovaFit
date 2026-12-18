@@ -129,12 +129,26 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def find_virtualenv_roots(root: Path) -> set[Path]:
+    """Return every folder that holds a Python virtual environment, whatever its name.
+
+    ``SKIP_DIRECTORIES`` covers the usual ``.venv`` and ``venv`` names; a
+    ``pyvenv.cfg`` marker also catches environments created under any other
+    name, whose third-party files (certificate bundles, for example) would
+    otherwise be reported as private files of the repository.
+    """
+    return {marker.parent for marker in root.rglob("pyvenv.cfg")}
+
+
 def iter_repository_files(root: Path) -> list[Path]:
     """Return stable, relevant file paths without generated dependency trees."""
     files: list[Path] = []
+    virtualenv_roots = find_virtualenv_roots(root)
     for path in root.rglob("*"):
         relative = path.relative_to(root)
         if any(part in SKIP_DIRECTORIES for part in relative.parts):
+            continue
+        if virtualenv_roots and any(parent in virtualenv_roots for parent in path.parents):
             continue
         if path.is_file():
             files.append(path)
