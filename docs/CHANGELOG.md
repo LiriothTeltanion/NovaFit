@@ -2,6 +2,12 @@
 
 All notable NovaFit changes are documented here.
 
+## Unreleased
+
+### Fixed
+
+- The workspace package audit now skips Python virtual environments under any folder name, detected by their `pyvenv.cfg`, so `scripts/verify.py` no longer fails on third-party files such as certifi's `cacert.pem` inside an environment that is not called `.venv` or `venv`. Covered by `tests/test_package_audit_virtualenv.py`.
+
 ## 4.2.0 — 2026-07-16 · Public Showcase and One-Click Delivery
 
 ### Added
