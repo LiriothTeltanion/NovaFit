@@ -90,7 +90,7 @@ const COPY = {
       eyebrow: "NOVA / FIT 4.2", title: "Ready to make your routine visible?", body: "Download the latest audited Windows release or explore the complete open-source project. NovaFit remains a personal tracking tool, not medical advice.",
       download: "Download for Windows", source: "View source on GitHub", note: "Open source · Local-first · English, Spanish, and Hebrew"
     },
-    footer: { tagline: "PERSONAL SIGNALS, CLEARLY HELD", disclaimer: "Personal tracking only. No medical claims.", releases: "Releases", top: "Back to top ↑" },
+    footer: { tagline: "PERSONAL SIGNALS, CLEARLY HELD", builtBy: "Built by Kevin Cusnir", portfolio: "Portfolio", creatorNav: "Creator links", disclaimer: "Personal tracking only. No medical claims.", releases: "Releases", top: "Back to top ↑" },
     errors: { image: "Preview unavailable. The product description remains accessible." },
     toast: { installed: "NovaFit showcase installed for offline access.", installReady: "The NovaFit showcase can now be installed.", update: "A refreshed offline version will be ready next time you open the site." }
   },
@@ -125,7 +125,7 @@ const COPY = {
     },
     backup: { eyebrow: "PORTÁTIL CON INTENCIÓN", title: "Un archivo. Todos los perfiles. Evidencia incluida.", body: "NovaFit comprueba la integridad de la base, reúne todos los perfiles locales y registra sumas criptográficas para que restaurar sea comprensible, no misterioso.", inspect: "Inspeccionar", inspectBody: "Validar cada base SQLite", package: "Empaquetar", packageBody: "Reunir perfiles y configuración", verify: "Verificar", verifyBody: "Escribir evidencia de integridad SHA-256" },
     release: { eyebrow: "NOVA / FIT 4.2", title: "¿Listo para hacer visible tu rutina?", body: "Descarga la última versión auditada para Windows o explora el proyecto completo de código abierto. NovaFit es una herramienta de registro personal, no consejo médico.", download: "Descargar para Windows", source: "Ver código en GitHub", note: "Código abierto · Local-first · Inglés, español y hebreo" },
-    footer: { tagline: "SEÑALES PERSONALES, BIEN RESGUARDADAS", disclaimer: "Solo registro personal. Sin afirmaciones médicas.", releases: "Versiones", top: "Volver arriba ↑" },
+    footer: { tagline: "SEÑALES PERSONALES, BIEN RESGUARDADAS", builtBy: "Hecho por Kevin Cusnir", portfolio: "Portafolio", creatorNav: "Enlaces del autor", disclaimer: "Solo registro personal. Sin afirmaciones médicas.", releases: "Versiones", top: "Volver arriba ↑" },
     errors: { image: "La vista previa no está disponible. La descripción del producto sigue accesible." },
     toast: { installed: "Presentación de NovaFit instalada para acceso sin conexión.", installReady: "Ya puedes instalar la presentación de NovaFit.", update: "Habrá una versión sin conexión actualizada la próxima vez que abras el sitio." }
   },
@@ -160,7 +160,7 @@ const COPY = {
     },
     backup: { eyebrow: "ניידות מכוונת", title: "ארכיון אחד. כל הפרופילים. הראיות בפנים.", body: "NovaFit בודק את תקינות מסדי הנתונים, אורז את כל הפרופילים המקומיים ומתעד סכומי ביקורת קריפטוגרפיים כדי שהשחזור יהיה מובן, לא מסתורי.", inspect: "בדיקה", inspectBody: "אימות כל מסד SQLite", package: "אריזה", packageBody: "איסוף פרופילים והגדרות", verify: "אימות", verifyBody: "כתיבת ראיות תקינות SHA-256" },
     release: { eyebrow: "NOVA / FIT 4.2", title: "רוצה לראות את השגרה שלך בבירור?", body: "הורידו את גרסת Windows האחרונה שעברה ביקורת, או עיינו בפרויקט הקוד הפתוח. NovaFit הוא כלי למעקב אישי ואינו ייעוץ רפואי.", download: "הורדה ל-Windows", source: "הקוד ב-GitHub", note: "קוד פתוח · מקומי תחילה · אנגלית, ספרדית ועברית" },
-    footer: { tagline: "האותות האישיים, מוחזקים בבירור", disclaimer: "מעקב אישי בלבד. ללא טענות רפואיות.", releases: "גרסאות", top: "חזרה למעלה ↑" },
+    footer: { tagline: "האותות האישיים, מוחזקים בבירור", builtBy: "פותח על ידי קווין קוסניר", portfolio: "תיק עבודות", creatorNav: "קישורים של היוצר", disclaimer: "מעקב אישי בלבד. ללא טענות רפואיות.", releases: "גרסאות", top: "חזרה למעלה ↑" },
     errors: { image: "התצוגה המקדימה אינה זמינה. תיאור המוצר עדיין נגיש." },
     toast: { installed: "אתר NovaFit הותקן לשימוש לא מקוון.", installReady: "כעת אפשר להתקין את אתר NovaFit.", update: "גרסה לא מקוונת מעודכנת תהיה מוכנה בפעם הבאה שהאתר ייפתח." }
   }
