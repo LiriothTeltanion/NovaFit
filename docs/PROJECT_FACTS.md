@@ -7,7 +7,7 @@
 - **Automated tests discovered:** 133
 - **Interface languages:** en, es, he
 - **Themes:** 12
-- **Public visual assets:** 61 (26.87 MiB)
+- **Public visual assets:** 63 (26.89 MiB)
 - **Complete verification:** `VERIFY_ALL.bat`
 - **Strict release audit:** `python tools/package_audit.py --strict-distribution`
 - **Live public showcase:** https://liriothteltanion.github.io/NovaFit/
