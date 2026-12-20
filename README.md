@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/readme/novafit-identity.svg">
+    <img src="./assets/readme/novafit-identity-animated.svg" width="100%" alt="NovaFit — a daily overview with fourteen days of step bars and a water line on one shared date">
+  </picture>
+</p>
+
 <div align="center">
 
 # NovaFit Ultimate 4.3 💙
@@ -761,4 +768,13 @@ MIT License. See [LICENSE](LICENSE).
 
 </details>
 
+</div>
+
+---
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LiriothTeltanion/LiriothTeltanion/bf431e9359c02235126bd863726f793f1b528e57/assets/brand/kc-lt-signature-v3b-on-dark.svg">
+    <img src="https://raw.githubusercontent.com/LiriothTeltanion/LiriothTeltanion/bf431e9359c02235126bd863726f793f1b528e57/assets/brand/kc-lt-signature-v3b-on-light.svg" width="160" alt="Kevin Cusnir / Lirioth Teltanion signature">
+  </picture>
 </div>
