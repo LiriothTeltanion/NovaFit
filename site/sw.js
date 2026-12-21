@@ -1,11 +1,16 @@
 "use strict";
 
 const CACHE_PREFIX = "novafit-showcase-";
-const CACHE_NAME = `${CACHE_PREFIX}4.2.0`;
+const CACHE_NAME = `${CACHE_PREFIX}4.4.0`;
 const CORE_SHELL = [
   "./",
   "./index.html",
   "./styles.css",
+  "./trail.css",
+  "./horizon.webp",
+  "./assets/novafit-week-en.png",
+  "./assets/novafit-week-es.png",
+  "./assets/novafit-week-he.png",
   "./app.js",
   "./manifest.webmanifest",
   "./offline.html",

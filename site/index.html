@@ -10,22 +10,23 @@
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="NovaFit 4.2 — Your signals. Your system. Your device.">
+    <meta property="og:title" content="NovaFit 4.4 · One week at a time.">
     <meta property="og:description" content="Explore the privacy-first NovaFit desktop experience in English, Spanish, and Hebrew.">
-    <meta property="og:image" content="https://liriothteltanion.github.io/NovaFit/assets/novafit-social-preview-4.2.png">
-    <meta property="og:image:alt" content="NovaFit 4.2 local-first wellness intelligence showcase">
+    <meta property="og:image" content="https://liriothteltanion.github.io/NovaFit/assets/novafit-week-en.png">
+    <meta property="og:image:alt" content="NovaFit desktop showing a sample week of steps">
     <meta property="og:url" content="https://liriothteltanion.github.io/NovaFit/">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="NovaFit 4.2 — Your signals. Your system. Your device.">
+    <meta name="twitter:title" content="NovaFit 4.4 · One week at a time.">
     <meta name="twitter:description" content="Explore the privacy-first NovaFit desktop experience in English, Spanish, and Hebrew.">
-    <meta name="twitter:image" content="https://liriothteltanion.github.io/NovaFit/assets/novafit-social-preview-4.2.png">
+    <meta name="twitter:image" content="https://liriothteltanion.github.io/NovaFit/assets/novafit-week-en.png">
     <link rel="canonical" href="https://liriothteltanion.github.io/NovaFit/">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" href="assets/novafit-icon-192.png" sizes="192x192" type="image/png">
     <link rel="apple-touch-icon" href="assets/novafit-icon-192.png">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="trail.css">
     <script src="app.js" defer></script>
-    <title>NovaFit 4.2 · Local-first wellness intelligence</title>
+    <title>NovaFit 4.4 · One week at a time.</title>
   </head>
   <body>
     <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to main content</a>
@@ -71,68 +72,53 @@
     </header>
 
     <main id="main">
-      <section class="hero section-shell" aria-labelledby="hero-title">
-        <div class="hero-grid" aria-hidden="true"></div>
-        <div class="hero-copy reveal">
-          <p class="eyebrow"><span class="status-dot"></span><span data-i18n="hero.eyebrow">NOVA HEALTH INTELLIGENCE · 4.2</span></p>
-          <h1 id="hero-title" data-i18n="hero.title">Your signals. Your system. Your device.</h1>
-          <p class="hero-lede" data-i18n="hero.lede">Turn daily observations into an understandable routine—with multilingual analytics, purposeful motion, and private profiles that remain local.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="https://github.com/LiriothTeltanion/NovaFit/releases/latest" target="_blank" rel="noopener">
-              <span aria-hidden="true">↓</span>
-              <span data-i18n="hero.download">Download latest release</span>
-            </a>
-            <a class="button button-ghost" href="#demo">
-              <span data-i18n="hero.explore">Explore the public demo</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-          <ul class="hero-trust" aria-label="Product highlights" data-i18n-aria="a11y.highlights">
-            <li><span aria-hidden="true">⌂</span><span data-i18n="hero.trustLocal">Local SQLite profiles</span></li>
-            <li><span aria-hidden="true">א</span><span data-i18n="hero.trustLanguages">EN · ES · HE + RTL</span></li>
-            <li><span aria-hidden="true">✓</span><span data-i18n="hero.trustBackup">Verified ZIP backups</span></li>
-          </ul>
-        </div>
-
-        <div class="hero-console reveal" aria-label="Public NovaFit interface simulation" data-i18n-aria="a11y.heroDemo">
-          <div class="console-topline">
-            <span><i></i><i></i><i></i></span>
-            <strong>NOVA / FIT 4</strong>
-            <span class="console-live"><b></b><span data-i18n="hero.publicSample">PUBLIC SAMPLE</span></span>
-          </div>
-          <div class="console-body">
-            <div class="mini-sidebar" aria-hidden="true">
-              <span class="active">⌁</span><span>✦</span><span>◉</span><span>＋</span><span>≡</span>
-            </div>
-            <div class="console-main">
-              <div class="console-heading">
-                <div><small data-i18n="demo.consistency">ROUTINE CONSISTENCY</small><strong id="hero-score">65<span>/100</span></strong></div>
-                <div class="orbit" aria-hidden="true"><i></i><i></i><i></i><b>♥</b></div>
-              </div>
-              <div class="signal-chart" aria-hidden="true">
-                <div class="goal-line"></div>
-                <div class="signal-bars" id="hero-bars"></div>
-              </div>
-              <div class="console-metrics">
-                <div><small data-i18n="demo.days">TRACKED DAYS</small><strong>84</strong></div>
-                <div><small data-i18n="demo.coverage">COVERAGE</small><strong>93%</strong></div>
-                <div><small data-i18n="demo.languages">LANGUAGES</small><strong>3</strong></div>
-              </div>
+      <section class="trail" aria-labelledby="hero-title">
+        <div class="trail-art" aria-hidden="true"></div>
+        <div class="section-shell">
+          <div class="trail-copy">
+            <p class="eyebrow"><span class="status-dot"></span><span data-i18n="hero.eyebrow">NOVAFIT 4.4 · OPEN SOURCE</span></p>
+            <h1 id="hero-title" data-i18n="hero.title">One week at a time.</h1>
+            <p data-i18n="hero.lede">Track your steps and water, spot the gaps and revisit any day. Your journal stays on your PC.</p>
+            <div class="trail-actions">
+              <a class="button button-primary" href="#experience"><span data-i18n="hero.explore">See the desktop app</span> <span aria-hidden="true">↓</span></a>
+              <a class="button button-ghost" href="https://github.com/LiriothTeltanion/NovaFit/releases/latest" target="_blank" rel="noopener">
+                <span data-i18n="hero.download">Windows · 4.2</span> <span aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
-          <p class="demo-disclaimer"><span aria-hidden="true">ⓘ</span><span data-i18n="hero.disclaimer">Illustrative public values only. No personal records are loaded on this website.</span></p>
-        </div>
 
-        <div class="hero-scroll" aria-hidden="true"><span></span></div>
+          <div class="trail-panel" role="group" aria-label="Interactive sample week" data-i18n-aria="week.title" hidden>
+            <div class="trail-daily">
+              <span class="trail-caption" data-i18n="week.title">Interactive sample week</span>
+              <div role="status" aria-atomic="true">
+                <span class="trail-date" id="trail-date"></span>
+                <strong id="trail-value"></strong>
+                <span id="trail-goal"></span>
+              </div>
+              <div class="trail-meter" aria-hidden="true"><i></i></div>
+            </div>
+            <div class="trail-graph">
+              <div class="trail-tools">
+                <p data-i18n="week.prompt">Choose a day</p>
+                <div class="trail-switch" role="group" aria-label="Metric" data-i18n-aria="week.metric">
+                  <button type="button" data-metric="steps" aria-pressed="true" data-i18n="week.steps">Steps</button>
+                  <button type="button" data-metric="water" aria-pressed="false" data-i18n="week.water">Water</button>
+                </div>
+              </div>
+              <div id="trail-days"></div>
+            </div>
+          </div>
+          <p class="trail-note" data-i18n="hero.disclaimer">Sample data only. A dash marks a missing entry. Zero is a recorded value.</p>
+        </div>
       </section>
 
       <section class="facts-band" aria-labelledby="facts-title">
         <div class="section-shell facts-inner">
           <h2 class="sr-only" id="facts-title" data-i18n="facts.title">Verified project facts</h2>
-          <div class="fact"><strong id="fact-version">4.2.0</strong><span data-i18n="facts.version">current version</span></div>
-          <div class="fact"><strong id="fact-tests">124</strong><span data-i18n="facts.tests">automated tests</span></div>
+          <div class="fact"><strong id="fact-version">4.4.0</strong><span data-i18n="facts.version">source version</span></div>
+          <div class="fact"><strong id="fact-tests">141</strong><span data-i18n="facts.tests">automated tests</span></div>
           <div class="fact"><strong id="fact-themes">12</strong><span data-i18n="facts.themes">visual themes</span></div>
-          <div class="fact"><strong id="fact-assets">58</strong><span data-i18n="facts.assets">public assets</span></div>
+          <div class="fact"><strong id="fact-assets">68</strong><span data-i18n="facts.assets">public assets</span></div>
           <div class="fact fact-status"><span class="verified-mark">✓</span><span><strong data-i18n="facts.localFirst">Local-first</strong><small id="facts-state" role="status" data-i18n="facts.loading">Checking local project facts…</small></span></div>
         </div>
       </section>
@@ -140,7 +126,7 @@
       <section class="section section-shell experience" id="experience" aria-labelledby="experience-title">
         <div class="section-heading reveal">
           <p class="eyebrow" data-i18n="experience.eyebrow">THE DESKTOP EXPERIENCE</p>
-          <h2 id="experience-title" data-i18n="experience.title">One command center. Three languages. Your rhythm.</h2>
+          <h2 id="experience-title" data-i18n="experience.title">Your week, in your language.</h2>
           <p data-i18n="experience.body">NovaFit makes patterns readable without turning observations into diagnoses. Switch from English to Hebrew and the entire workspace becomes truly right-to-left.</p>
         </div>
 
@@ -148,16 +134,17 @@
           <div class="stage-toolbar">
             <div class="stage-tabs" role="tablist" aria-label="Interface language preview" data-i18n-aria="a11y.previewLanguage">
               <button id="preview-en-tab" role="tab" type="button" aria-selected="true" aria-controls="preview-panel" data-preview="en">English</button>
+              <button id="preview-es-tab" role="tab" type="button" aria-selected="false" aria-controls="preview-panel" data-preview="es">Español</button>
               <button id="preview-he-tab" role="tab" type="button" aria-selected="false" aria-controls="preview-panel" data-preview="he">עברית · RTL</button>
             </div>
             <span class="stage-badge"><i></i><span data-i18n="experience.realCapture">REAL APP CAPTURE</span></span>
           </div>
           <figure id="preview-panel" role="tabpanel" aria-labelledby="preview-en-tab">
             <div class="image-frame">
-              <img id="product-preview" src="assets/novafit-ultimate-gui.png" alt="NovaFit command center in English" data-en-src="assets/novafit-ultimate-gui.png" data-he-src="assets/hebrew-rtl-command-center.png" loading="lazy" decoding="async">
+              <img id="product-preview" src="assets/novafit-week-en.png" alt="NovaFit sample week in English" data-en-src="assets/novafit-week-en.png" data-es-src="assets/novafit-week-es.png" data-he-src="assets/novafit-week-he.png" loading="lazy" decoding="async">
               <div class="image-fallback" hidden role="status"><span aria-hidden="true">◫</span><span data-i18n="errors.image">Preview unavailable. The product description remains accessible.</span></div>
             </div>
-            <figcaption id="preview-caption" data-i18n="experience.captionEn">English command center with profile controls, goal signals, hydration current, weekday rhythm, and a readable signal summary.</figcaption>
+            <figcaption id="preview-caption" data-i18n="experience.captionEn">The English desktop reads six logged days. Saturday has zero steps. Tuesday has no entry.</figcaption>
           </figure>
         </div>
 
@@ -318,9 +305,9 @@
       <section class="section section-shell release-section" aria-labelledby="release-title">
         <div class="release-card reveal">
           <div class="release-glow" aria-hidden="true"></div>
-          <p class="eyebrow" data-i18n="release.eyebrow">NOVA / FIT 4.2</p>
+          <p class="eyebrow" data-i18n="release.eyebrow">NOVAFIT · WINDOWS</p>
           <h2 id="release-title" data-i18n="release.title">Ready to make your routine visible?</h2>
-          <p data-i18n="release.body">Download the latest audited Windows release or explore the complete open-source project. NovaFit remains a personal tracking tool, not medical advice.</p>
+          <p data-i18n="release.body">The Windows download is version 4.2. Run the current source for My week. NovaFit is a personal journal and does not provide medical advice.</p>
           <div class="release-actions">
             <a class="button button-primary" href="https://github.com/LiriothTeltanion/NovaFit/releases/latest" target="_blank" rel="noopener"><span aria-hidden="true">↓</span><span data-i18n="release.download">Download for Windows</span></a>
             <a class="button button-ghost" href="https://github.com/LiriothTeltanion/NovaFit" target="_blank" rel="noopener"><span data-i18n="release.source">View source on GitHub</span><span aria-hidden="true">↗</span></a>

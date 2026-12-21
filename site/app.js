@@ -3,7 +3,7 @@
 const COPY = {
   en: {
     meta: {
-      title: "NovaFit 4.2 · Local-first wellness intelligence",
+      title: "NovaFit 4.4 · One week at a time.",
       description: "NovaFit is a local-first Windows wellness intelligence studio with private profiles, multilingual analytics, Hebrew RTL, and verified backups."
     },
     a11y: {
@@ -24,30 +24,37 @@ const COPY = {
     },
     nav: { experience: "Experience", demo: "Public demo", themes: "Themes", privacy: "Privacy", architecture: "Architecture", install: "Install site" },
     hero: {
-      eyebrow: "NOVA HEALTH INTELLIGENCE · 4.2",
-      title: "Your signals. Your system. Your device.",
-      lede: "Turn daily observations into an understandable routine—with multilingual analytics, purposeful motion, and private profiles that remain local.",
-      download: "Download latest release",
-      explore: "Explore the public demo",
-      trustLocal: "Local SQLite profiles",
-      trustLanguages: "EN · ES · HE + RTL",
-      trustBackup: "Verified ZIP backups",
-      publicSample: "PUBLIC SAMPLE",
-      disclaimer: "Illustrative public values only. No personal records are loaded on this website."
+      eyebrow: "NOVAFIT 4.4 · OPEN SOURCE",
+      title: "One week at a time.",
+      lede: "Track your steps and water, spot the gaps and revisit any day. Your journal stays on your PC.",
+      download: "Windows · 4.2",
+      explore: "See the desktop app",
+      disclaimer: "Sample data only. A dash marks a missing entry. Zero is a recorded value."
+    },
+    week: {
+      title: "Interactive sample week",
+      prompt: "Choose a day",
+      metric: "Metric",
+      steps: "Steps",
+      water: "Water",
+      unit: "steps",
+      litres: "L",
+      goal: "Daily goal",
+      missing: "No entry"
     },
     facts: {
-      title: "Verified project facts", version: "current version", tests: "automated tests", themes: "visual themes", assets: "public assets",
+      title: "Verified project facts", version: "source version", tests: "automated tests", themes: "visual themes", assets: "public assets",
       localFirst: "Local-first", loading: "Checking local project facts…", verified: "Verified from the deployed project manifest", fallback: "Offline fallback facts · no remote tracking"
     },
     experience: {
       eyebrow: "THE DESKTOP EXPERIENCE",
-      title: "One command center. Three languages. Your rhythm.",
-      body: "NovaFit makes patterns readable without turning observations into diagnoses. Switch from English to Hebrew and the entire workspace becomes truly right-to-left.",
+      title: "Your week, in your language.",
+      body: "Select a day to add a missing record or revisit an existing one. Switch between steps and water, then open analytics to see longer trends.",
       realCapture: "REAL APP CAPTURE",
-      captionEn: "English command center with profile controls, goal signals, hydration current, weekday rhythm, and a readable signal summary.",
-      captionHe: "Hebrew command center with true right-to-left navigation, controls, summaries, tables, and analytics layout.",
-      altEn: "NovaFit command center in English",
-      altHe: "NovaFit command center in Hebrew with right-to-left layout"
+      captionEn: "The English desktop reads six logged days. Saturday has zero steps. Tuesday has no entry.",
+      captionEs: "Spanish controls for editing a day, moving between weeks and opening analytics.", captionHe: "The Hebrew layout mirrors the navigation, chart and date controls from right to left.",
+      altEn: "Sample week in English",
+      altEs: "Sample week in Spanish", altHe: "Sample week in Hebrew, right to left"
     },
     features: {
       analyticsKicker: "FOUR ANALYTICS STUDIOS", analyticsTitle: "From a day to a pattern", analyticsBody: "Command Center, Trend Lab, Consistency Map, and Training Atlas turn stored observations into transparent, exportable views.",
@@ -87,7 +94,7 @@ const COPY = {
       inspect: "Inspect", inspectBody: "Validate each SQLite database", package: "Package", packageBody: "Collect profiles and configuration", verify: "Verify", verifyBody: "Write SHA-256 integrity evidence"
     },
     release: {
-      eyebrow: "NOVA / FIT 4.2", title: "Ready to make your routine visible?", body: "Download the latest audited Windows release or explore the complete open-source project. NovaFit remains a personal tracking tool, not medical advice.",
+      eyebrow: "NOVAFIT · WINDOWS", title: "Ready to make your routine visible?", body: "The Windows download is version 4.2. Run the current source for My week. NovaFit is a personal journal and does not provide medical advice.",
       download: "Download for Windows", source: "View source on GitHub", note: "Open source · Local-first · English, Spanish, and Hebrew"
     },
     footer: { tagline: "PERSONAL SIGNALS, CLEARLY HELD", builtBy: "Built by Kevin Cusnir", portfolio: "Portfolio", creatorNav: "Creator links", disclaimer: "Personal tracking only. No medical claims.", releases: "Releases", top: "Back to top ↑" },
@@ -96,7 +103,7 @@ const COPY = {
   },
   es: {
     meta: {
-      title: "NovaFit 4.2 · Inteligencia de bienestar local-first",
+      title: "NovaFit 4.4 · Una semana a la vez.",
       description: "NovaFit es un estudio de bienestar para Windows, local-first, con perfiles privados, analíticas multilingües, hebreo RTL y copias verificadas."
     },
     a11y: {
@@ -104,11 +111,27 @@ const COPY = {
     },
     nav: { experience: "Experiencia", demo: "Demo pública", themes: "Temas", privacy: "Privacidad", architecture: "Arquitectura", install: "Instalar sitio" },
     hero: {
-      eyebrow: "INTELIGENCIA DE BIENESTAR NOVA · 4.2", title: "Tus señales. Tu sistema. Tu dispositivo.", lede: "Convierte observaciones diarias en una rutina comprensible, con analíticas multilingües, movimiento útil y perfiles privados que permanecen locales.", download: "Descargar última versión", explore: "Explorar la demo pública", trustLocal: "Perfiles SQLite locales", trustLanguages: "EN · ES · HE + RTL", trustBackup: "Copias ZIP verificadas", publicSample: "MUESTRA PÚBLICA", disclaimer: "Solo valores públicos ilustrativos. Este sitio no carga registros personales."
+      eyebrow: "NOVAFIT 4.4 · CÓDIGO ABIERTO",
+      title: "Una semana a la vez.",
+      lede: "Registra tus pasos y el agua que tomas. Revisa cualquier día y completa los que faltan. Tu diario se guarda en tu PC.",
+      download: "Windows · 4.2",
+      explore: "Ver la aplicación",
+      disclaimer: "Datos de ejemplo. La raya indica un día sin registro. El cero es un valor anotado."
     },
-    facts: { title: "Datos verificados del proyecto", version: "versión actual", tests: "pruebas automatizadas", themes: "temas visuales", assets: "recursos públicos", localFirst: "Local-first", loading: "Comprobando los datos locales del proyecto…", verified: "Verificado desde el manifiesto publicado del proyecto", fallback: "Datos alternativos sin conexión · sin seguimiento remoto" },
+    week: {
+      title: "Semana de ejemplo",
+      prompt: "Elige un día",
+      metric: "Métrica",
+      steps: "Pasos",
+      water: "Agua",
+      unit: "pasos",
+      litres: "L",
+      goal: "Meta diaria",
+      missing: "Sin registro"
+    },
+    facts: { title: "Datos verificados del proyecto", version: "versión del código", tests: "pruebas automatizadas", themes: "temas visuales", assets: "recursos públicos", localFirst: "Local-first", loading: "Comprobando los datos locales del proyecto…", verified: "Verificado desde el manifiesto publicado del proyecto", fallback: "Datos alternativos sin conexión · sin seguimiento remoto" },
     experience: {
-      eyebrow: "LA EXPERIENCIA DE ESCRITORIO", title: "Un centro de mando. Tres idiomas. Tu ritmo.", body: "NovaFit hace legibles los patrones sin convertir observaciones en diagnósticos. Al cambiar de inglés a hebreo, todo el espacio se transforma correctamente a derecha-a-izquierda.", realCapture: "CAPTURA REAL DE LA APP", captionEn: "Centro de mando en inglés con controles de perfil, señales de objetivos, hidratación, ritmo semanal y un resumen comprensible.", captionHe: "Centro de mando en hebreo con navegación, controles, resúmenes, tablas y analíticas realmente de derecha a izquierda.", altEn: "Centro de mando de NovaFit en inglés", altHe: "Centro de mando de NovaFit en hebreo con diseño de derecha a izquierda"
+      eyebrow: "LA EXPERIENCIA DE ESCRITORIO", title: "Tu semana, en tu idioma.", body: "Elige un día para completar un registro o editarlo. Alterna entre pasos y agua y abre el análisis para revisar varias semanas.", realCapture: "CAPTURA REAL DE LA APP", captionEn: "La vista en inglés muestra seis días registrados. El sábado tiene cero pasos y el martes está sin registrar.", captionEs: "La vista en español permite editar un día, cambiar de semana y abrir el análisis.", captionHe: "La versión en hebreo invierte la navegación, el gráfico y los controles de fechas para leer de derecha a izquierda.", altEn: "Semana de ejemplo en inglés", altEs: "Semana de ejemplo en español", altHe: "Semana de ejemplo en hebreo, de derecha a izquierda"
     },
     features: {
       analyticsKicker: "CUATRO ESTUDIOS ANALÍTICOS", analyticsTitle: "De un día a un patrón", analyticsBody: "Command Center, Trend Lab, Consistency Map y Training Atlas convierten observaciones guardadas en vistas transparentes y exportables.", profilesKicker: "PERFILES AISLADOS", profilesTitle: "Límites claros por diseño", profilesBody: "Cada perfil mantiene sus propios registros y preferencias en SQLite, con cambio explícito y cobertura completa de respaldo.", motionKicker: "MOVIMIENTO CON PROPÓSITO", motionTitle: "Vivo, nunca molesto", motionBody: "Las animaciones eficientes se pausan al ocultarse y respetan la preferencia de movimiento reducido del dispositivo."
@@ -124,14 +147,14 @@ const COPY = {
       eyebrow: "ARQUITECTURA CLARA", title: "Producto de escritorio e historia pública: conectados por versiones, no por datos privados.", body: "La aplicación controla los registros y exportaciones. GitHub Actions prueba el código público, publica una versión y actualiza esta presentación estática con datos verificados del proyecto.", desktop: "Escritorio Windows", desktopBody: "Interfaz Tkinter y lógica Python local", storage: "Almacenamiento de perfiles", storageBody: "Registros y preferencias SQLite aislados", backup: "Exportación verificada", backupBody: "ZIP, CSV, JSON, PNG y HTML sin conexión", publicLane: "VÍA DE AUTOMATIZACIÓN PÚBLICA", quality: "Matriz de calidad", release: "Versión de GitHub", noRecords: "Ningún registro personal entra en esta vía."
     },
     backup: { eyebrow: "PORTÁTIL CON INTENCIÓN", title: "Un archivo. Todos los perfiles. Evidencia incluida.", body: "NovaFit comprueba la integridad de la base, reúne todos los perfiles locales y registra sumas criptográficas para que restaurar sea comprensible, no misterioso.", inspect: "Inspeccionar", inspectBody: "Validar cada base SQLite", package: "Empaquetar", packageBody: "Reunir perfiles y configuración", verify: "Verificar", verifyBody: "Escribir evidencia de integridad SHA-256" },
-    release: { eyebrow: "NOVA / FIT 4.2", title: "¿Listo para hacer visible tu rutina?", body: "Descarga la última versión auditada para Windows o explora el proyecto completo de código abierto. NovaFit es una herramienta de registro personal, no consejo médico.", download: "Descargar para Windows", source: "Ver código en GitHub", note: "Código abierto · Local-first · Inglés, español y hebreo" },
+    release: { eyebrow: "NOVAFIT · WINDOWS", title: "¿Listo para hacer visible tu rutina?", body: "La descarga para Windows es la 4.2. Ejecuta el código actual para usar Mi semana. NovaFit es un diario personal y no ofrece consejo médico.", download: "Descargar para Windows", source: "Ver código en GitHub", note: "Código abierto · Local-first · Inglés, español y hebreo" },
     footer: { tagline: "SEÑALES PERSONALES, BIEN RESGUARDADAS", builtBy: "Hecho por Kevin Cusnir", portfolio: "Portafolio", creatorNav: "Enlaces del autor", disclaimer: "Solo registro personal. Sin afirmaciones médicas.", releases: "Versiones", top: "Volver arriba ↑" },
     errors: { image: "La vista previa no está disponible. La descripción del producto sigue accesible." },
     toast: { installed: "Presentación de NovaFit instalada para acceso sin conexión.", installReady: "Ya puedes instalar la presentación de NovaFit.", update: "Habrá una versión sin conexión actualizada la próxima vez que abras el sitio." }
   },
   he: {
     meta: {
-      title: "NovaFit 4.2 · תובנות רווחה מקומיות",
+      title: "NovaFit 4.4 · שבוע אחד בכל פעם.",
       description: "NovaFit הוא סטודיו מקומי ל-Windows עם פרופילים פרטיים, ניתוחים רב-לשוניים, ממשק עברי מלא וגיבויים מאומתים."
     },
     a11y: {
@@ -139,11 +162,27 @@ const COPY = {
     },
     nav: { experience: "החוויה", demo: "הדגמה ציבורית", themes: "ערכות נושא", privacy: "פרטיות", architecture: "ארכיטקטורה", install: "התקנת האתר" },
     hero: {
-      eyebrow: "תובנות הרווחה של NOVA · 4.2", title: "האותות שלך. המערכת שלך. המכשיר שלך.", lede: "הפכו תצפיות יומיות לשגרה מובנת בעזרת ניתוחים רב-לשוניים, תנועה מכוונת ופרופילים פרטיים שנשארים מקומיים.", download: "הורדת הגרסה האחרונה", explore: "להדגמה הציבורית", trustLocal: "פרופילי SQLite מקומיים", trustLanguages: "EN · ES · HE + RTL", trustBackup: "גיבויי ZIP מאומתים", publicSample: "דוגמה ציבורית", disclaimer: "ערכי המחשה ציבוריים בלבד. האתר אינו טוען רשומות אישיות."
+      eyebrow: "NOVAFIT 4.4 · קוד פתוח",
+      title: "שבוע אחד בכל פעם.",
+      lede: "תעדו צעדים ושתיית מים, השלימו ימים חסרים וחזרו לכל יום שתבחרו. היומן נשמר במחשב שלכם.",
+      download: "Windows · 4.2",
+      explore: "לתצוגת היישום",
+      disclaimer: "נתוני דוגמה בלבד. מקף מציין יום ללא רישום. אפס הוא ערך שנרשם."
     },
-    facts: { title: "נתוני פרויקט מאומתים", version: "גרסה נוכחית", tests: "בדיקות אוטומטיות", themes: "ערכות נושא", assets: "נכסים ציבוריים", localFirst: "מקומי תחילה", loading: "בודק את נתוני הפרויקט המקומיים…", verified: "אומת ממניפסט הפרויקט שפורסם", fallback: "נתוני גיבוי לא מקוונים · ללא מעקב מרחוק" },
+    week: {
+      title: "שבוע לדוגמה",
+      prompt: "בחרו יום",
+      metric: "מדד",
+      steps: "צעדים",
+      water: "מים",
+      unit: "צעדים",
+      litres: "ל׳",
+      goal: "יעד יומי",
+      missing: "אין רישום"
+    },
+    facts: { title: "נתוני פרויקט מאומתים", version: "גרסת קוד המקור", tests: "בדיקות אוטומטיות", themes: "ערכות נושא", assets: "נכסים ציבוריים", localFirst: "מקומי תחילה", loading: "בודק את נתוני הפרויקט המקומיים…", verified: "אומת ממניפסט הפרויקט שפורסם", fallback: "נתוני גיבוי לא מקוונים · ללא מעקב מרחוק" },
     experience: {
-      eyebrow: "חוויית שולחן העבודה", title: "מרכז בקרה אחד. שלוש שפות. הקצב שלך.", body: "NovaFit מציג דפוסים באופן ברור בלי להפוך תצפיות לאבחנות. במעבר מאנגלית לעברית, סביבת העבודה כולה עוברת באמת למבנה מימין לשמאל.", realCapture: "צילום אמיתי מהיישום", captionEn: "מרכז הבקרה באנגלית עם בקרות פרופיל, אותות יעדים, מגמת שתייה, קצב שבועי וסיכום ברור.", captionHe: "מרכז הבקרה בעברית עם ניווט, בקרות, סיכומים, טבלאות וניתוחים מלאים מימין לשמאל.", altEn: "מרכז הבקרה של NovaFit באנגלית", altHe: "מרכז הבקרה של NovaFit בעברית ובמבנה מימין לשמאל"
+      eyebrow: "חוויית שולחן העבודה", title: "השבוע שלכם, בשפה שלכם.", body: "בחרו יום כדי להוסיף רישום או לערוך רישום קיים. עברו בין צעדים למים ופתחו את מסך הניתוח כדי לראות מגמות לאורך זמן.", realCapture: "צילום אמיתי מהיישום", captionEn: "בממשק באנגלית מופיעים שישה ימים עם רישום. בשבת נרשמו אפס צעדים וביום שלישי אין רישום.", captionEs: "בממשק בספרדית אפשר לערוך יום, לעבור בין שבועות ולפתוח את מסך הניתוח.", captionHe: "בממשק העברי הניווט, התרשים וכפתורי התאריך מוצגים מימין לשמאל.", altEn: "שבוע לדוגמה באנגלית", altEs: "שבוע לדוגמה בספרדית", altHe: "שבוע לדוגמה בעברית מימין לשמאל"
     },
     features: {
       analyticsKicker: "ארבע סביבות ניתוח", analyticsTitle: "מיום אחד לדפוס", analyticsBody: "מרכז הבקרה, מעבדת המגמות, מפת העקביות ואטלס האימונים הופכים תצפיות שמורות לתצוגות שקופות וניתנות לייצוא.", profilesKicker: "פרופילים מבודדים", profilesTitle: "גבולות ברורים כחלק מהעיצוב", profilesBody: "כל פרופיל שומר רשומות והעדפות משלו ב-SQLite, עם מעבר מפורש וכיסוי גיבוי מלא.", motionKicker: "תנועה עם מטרה", motionTitle: "חי, אך לא מסיח", motionBody: "הנפשות יעילות נעצרות כשהעמוד מוסתר ומכבדות את העדפת המכשיר להפחתת תנועה."
@@ -159,14 +198,14 @@ const COPY = {
       eyebrow: "ארכיטקטורה ברורה", title: "מוצר שולחני וסיפור ציבורי — מחוברים דרך גרסאות, לא דרך מידע פרטי.", body: "היישום מנהל את הרשומות והייצוא. GitHub Actions בודק את הקוד הציבורי, מפרסם גרסה ומרענן את האתר הסטטי באמצעות נתוני פרויקט מאומתים.", desktop: "שולחן עבודה Windows", desktopBody: "ממשק Tkinter ולוגיקת Python מקומית", storage: "אחסון פרופילים", storageBody: "רשומות והעדפות SQLite מבודדות", backup: "ייצוא מאומת", backupBody: "ZIP, CSV, JSON, PNG ו-HTML לא מקוון", publicLane: "מסלול האוטומציה הציבורי", quality: "מטריצת איכות", release: "גרסת GitHub", noRecords: "אף רשומה אישית אינה עוברת למסלול הזה."
     },
     backup: { eyebrow: "ניידות מכוונת", title: "ארכיון אחד. כל הפרופילים. הראיות בפנים.", body: "NovaFit בודק את תקינות מסדי הנתונים, אורז את כל הפרופילים המקומיים ומתעד סכומי ביקורת קריפטוגרפיים כדי שהשחזור יהיה מובן, לא מסתורי.", inspect: "בדיקה", inspectBody: "אימות כל מסד SQLite", package: "אריזה", packageBody: "איסוף פרופילים והגדרות", verify: "אימות", verifyBody: "כתיבת ראיות תקינות SHA-256" },
-    release: { eyebrow: "NOVA / FIT 4.2", title: "רוצה לראות את השגרה שלך בבירור?", body: "הורידו את גרסת Windows האחרונה שעברה ביקורת, או עיינו בפרויקט הקוד הפתוח. NovaFit הוא כלי למעקב אישי ואינו ייעוץ רפואי.", download: "הורדה ל-Windows", source: "הקוד ב-GitHub", note: "קוד פתוח · מקומי תחילה · אנגלית, ספרדית ועברית" },
+    release: { eyebrow: "NOVAFIT · WINDOWS", title: "רוצה לראות את השגרה שלך בבירור?", body: "גרסת ההורדה ל־Windows היא 4.2. לתצוגת השבוע שלי הריצו את קוד המקור העדכני. NovaFit הוא יומן אישי ואינו מספק ייעוץ רפואי.", download: "הורדה ל-Windows", source: "הקוד ב-GitHub", note: "קוד פתוח · מקומי תחילה · אנגלית, ספרדית ועברית" },
     footer: { tagline: "האותות האישיים, מוחזקים בבירור", builtBy: "פותח על ידי קווין קוסניר", portfolio: "תיק עבודות", creatorNav: "קישורים של היוצר", disclaimer: "מעקב אישי בלבד. ללא טענות רפואיות.", releases: "גרסאות", top: "חזרה למעלה ↑" },
     errors: { image: "התצוגה המקדימה אינה זמינה. תיאור המוצר עדיין נגיש." },
     toast: { installed: "אתר NovaFit הותקן לשימוש לא מקוון.", installReady: "כעת אפשר להתקין את אתר NovaFit.", update: "גרסה לא מקוונת מעודכנת תהיה מוכנה בפעם הבאה שהאתר ייפתח." }
   }
 };
 
-const FALLBACK_FACTS = Object.freeze({ version: "4.2.0", tests: 124, themes: 12, assets: 58 });
+const FALLBACK_FACTS = Object.freeze({ version: "4.4.0", tests: 141, themes: 12, assets: 68 });
 
 const SAMPLE_WINDOWS = Object.freeze({
   7: {
@@ -225,6 +264,91 @@ function rememberLanguage(language) {
   }
 }
 
+// This isolated example uses fixed dates in UTC, including a gap and a measured zero.
+// Each button stays in the DOM so keyboard focus survives repaint and locale changes.
+const week = {
+  steps: [null, 7490, 10075, 6700, 0, 11050, 9160],
+  water: [null, 1.65, 2.1, 1.8, 1.45, 2.3, 1.85],
+  metric: "steps",
+  day: 6
+};
+
+function setupWeek() {
+  const panel = document.querySelector(".trail-panel");
+  const days = document.querySelector("#trail-days");
+  panel.hidden = false;
+  for (let index = 0; index < 7; index += 1) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.append(document.createElement("i"), document.createElement("span"));
+    button.addEventListener("click", () => {
+      week.day = index;
+      paintWeek();
+    });
+    button.addEventListener("keydown", (event) => {
+      const direction = document.documentElement.dir === "rtl" ? -1 : 1;
+      const destinations = {
+        ArrowLeft: index - direction,
+        ArrowRight: index + direction,
+        Home: 0,
+        End: 6
+      };
+      if (!Object.hasOwn(destinations, event.key)) return;
+      event.preventDefault();
+      const next = days.children[destinations[event.key]];
+      if (next) {
+        next.focus();
+        next.click();
+      }
+    });
+    days.append(button);
+  }
+  panel.querySelectorAll("[data-metric]").forEach((button) => {
+    button.addEventListener("click", () => {
+      week.metric = button.dataset.metric;
+      paintWeek();
+    });
+  });
+}
+
+function paintWeek() {
+  const locale = { en: "en-US", es: "es-ES", he: "he-IL" }[state.language];
+  const water = week.metric === "water";
+  const goal = water ? 2.2 : 10000;
+  const values = week[week.metric];
+  const max = Math.max(goal, ...values.filter((v) => v !== null));
+  const value = values[week.day];
+  const day = (index, format) => new Intl.DateTimeFormat(locale, {
+    ...format, timeZone: "UTC"
+  }).format(Date.UTC(2026, 11, 15 + index));
+  const label = (index) => day(index, { weekday: "long", day: "numeric", month: "short" });
+  const number = (v) => {
+    if (v === null) return getCopy("week.missing");
+    const unit = getCopy(water ? "week.litres" : "week.unit");
+    return v.toLocaleString(locale, { maximumFractionDigits: 2 }) + "\u00a0" + unit;
+  };
+  const panel = document.querySelector(".trail-panel");
+  panel.dataset.measure = week.metric;
+  panel.querySelectorAll("[data-metric]").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.metric === week.metric));
+  });
+  panel.querySelector("#trail-date").textContent = label(week.day);
+  panel.querySelector("#trail-value").textContent = number(value);
+  const percentage = value === null ? "" : " · " + Math.round(100 * value / goal) + "%";
+  panel.querySelector("#trail-goal").textContent = getCopy("week.goal") + " " + number(goal) + percentage;
+  panel.querySelector(".trail-meter i").style.width = Math.min(100, (value ?? 0) / goal * 100) + "%";
+  panel.querySelectorAll("#trail-days button").forEach((button, index) => {
+    const v = values[index];
+    const caption = label(index) + ", " + number(v);
+    button.title = caption;
+    button.setAttribute("aria-label", caption);
+    button.setAttribute("aria-pressed", String(index === week.day));
+    button.dataset.empty = String(v === null);
+    button.querySelector("i").style.height = (v ?? 0) / max * 64 + "%";
+    button.querySelector("span").textContent = day(index, { weekday: "short" }).replace(".", "");
+  });
+}
+
 function applyLanguage(language, { persist = true } = {}) {
   if (!Object.hasOwn(COPY, language)) return;
   state.language = language;
@@ -250,7 +374,8 @@ function applyLanguage(language, { persist = true } = {}) {
 
   const navToggle = document.querySelector(".nav-toggle");
   if (navToggle) navToggle.setAttribute("aria-label", getCopy(navToggle.getAttribute("aria-expanded") === "true" ? "a11y.closeMenu" : "a11y.openMenu"));
-  updatePreview(state.preview);
+  updatePreview(language);
+  paintWeek();
   updateDemo(state.range, false);
   updateTheme(state.theme, false);
   if (persist) rememberLanguage(language);
@@ -300,26 +425,27 @@ function resetImageFallback(image) {
 }
 
 function updatePreview(preview) {
-  if (!new Set(["en", "he"]).has(preview)) return;
+  if (!new Set(["en", "es", "he"]).has(preview)) return;
+  const suffix = preview[0].toUpperCase() + preview.slice(1);
   state.preview = preview;
   const image = document.querySelector("#product-preview");
   if (image) {
-    const src = preview === "he" ? image.dataset.heSrc : image.dataset.enSrc;
+    const src = image.dataset[preview + "Src"];
     if (image.getAttribute("src") !== src) {
       resetImageFallback(image);
       image.setAttribute("src", src);
     }
-    image.alt = getCopy(preview === "he" ? "experience.altHe" : "experience.altEn");
+    image.alt = getCopy("experience.alt" + suffix);
   }
   const caption = document.querySelector("#preview-caption");
-  if (caption) { caption.dataset.i18n = preview === "he" ? "experience.captionHe" : "experience.captionEn"; caption.textContent = getCopy(caption.dataset.i18n); }
+  if (caption) { caption.dataset.i18n = "experience.caption" + suffix; caption.textContent = getCopy(caption.dataset.i18n); }
   document.querySelectorAll("[data-preview]").forEach((button) => {
     const selected = button.dataset.preview === preview;
     button.setAttribute("aria-selected", String(selected));
     button.tabIndex = selected ? 0 : -1;
   });
   const panel = document.querySelector("#preview-panel");
-  if (panel) panel.setAttribute("aria-labelledby", preview === "he" ? "preview-he-tab" : "preview-en-tab");
+  if (panel) panel.setAttribute("aria-labelledby", "preview-" + preview + "-tab");
 }
 
 function createThemeSelector() {
@@ -530,7 +656,7 @@ function initialise() {
   bindTabKeyboard(".stage-tabs", "[data-preview]", (button) => { updatePreview(button.dataset.preview); button.focus(); });
   bindTabKeyboard("#theme-selector", "[data-theme]", (button) => updateTheme(button.dataset.theme));
 
-  renderBars(document.querySelector("#hero-bars"), [42, 61, 53, 72, 66, 82, 58, 75, 69, 87, 79, 92, 73, 84, 88, 76, 94, 83], 34);
+  setupWeek();
   document.querySelector("#year").textContent = String(new Date().getFullYear());
   applyLanguage(safePreference() || (navigator.language?.toLowerCase().startsWith("he") ? "he" : navigator.language?.toLowerCase().startsWith("es") ? "es" : "en"), { persist: false });
   loadFacts();

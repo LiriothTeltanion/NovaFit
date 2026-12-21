@@ -1,7 +1,7 @@
 {
   "schema": "novafit-asset-manifest-v1",
-  "asset_count": 63,
-  "total_bytes": 28197182,
+  "asset_count": 68,
+  "total_bytes": 29457954,
   "assets": [
     {
       "path": "assets/analytics-command-center-animated.svg",
@@ -109,6 +109,7 @@
       "height": 830,
       "animated": false,
       "referenced_by": [
+        "docs/CHANGELOG.md",
         "README.md"
       ],
       "status": "current",
@@ -481,6 +482,87 @@
       "referenced_by": [
         "README.md",
         "README_ES.md"
+      ],
+      "status": "current",
+      "privacy": "public-demo"
+    },
+    {
+      "path": "assets/novafit-web-desktop.png",
+      "bytes": 418447,
+      "sha256": "b439427572ded2c751bcac30e69044e1ed0f8afc523f2aa53ec9bc86d269482a",
+      "media_type": "image/png",
+      "width": 1440,
+      "height": 900,
+      "animated": false,
+      "referenced_by": [
+        "docs/CHANGELOG.md",
+        "README.md",
+        "README_ES.md",
+        "README_HE.md"
+      ],
+      "status": "current",
+      "privacy": "public-demo"
+    },
+    {
+      "path": "assets/novafit-web-mobile.png",
+      "bytes": 202075,
+      "sha256": "6bdc04cf19a754036c3b66db62a5533fa6fe88ff7462b0325bc8b5c5d4a8bc7d",
+      "media_type": "image/png",
+      "width": 390,
+      "height": 844,
+      "animated": false,
+      "referenced_by": [
+        "docs/CHANGELOG.md",
+        "README.md",
+        "README_ES.md",
+        "README_HE.md"
+      ],
+      "status": "current",
+      "privacy": "public-demo"
+    },
+    {
+      "path": "assets/novafit-week-en.png",
+      "bytes": 213787,
+      "sha256": "316c9075b570584afed7c344434fce7d5d485e9d40df04dbc8aca4aebb40b027",
+      "media_type": "image/png",
+      "width": 1440,
+      "height": 900,
+      "animated": false,
+      "referenced_by": [
+        "docs/CHANGELOG.md",
+        "README.md"
+      ],
+      "status": "current",
+      "privacy": "public-demo"
+    },
+    {
+      "path": "assets/novafit-week-es.png",
+      "bytes": 212744,
+      "sha256": "67b64932612a0106f1170d9cb8af35c8047a17cdef1ff75d4c6846bc760e5290",
+      "media_type": "image/png",
+      "width": 1440,
+      "height": 900,
+      "animated": false,
+      "referenced_by": [
+        "docs/CHANGELOG.md",
+        "README.md",
+        "README_ES.md"
+      ],
+      "status": "current",
+      "privacy": "public-demo"
+    },
+    {
+      "path": "assets/novafit-week-he.png",
+      "bytes": 213719,
+      "sha256": "fac275aa826835b77e48e88fba79574ae538fb04772568f4e5838cb2b7e1c47e",
+      "media_type": "image/png",
+      "width": 1440,
+      "height": 900,
+      "animated": false,
+      "referenced_by": [
+        "docs/CHANGELOG.md",
+        "README.md",
+        "README_HE.md"
       ],
       "status": "current",
       "privacy": "public-demo"

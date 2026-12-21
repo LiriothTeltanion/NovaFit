@@ -1,0 +1,206 @@
+/* Dawn over a ridge, drawn from the same source as the Windows week view. */
+:root {
+  --bg: #081726;
+  --bg-raised: #0e253a;
+  --surface: rgb(19 44 65 / 82%);
+  --surface-soft: rgb(29 66 87 / 61%);
+  --surface-strong: #14334b;
+  --line: rgb(179 218 245 / 20%);
+  --line-strong: rgb(179 218 245 / 40%);
+  --text: #f5fbff;
+  --muted: #bed1e2;
+  --faint: #acbfd4;
+}
+body { background: var(--bg); }
+.site-header { background: rgb(7 22 38 / 89%); border-color: var(--line); }
+.nav-shell { width: min(calc(100% - 40px), var(--content)); }
+.brand-mark { background: #182f49; color: #ffba91; border-color: #efac894d; }
+.language-switch { background: #122b43; border-color: #506579; }
+.language-switch button { color: #eef6ff; }
+.language-switch button[aria-pressed="true"], .button-primary { background: #8aebdc; color: #06212c; }
+.button-ghost { background: #132b44b3; color: #fff; border-color: #bfd9ee75; }
+.button-ghost:hover { background: #233c53; }
+.trail { position: relative; isolation: isolate; background: #081726; }
+.trail-art {
+  background: linear-gradient(0deg, #081726 0%, transparent 34%), url("horizon.webp") center top / 100% 100% no-repeat;
+  position: absolute;
+  width: 100%;
+  height: clamp(770px, 68vw, 1120px);
+  max-height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+[dir="rtl"] .trail-art { transform: scaleX(-1); }
+.trail-copy { padding-block: clamp(52px, 5vw, 100px) 42px; max-width: 53%; }
+.trail-copy .eyebrow { color: #9cf2df; font-size: 12px; letter-spacing: .11em; }
+.trail-copy h1 {
+  font-size: clamp(58px, 6.5vw, 98px);
+  max-width: 10ch;
+  line-height: 1;
+  letter-spacing: -.055em;
+  margin: .21em 0 .26em;
+  font-weight: 740;
+  color: #fff;
+  text-wrap: balance;
+}
+:lang(es) .trail-copy h1 { max-width: 12ch; font-size: clamp(48px, 5.9vw, 88px); }
+:lang(he) .trail-copy h1 { max-width: 10.5ch; line-height: 1.06; letter-spacing: -.025em; }
+.trail-copy h1 + p {
+  max-width: 43ch;
+  font-size: clamp(17px, 1.37vw, 21px);
+  line-height: 1.52;
+  color: #d3e4ef;
+  margin: 0;
+  text-wrap: pretty;
+}
+.trail-actions { margin-block-start: 24px; display: flex; flex-wrap: wrap; gap: 12px; }
+.trail-actions .button { min-height: 48px; padding: 10px 19px; border-radius: 14px; }
+.trail-panel {
+  --signal: #92eddc;
+  --track: #6384a7;
+  display: grid;
+  grid-template-columns: 35fr 65fr;
+  align-items: center;
+  border-radius: 28px;
+  border: 1px solid #b8def148;
+  background: #102840;
+  box-shadow: 0 18px 50px #010d1c4f, inset 0 1px 1px #fff2;
+  padding: clamp(20px, 2vw, 33px) clamp(23px, 3.2vw, 48px);
+  gap: 4%;
+}
+.trail-panel[data-measure="water"] { --signal: #95ceff; }
+@supports ((backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px))) {
+  .trail-panel, .product-stage, .lab-panel {
+    background: linear-gradient(115deg, #17314ccd, #102337ac);
+    backdrop-filter: blur(22px) saturate(145%);
+    -webkit-backdrop-filter: blur(22px) saturate(145%);
+  }
+}
+.trail-daily { padding-inline-end: 11%; border-inline-end: 1px solid #e3f3ff36; }
+.trail-daily, .trail-graph, .trail-tools > * { min-width: 0; }
+.trail-caption {
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--signal);
+  font: 700 12px/1.5 var(--font-mono);
+}
+.trail-date { display: block; font-weight: 600; font-size: 18px; margin-top: .65rem; }
+#trail-value {
+  display: block;
+  font-size: clamp(28px, 3.2vw, 48px);
+  font-weight: 700;
+  letter-spacing: -.035em;
+  color: white;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  margin-block: 2px 7px;
+}
+#trail-goal { display: block; font-size: 14px; color: #d2e4ef; }
+.trail-meter { background: #3e5a72; height: 6px; border-radius: 8px; margin-block-start: .9rem; }
+.trail-meter i { display: block; height: 100%; background: var(--signal); border-radius: inherit; }
+.trail-tools { display: flex; gap: 10px; justify-content: space-between; align-items: center; }
+.trail-tools p { margin: 0; font-weight: 670; color: #edf9ff; }
+.trail-switch { display: flex; background: #07192dc2; border: 1px solid #bdddfa40; border-radius: 12px; padding: 3px; }
+.trail-panel button { background: transparent; color: #d6e6f4; border: none; border-radius: 9px; cursor: pointer; }
+.trail-switch button { min-height: 36px; min-width: 75px; font-size: 14px; font-weight: 650; }
+.trail-panel button:hover { background: #c6e8ff26; }
+.trail-panel button:focus-visible, .trail-actions a:focus-visible { outline: 3px solid #ffdb89; outline-offset: 3px; }
+.trail-switch button[aria-pressed="true"] { color: #07192b; background: var(--signal); }
+#trail-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 6px; gap: 4px; }
+#trail-days button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+  gap: 7px;
+  padding: 6px 0;
+  height: 134px;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 510;
+}
+#trail-days i {
+  flex: 0 0 auto;
+  width: min(58%, 38px);
+  min-height: 3px;
+  background: linear-gradient(#92b5cd, var(--track));
+  border-radius: 9px 9px 3px 3px;
+}
+#trail-days [data-empty="true"] i { background: transparent; position: relative; }
+#trail-days [data-empty="true"] i::after { content: "—"; position: absolute; inset: auto 0 0; }
+#trail-days button[aria-pressed="true"] { background: #a3e3ff1c; color: var(--signal); font-weight: 750; }
+#trail-days button[aria-pressed="true"] span { text-decoration: underline; text-underline-offset: 4px; }
+#trail-days [aria-pressed="true"][data-empty="false"] i { background: var(--signal); }
+@media (prefers-reduced-motion: no-preference) {
+  #trail-days i { transition: height .2s; }
+  .trail-meter i { transition: width .2s; }
+}
+.trail-note { margin: 14px 0 0; padding-block-end: 32px; font-size: 14px; color: #c1d4e4; text-align: center; }
+.section { padding-block: clamp(60px, 7vw, 105px); }
+.section-heading h2 { text-wrap: balance; }
+.product-stage img, .theme-preview img { aspect-ratio: auto; object-fit: contain; }
+.facts-band { background: #0a1e30; }
+.feature-card, .lab-metrics article, .backup-card, .release-card { border-color: var(--line); }
+.stage-tabs button, .range-switch button { min-height: 40px; }
+:lang(he) .trail-caption { letter-spacing: normal; font-family: inherit; }
+
+@media (max-width: 960px) {
+  .trail-copy { padding-block-start: 36px; max-width: 52%; }
+  .trail-copy h1 + p { text-shadow: 0 2px 6px #051324; }
+  .trail-art { height: 800px; background-size: 100% 100%, auto 100%; background-position: center top, 59% top; }
+  .trail-actions .button { font-size: 13px; padding-inline: 12px; }
+  .trail-panel { grid-template-columns: 39fr 61fr; }
+  .trail-daily { padding-inline-end: 6%; }
+  .trail-switch button { min-width: 62px; }
+  #trail-goal { font-size: 13px; }
+  .nav-links { background: #102337; }
+}
+@media (max-width: 720px) {
+  .trail-art {
+    height: 570px;
+    background-size: 100% 100%, 100% 100%, auto 513px;
+    background-image: linear-gradient(0deg, #081726 9%, transparent 41%),
+      linear-gradient(105deg, #06182df7, #06182dbf 28%, transparent 68%), url("horizon.webp");
+    background-position: center, center, 67% top;
+  }
+  .trail-copy { max-width: 100%; padding-block: 32px 25px; }
+  .trail-copy .eyebrow { font-size: 10.5px; }
+  .trail-copy h1, :lang(es) .trail-copy h1, :lang(he) .trail-copy h1 {
+    font-size: clamp(36px, 9.6vw, 57px); max-width: 9ch; line-height: 1.03; margin: 12px 0 56px;
+  }
+  :lang(es) .trail-copy h1 { font-size: clamp(31px, 8.4vw, 50px); max-width: 11ch; }
+  .trail-copy h1 + p { font-size: 16px; max-width: 40ch; color: #fff; text-shadow: 0 1px 4px #07192b; }
+  .trail-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-block-start: 16px; }
+  .trail-actions .button { padding: 8px; line-height: 1.3; font-size: 13px; gap: 4px; }
+  .trail-panel { grid-template-columns: 1fr; gap: 18px; padding: 18px 16px 12px; border-radius: 20px; }
+  .trail-daily { padding: 0; border: 0; }
+  .trail-caption { font-size: 10.5px; }
+  .trail-date { font-size: 15px; margin-top: 5px; }
+  #trail-value { font-size: 30px; margin-block: 0 3px; }
+  .trail-meter { height: 5px; margin-block-start: 10px; }
+  .trail-tools p { font-size: 14px; }
+  .trail-switch button { padding-inline: 9px; min-width: 58px; }
+  #trail-days { gap: 2px; margin-inline: -4px; }
+  #trail-days button { height: 110px; font-size: 12px; }
+  .trail-note { margin: 10px 6px 0; font-size: 12px; }
+  .section-shell, .section-shell > *, .section-shell > * > * { min-width: 0; }
+  .nav-shell { width: calc(100% - 24px); gap: 8px; }
+  .section-heading h2, .privacy-copy h2, .release-card h2, .backup-card h2 { overflow-wrap: anywhere; text-wrap: balance; }
+  .theme-selector { width: 100%; min-width: 0; }
+  .privacy-vault { min-height: clamp(300px, 100vw, 480px); transform: none; margin-inline: 0; }
+  .ring-three { width: min(100%, 450px); }
+  .ring-two { width: min(81%, 370px); }
+  .ring-one { width: min(62%, 270px); }
+  .vault-core { width: min(44%, 170px); }
+  .stage-tabs { width: 100%; }
+  .stage-tabs button { flex: 1; padding: 5px 7px; font-size: 12px; }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .trail-panel, .site-header, .product-stage, .lab-panel, .button-ghost { background: #102337; backdrop-filter: none; }
+  .trail-copy { background: #071b2e; border-radius: 12px; padding: 20px; }
+}
+@media (forced-colors: active) {
+  .trail-panel button { border: 1px solid ButtonText; }
+  .trail-panel button[aria-pressed="true"] { outline: 2px solid Highlight; }
+  #trail-days i, .trail-meter i { background: Highlight; forced-color-adjust: none; }
+}

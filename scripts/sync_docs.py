@@ -144,6 +144,7 @@ def build_project_manifest(asset_manifest: dict[str, Any], test_count: int) -> d
             "source_fallback": "run_novafit.bat",
         },
         "capabilities": [
+            "interactive seven-day journal with editable dates and gap-aware totals",
             "multi-profile SQLite isolation",
             "Hebrew right-to-left interface",
             "four analytics studios",
@@ -164,8 +165,8 @@ def build_project_manifest(asset_manifest: dict[str, Any], test_count: int) -> d
             "count": asset_manifest["asset_count"],
             "total_bytes": asset_manifest["total_bytes"],
             "hero": "assets/novafit-ultimate-banner-animated.svg",
-            "poster": "assets/novafit-ultimate-gui.png",
-            "hebrew": "assets/hebrew-rtl-command-center.png",
+            "poster": "assets/novafit-week-en.png",
+            "hebrew": "assets/novafit-week-he.png",
             "manifest": "assets/manifest.json",
         },
     }
