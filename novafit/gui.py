@@ -66,6 +66,7 @@ from .themes import (
     theme_labels,
 )
 from .weather import format_weather, get_weather
+from .week_view import COPY as WEEK_COPY, WeekPanel
 
 LOGGER = logging.getLogger(__name__)
 JobResult = TypeVar("JobResult")
@@ -369,7 +370,7 @@ class NovaFitApp(tk.Tk):
             background=palette["panel"],
             foreground=palette["muted"],
             anchor=anchor,
-            padding=(8, 9),
+            padding=(8, 6),
             borderwidth=0,
             font=("Segoe UI", -13, "bold"),
         )
@@ -383,7 +384,7 @@ class NovaFitApp(tk.Tk):
             background=palette["panel_alt"],
             foreground=palette["accent"],
             anchor=anchor,
-            padding=(8, 9),
+            padding=(8, 6),
             borderwidth=0,
             font=("Segoe UI", -13, "bold"),
         )
@@ -479,6 +480,7 @@ class NovaFitApp(tk.Tk):
         sidebar.pack_propagate(False)
         self.nav_buttons: dict[str, ttk.Button] = {}
         navigation = (
+            ("week", "week", WEEK_COPY[self.language]["week"]),
             ("analytics", "dashboard", self.t("nav_dashboard")),
             ("motivation", "motivation", self.t("nav_motivation")),
             ("recommendations", "recommendations", self.t("nav_recommendations")),
@@ -522,6 +524,7 @@ class NovaFitApp(tk.Tk):
             content, textvariable=self.status_var, style="Subtitle.TLabel", anchor="e" if rtl else "w"
         ).pack(side="bottom", fill="x", pady=(5, 0))
         self.notebook.pack(fill="both", expand=True)
+        self.week_tab = ttk.Frame(self.notebook, style="Panel.TFrame")
         self.dashboard_tab = ttk.Frame(self.notebook, style="Panel.TFrame", padding=0)
         self.motivation_tab = ttk.Frame(self.notebook, style="Panel.TFrame", padding=0)
         self.recommendations_tab = ttk.Frame(self.notebook, style="Panel.TFrame", padding=0)
@@ -530,6 +533,7 @@ class NovaFitApp(tk.Tk):
         self.profiles_tab = ttk.Frame(self.notebook, style="Panel.TFrame", padding=0)
         self.tools_tab = ttk.Frame(self.notebook, style="Panel.TFrame", padding=18)
         tabs = (
+            (self.week_tab, WEEK_COPY[self.language]["week"]),
             (self.dashboard_tab, self.t("tab_analytics")),
             (self.motivation_tab, self.t("tab_motivation")),
             (self.recommendations_tab, self.t("tab_coach")),
@@ -541,6 +545,7 @@ class NovaFitApp(tk.Tk):
         for frame, label in tabs:
             self.notebook.add(frame, text=label)
         self.page_frames = {
+            "week": self.week_tab,
             "analytics": self.dashboard_tab,
             "motivation": self.motivation_tab,
             "recommendations": self.recommendations_tab,
@@ -549,6 +554,10 @@ class NovaFitApp(tk.Tk):
             "profiles": self.profiles_tab,
             "tools": self.tools_tab,
         }
+        self.week_panel = WeekPanel(
+            self.week_tab, self.language, self._open_week_day, lambda: self._select_page("analytics")
+        )
+        self.week_panel.pack(fill="both", expand=True)
         self._build_dashboard_tab()
         self._build_motivation_tab()
         self._build_recommendations_tab()
@@ -556,8 +565,8 @@ class NovaFitApp(tk.Tk):
         self._build_entries_tab()
         self._build_profiles_tab()
         self._build_tools_tab()
-        self.current_page = getattr(self, "current_page", "analytics")
-        self._select_page(self.current_page if self.current_page in self.page_frames else "analytics")
+        self.current_page = getattr(self, "current_page", "week")
+        self._select_page(self.current_page if self.current_page in self.page_frames else "week")
 
     def _refresh_brand(self) -> None:
         self.brand_icon = self.icon_factory.get("app", self.palette, 38, state="active")
@@ -993,6 +1002,7 @@ class NovaFitApp(tk.Tk):
         try:
             entries = self.database.list(limit=None)
             self._populate_tree(entries)
+            self.week_panel.refresh(entries, self.settings, self.palette)
             stats = calculate_dashboard(entries, self.settings)
             self.dashboard_panel.refresh(entries, stats, self.settings)
             self.motivation_panel.refresh(entries, stats, self.settings)
@@ -1058,6 +1068,21 @@ class NovaFitApp(tk.Tk):
             self._canonical_mood(self.mood_var.get()),
             self.note_var.get(),
         )
+
+    def _open_week_day(self, chosen: date) -> None:
+        """Stage the selected day for editing, without replacing an unsaved draft."""
+        if self._entry_fields() != self._saved_form:
+            self._select_page("add")
+            self._set_status(self.t("resume_draft"))
+            return
+        entry = self.database.get(chosen.isoformat())
+        if entry:
+            self._open_entry(entry)
+            return
+        self._clear_entry_form()
+        self.entry_date_var.set(chosen.isoformat())
+        self._saved_form = self._entry_fields()
+        self._select_page("add")
 
     def _open_today(self) -> None:
         if self._entry_fields() != self._saved_form:
@@ -1500,7 +1525,7 @@ class NovaFitApp(tk.Tk):
         self.update_idletasks()
 
     def _rebuild_interface(self) -> None:
-        current_page = getattr(self, "current_page", "analytics")
+        current_page = getattr(self, "current_page", "week")
         current_mood = self._canonical_mood(self.mood_var.get())
         current_chart_view = self._canonical_chart_view(self.chart_view_var.get())
         for child in self.winfo_children():

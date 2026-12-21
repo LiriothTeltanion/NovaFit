@@ -7,7 +7,7 @@
 
 <div align="center">
 
-# NovaFit Ultimate 4.3 💙
+# NovaFit Ultimate 4.4 💙
 
 ### Local-first wellness intelligence · full EN/ES/HE · purposeful motion · verified backups · explainable analytics
 
@@ -37,6 +37,20 @@
 - **Built with:** Python, Tkinter/ttk, SQLite, unittest and GitHub Actions.
 - **Try it:** open the [live showcase](https://liriothteltanion.github.io/NovaFit/) or download the [Windows build from release v4.2.0](https://github.com/LiriothTeltanion/NovaFit/releases/tag/v4.2.0).
 
+## My week · 4.4.0
+
+Pick any of the last seven days, switch between steps and water and open its entry. Want to revisit last week? Use **Earlier** and **Later**. **Today** returns to the current window. An unfinished entry opens first so a date change cannot silently replace your work.
+
+[![Windows app with six logged days, a missing Tuesday and a Saturday with zero steps](./assets/novafit-week-en.png)](./assets/novafit-week-en.png)
+
+**Try the [interactive browser sample](https://liriothteltanion.github.io/NovaFit/).** Select Saturday, then Tuesday. Zero contributes to the average and a missing entry does not. The browser uses a fixed sample. Editing and local SQLite storage are available in the desktop source.
+
+[![Desktop browser preview of the seven-day sample and metric switch](./assets/novafit-web-desktop.png)](https://liriothteltanion.github.io/NovaFit/)
+
+[Mobile preview](./assets/novafit-web-mobile.png) · [Spanish desktop](./assets/novafit-week-es.png) · [Hebrew desktop](./assets/novafit-week-he.png) · [Change history](./docs/CHANGELOG.md)
+
+_Captured 21 December 2026 with synthetic data. Run the source for 4.4.0 using the [Windows quickstart](#-windows-quickstart). The [packaged download](https://github.com/LiriothTeltanion/NovaFit/releases/tag/v4.2.0) is 4.2.0._
+
 ## Explore a day on the desktop
 
 Select a day with the pointer or arrow keys. Home and End jump to the edges of the range. The two charts share one date and use separate scales for steps and water. A gap means the day was left blank. A recorded zero stays visible.
@@ -47,7 +61,7 @@ _Screenshot from the 4.3 development branch with generated data. Windows downloa
 
 ## 🌌 Product vision
 
-NovaFit is Kevin “Lirioth” Cusnir's private desktop and terminal application for recording daily steps, water, optional calories, mood and notes. Version **4.2.0** turns it into a more polished, honest and maintainable **Wellness Intelligence Studio** with:
+NovaFit is Kevin “Lirioth” Cusnir's private desktop and terminal application for recording daily steps, water, optional calories, mood and notes. The capabilities introduced through 4.2 remain available in 4.4.
 
 - multiple isolated local user profiles;
 - complete English, Spanish and Hebrew interface copy;
@@ -100,7 +114,7 @@ permissions. See [PAGES_AND_RELEASES.md](docs/PAGES_AND_RELEASES.md).
 
 The application tests, smoke checks and profile generation had all passed. The final package audit failed only because it found `NovaFit/data/novafit.db` — a legitimate runtime database created by actual use of the program.
 
-Version 4.2 preserves two contexts deliberately:
+The public showcase and the Windows app have different roles.
 
 | Context | Database behavior | Audit behavior |
 |---|---|---|

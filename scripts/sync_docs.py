@@ -76,7 +76,8 @@ def build_asset_manifest() -> dict[str, Any]:
             continue
         relative = path.relative_to(ROOT).as_posix()
         width, height = _dimensions(path)
-        references = [name for name, content in markdown.items() if path.name in content]
+        # Sort relative strings explicitly. Native Path ordering folds case only on Windows.
+        references = sorted(name for name, content in markdown.items() if path.name in content)
         assets.append(
             {
                 "path": relative,
@@ -144,6 +145,7 @@ def build_project_manifest(asset_manifest: dict[str, Any], test_count: int) -> d
             "source_fallback": "run_novafit.bat",
         },
         "capabilities": [
+            "interactive seven-day journal with editable dates and gap-aware totals",
             "multi-profile SQLite isolation",
             "Hebrew right-to-left interface",
             "four analytics studios",
@@ -164,8 +166,8 @@ def build_project_manifest(asset_manifest: dict[str, Any], test_count: int) -> d
             "count": asset_manifest["asset_count"],
             "total_bytes": asset_manifest["total_bytes"],
             "hero": "assets/novafit-ultimate-banner-animated.svg",
-            "poster": "assets/novafit-ultimate-gui.png",
-            "hebrew": "assets/hebrew-rtl-command-center.png",
+            "poster": "assets/novafit-week-en.png",
+            "hebrew": "assets/novafit-week-he.png",
             "manifest": "assets/manifest.json",
         },
     }

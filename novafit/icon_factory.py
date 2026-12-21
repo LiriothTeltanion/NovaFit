@@ -16,6 +16,7 @@ from typing import Any
 
 ICON_NAMES: tuple[str, ...] = (
     "app",
+    "week",
     "dashboard",
     "motivation",
     "recommendations",
@@ -178,6 +179,11 @@ class IconFactory:
                 width=thin,
                 joint="curve",
             )
+        elif name == "week":
+            for index, level in enumerate((0.53, 0.41, 0.30)):
+                x = (0.30 + index * 0.19) * size
+                draw.line((x, size * level, x, size * 0.68),
+                          fill=accent if index != 1 else accent_alt, width=stroke)
         elif name == "dashboard":
             boxes = (
                 (0.25, 0.25, 0.46, 0.47),
