@@ -76,7 +76,8 @@ def build_asset_manifest() -> dict[str, Any]:
             continue
         relative = path.relative_to(ROOT).as_posix()
         width, height = _dimensions(path)
-        references = [name for name, content in markdown.items() if path.name in content]
+        # Sort relative strings explicitly. Native Path ordering folds case only on Windows.
+        references = sorted(name for name, content in markdown.items() if path.name in content)
         assets.append(
             {
                 "path": relative,
