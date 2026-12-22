@@ -27,6 +27,24 @@ All notable NovaFit changes are documented here.
 - SQLite schema 5 adds the `workouts` table. The upgrade is additive; daily records are not rewritten.
   A schema-5 file is refused by older releases through the existing newer-schema guard.
 
+## 4.4.0 · Source and browser preview · 2026-12-21 09:19 Asia/Jerusalem
+
+- The [desktop week](../assets/novafit-week-en.png) now opens first. Select a date, switch between steps and water, revisit earlier windows or open analytics. Blank days are editable, a recorded zero counts toward the average and existing drafts take priority.
+- The [Spanish view](../assets/novafit-week-es.png) and [right-to-left Hebrew view](../assets/novafit-week-he.png) use the same local profile and date rules. On a focused date, use Left, Right, Home and End. High contrast and reduced motion both enable solid panels.
+- The [browser demo](../assets/novafit-web-desktop.png) offers a fixed, interactive sample, keyboard dates and three desktop screenshots. [Mobile](../assets/novafit-web-mobile.png) now fits the viewport without horizontal page scrolling.
+- The landscape is drawn locally in Python. Regenerate the web illustration with `python -m novafit.horizon` from the repository root.
+- This entry covers source and Pages. [Windows 4.2.0](https://github.com/LiriothTeltanion/NovaFit/releases/tag/v4.2.0) is the packaged build at this date.
+
+## 4.3.0 · Previous source view
+
+- The [daily overview](../assets/daily-overview-en.png) introduced linked steps and hydration charts with explicit gaps. It remains available from Command Center.
+
+## Unreleased
+
+### Fixed
+
+- The workspace package audit now skips Python virtual environments under any folder name, detected by their `pyvenv.cfg`, so `scripts/verify.py` no longer fails on third-party files such as certifi's `cacert.pem` inside an environment that is not called `.venv` or `venv`. Covered by `tests/test_package_audit_virtualenv.py`.
+
 ## 4.2.0 — 2026-07-16 · Public Showcase and One-Click Delivery
 
 ### Added

@@ -1,11 +1,6 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/novafit-ultimate-gui.png" />
-  <img src="./assets/novafit-ultimate-banner-animated.svg" width="100%" alt="Banner animado de NovaFit Ultimate 4.2" />
-</picture>
-
-# NovaFit Ultimate 4.2 💙
+# NovaFit Ultimate 4.4 💙
 
 ### Inteligencia de bienestar local · perfiles múltiples · EN/ES/HE · 12 temas · recomendaciones explicables · analítica avanzada
 
@@ -18,9 +13,31 @@
 
 ---
 
+## Mi semana · 4.4.0
+
+Elige un día, alterna entre pasos y agua y abre el registro para editarlo. **Anterior** y **Siguiente** cambian de semana. **Hoy** vuelve al periodo actual. Si hay un borrador pendiente, se abre primero para evitar perderlo.
+
+[![Aplicación para Windows en español con seis días registrados, un martes vacío y un sábado con cero pasos](./assets/novafit-week-es.png)](./assets/novafit-week-es.png)
+
+Prueba el sábado y el martes en la [demo interactiva](https://liriothteltanion.github.io/NovaFit/). Un cero cuenta para la media. Un día sin registro queda fuera. La web muestra una semana ficticia. La edición y la base SQLite están en el escritorio.
+
+[![Demostración web de siete días en una pantalla grande](./assets/novafit-web-desktop.png)](https://liriothteltanion.github.io/NovaFit/)
+
+[Vista móvil](./assets/novafit-web-mobile.png) · [Historial](./docs/CHANGELOG.md)
+
+_Capturas del 21-12-2026 con datos de ejemplo. Para usar la 4.4.0, ejecuta el código fuente. La [descarga de Windows](https://github.com/LiriothTeltanion/NovaFit/releases/tag/v4.2.0) corresponde a la 4.2.0._
+
+## Explora un día en el escritorio
+
+Elige un día con el puntero o las flechas. Inicio y Fin saltan a los extremos del intervalo. Los gráficos comparten la fecha y cada uno usa su propia escala. Los días sin registro dejan un hueco. Un cero anotado se conserva.
+
+![Pasos y agua de un perfil de ejemplo](./assets/daily-overview-es.png)
+
+_Captura de la rama de desarrollo 4.3 con datos ficticios. La descarga para Windows corresponde a la versión publicada._
+
 ## 🌌 Visión
 
-NovaFit es la aplicación local de escritorio y terminal de Kevin “Lirioth” Cusnir para registrar pasos, agua, calorías opcionales, estado de ánimo y notas privadas. La edición **4.2.0** la convierte en un **Wellness Intelligence Studio** más pulido, honesto y mantenible:
+NovaFit es la aplicación local de escritorio y terminal de Kevin “Lirioth” Cusnir para registrar pasos, agua, calorías opcionales, estado de ánimo y notas privadas. Las funciones de la edición 4.2 siguen presentes en la 4.4.
 
 - perfiles de usuario aislados;
 - textos completos en inglés, español y hebreo;
@@ -384,6 +401,16 @@ MIT. Consulta [LICENSE](LICENSE).
 
 **Construye con constancia. Lee los datos con honestidad. Protege la recuperación.** 💙
 
+<details>
+<summary>Diseño de escritorio anterior · 4.2</summary>
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/novafit-ultimate-gui.png" />
+  <img src="./assets/novafit-ultimate-banner-animated.svg" width="100%" alt="Banner animado de NovaFit Ultimate 4.2" />
+</picture>
+
 **NovaFit Ultimate 4.2 · Wellness Intelligence Studio · 2026-07-16**
+
+</details>
 
 </div>
