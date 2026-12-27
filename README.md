@@ -11,9 +11,16 @@
 
 ### Local-first wellness intelligence · full EN/ES/HE · purposeful motion · verified backups · explainable analytics
 
-[![CI](https://github.com/LiriothTeltanion/NovaFit/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/LiriothTeltanion/NovaFit/actions/workflows/quality.yml)
-[![Live](https://img.shields.io/badge/live-open-0e7490)](https://liriothteltanion.github.io/NovaFit/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-475569)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/LiriothTeltanion/NovaFit/quality.yml?branch=main&label=CI&logo=githubactions&logoColor=white)](https://github.com/LiriothTeltanion/NovaFit/actions/workflows/quality.yml)
+[![Live](https://img.shields.io/badge/live-browser%20sample-0e7490?logo=googlechrome&logoColor=white)](https://liriothteltanion.github.io/NovaFit/)
+[![Latest release](https://img.shields.io/github/v/release/LiriothTeltanion/NovaFit?label=release&logo=github&color=2563eb)](https://github.com/LiriothTeltanion/NovaFit/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-475569?logo=opensourceinitiative&logoColor=white)](LICENSE)
+[![Repository size](https://img.shields.io/github/repo-size/LiriothTeltanion/NovaFit?label=repo%20size&logo=github&color=7c3aed)](https://github.com/LiriothTeltanion/NovaFit)
+[![Last commit](https://img.shields.io/github/last-commit/LiriothTeltanion/NovaFit?logo=git&logoColor=white&color=ea580c)](https://github.com/LiriothTeltanion/NovaFit/commits/main)
+
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
+![Languages](https://img.shields.io/badge/languages-EN%20%C2%B7%20ES%20%C2%B7%20HE-be185d?logo=googletranslate&logoColor=white)
 
 **Turn daily signals into a sustainable, understandable system — without sending personal wellness records to a server.**
 
