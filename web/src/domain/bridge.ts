@@ -16,7 +16,7 @@ export function exportPayload(entries: HealthEntry[], sessions: WorkoutSession[]
     metadata: {
       exported_at: exportedAt.toISOString().slice(0, 19),
       application: 'NovaFit web',
-      version: '0.2.0',
+      version: '0.3.0',
       timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
       total_entries: entries.length,
       schema: 'novafit-health-export-v2',

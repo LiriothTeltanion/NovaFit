@@ -1,6 +1,7 @@
 /* NovaFit web design system. Colours come from the 12 desktop themes (theme.ts writes --nf-*).
    Layout uses logical properties only (inline-start/end), so Hebrew mirrors without extra rules. */
 :root {
+  --nf-horizon: url("../../site/horizon.webp?inline");
   --nf-bg: #061314;
   --nf-panel: #0a2223;
   --nf-panel-alt: #103334;
@@ -317,7 +318,7 @@ a.nav:hover { background: color-mix(in srgb, var(--nf-accent) 10%, transparent);
   inset: 0;
   z-index: -1;
   background: linear-gradient(90deg, var(--nf-panel-alt) 12%, transparent 93%),
-    url("../../site/horizon.webp?inline") right 25% / cover no-repeat;
+    var(--nf-horizon) right 25% / cover no-repeat;
 }
 [dir="rtl"] .horizon::before { transform: scaleX(-1); }
 .horizon .hero__title { max-inline-size: 30ch; }

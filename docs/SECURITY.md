@@ -41,6 +41,8 @@ The Pages workflow deploys only after a green same-repository push to `main`.
 
 ## Weather boundary
 
+The browser journal restricts production fetches to `https://api.open-meteo.com`. A manual check uses coordinates from a fixed city list and sends no referrer or credentials. The provider can see the connection IP. The result and city choice stay in memory until the dialog closes. The offline worker ignores other origins. [Weather behavior and attribution](../web/README.md#optional-weather)
+
 The optional weather request includes:
 
 ```text

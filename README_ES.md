@@ -13,11 +13,13 @@
 
 ---
 
-## 🌄 Diario web · 0.2.0
+## 🌄 Diario web · 0.3.0
 
 [**Probar la demo**](https://liriothteltanion.github.io/NovaFit/app/?demo=1&lang=es) · [Abrir mi diario](https://liriothteltanion.github.io/NovaFit/app/?lang=es) · [Guía técnica](web/README.md)
 
-[![Diario de ejemplo en español con siete semanas de datos y gráficos de pasos y agua](web/docs/dashboard-es.png)](https://liriothteltanion.github.io/NovaFit/app/?demo=1&lang=es)
+[![Panel en español con amanecer en el lago, siete días seleccionables y datos ficticios de pasos y agua](web/docs/dashboard-es.png)](https://liriothteltanion.github.io/NovaFit/app/?demo=1&lang=es)
+
+Elige un día bajo el lago para ver o editar tus pasos y el agua registrada. Toca **Amanecer** para cambiar el paisaje. Tras la primera carga, los paisajes y el diario funcionan sin conexión. **Clima** solo consulta Open-Meteo al elegir una ciudad y pulsar **Consultar**. El servicio recibe las coordenadas del centro de la ciudad y la dirección IP. Los registros siguen en el dispositivo.
 
 Cambia un día en la demo y vuelve al centro de mando. Los gráficos se actualizan y los cambios se borran al recargar. En **Abrir mi diario**, los registros se guardan en este navegador. Quien use el mismo perfil del navegador podrá verlos. Antes de borrar los datos del sitio, exporta una copia en JSON.
 

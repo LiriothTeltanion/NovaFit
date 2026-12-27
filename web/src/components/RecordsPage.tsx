@@ -9,15 +9,28 @@ interface Props {
   entries: HealthEntry[];
   today: string;
   demo?: boolean;
+  initialDate?: string;
   onSave: (entry: HealthEntry) => Promise<void>;
   onDelete: (date: string) => Promise<void>;
 }
 
 const blank = (today: string) => ({ date: today, steps: '', waterL: '', calories: '', mood: '', note: '' });
 
-export function RecordsPage({ language, entries, today, demo, onSave, onDelete }: Props) {
+const formFor = (entry: HealthEntry) => ({
+  date: entry.date,
+  steps: String(entry.steps),
+  waterL: String(entry.waterL),
+  calories: entry.calories == null ? '' : String(entry.calories),
+  mood: entry.mood?.toLowerCase() ?? '',
+  note: entry.note ?? '',
+});
+
+export function RecordsPage({ language, entries, today, demo, initialDate, onSave, onDelete }: Props) {
   const t = (key: string, values?: Record<string, string | number>) => tr(language, key, values);
-  const [form, setForm] = useState(blank(today));
+  const [form, setForm] = useState(() => {
+    const entry = entries.find((item) => item.date === initialDate);
+    return entry ? formFor(entry) : blank(initialDate ?? today);
+  });
   const [query, setQuery] = useState('');
   const [showAll, setShowAll] = useState(false);
   const [message, setMessage] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null);
@@ -43,7 +56,7 @@ export function RecordsPage({ language, entries, today, demo, onSave, onDelete }
   }
 
   const edit = (e: HealthEntry) => {
-    setForm({ date: e.date, steps: String(e.steps), waterL: String(e.waterL), calories: e.calories == null ? '' : String(e.calories), mood: e.mood?.toLowerCase() ?? '', note: e.note ?? '' });
+    setForm(formFor(e));
     setMessage(null);
     window.scrollTo({ top: 0, behavior: 'auto' });
   };

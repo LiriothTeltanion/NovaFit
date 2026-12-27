@@ -38,7 +38,7 @@
     "source": "site/",
     "kind": "installable-static-showcase",
     "journal": "https://liriothteltanion.github.io/NovaFit/app/",
-    "web_version": "0.2.0",
+    "web_version": "0.3.0",
     "desktop_runtime": false
   },
   "release": {

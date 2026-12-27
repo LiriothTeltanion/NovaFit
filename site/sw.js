@@ -1,7 +1,7 @@
 "use strict";
 
 const CACHE_PREFIX = "novafit-showcase-";
-const CACHE_NAME = `${CACHE_PREFIX}4.4.0-web-0.2.0`;
+const CACHE_NAME = `${CACHE_PREFIX}4.4.0-web-0.3.0`;
 const CORE_SHELL = [
   "./",
   "./index.html",
