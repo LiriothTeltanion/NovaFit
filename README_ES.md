@@ -25,6 +25,12 @@ Cambia un día en la demo y vuelve al centro de mando. Los gráficos se actualiz
 
 [Gráficos de tendencias](web/docs/trends-es.png) · Capturas de Chromium del 27-12-2026 con datos ficticios.
 
+### Un registro de entrenamientos en dos aplicaciones
+
+[![Siete sesiones salieron del escritorio, las siete volvieron desde la web y la segunda importación no añadió duplicados.](docs/training-transfer.svg)](scripts/verify_workout_transfer.py)
+
+[La prueba reproducible](scripts/verify_workout_transfer.py) compara cada campo de un día y siete entrenamientos ficticios. El intercambio es manual. Selecciona el perfil de destino antes de importar y mantén el archivo en privado.
+
 ## Mi semana · 4.4.0
 
 Elige un día, alterna entre pasos y agua y abre el registro para editarlo. **Anterior** y **Siguiente** cambian de semana. **Hoy** vuelve al periodo actual. Si hay un borrador pendiente, se abre primero para evitar perderlo.
@@ -79,7 +85,7 @@ NovaFit es la aplicación local de escritorio y terminal de Kevin “Lirioth” 
 
 Abre **[liriothteltanion.github.io/NovaFit](https://liriothteltanion.github.io/NovaFit/)** para ver la experiencia pública e instalable.
 
-La portada y el diario son aplicaciones instalables independientes. Abre el diario antes de instalarlo para tener acceso sin conexión. Los registros diarios se pueden transferir mediante JSON o CSV. Las sesiones de entrenamiento solo se conservan en el JSON de la web.
+La portada y el diario son aplicaciones instalables independientes. Abre el diario antes de instalarlo para tener acceso sin conexión. Los registros diarios se pueden transferir mediante JSON o CSV. Para transferir entrenamientos entre la web y el código actual de escritorio, usa JSON. La descarga de Windows 4.2.0 omite las sesiones.
 
 La experiencia completa se obtiene mediante el ejecutable de
 [GitHub Releases](https://github.com/LiriothTeltanion/NovaFit/releases/latest)

@@ -38,11 +38,11 @@
 
 | | |
 |---|---|
-| **Storage** | Windows uses local SQLite files. The web journal uses IndexedDB. Transfer daily records by exporting a file. |
+| **Storage** | Windows uses local SQLite files. The web journal uses IndexedDB. Move daily records and training sessions between the current clients with a JSON file. |
 | **Try it** | [Browser sample](https://liriothteltanion.github.io/NovaFit/) · [Windows build 4.2.0](https://github.com/LiriothTeltanion/NovaFit/releases/tag/v4.2.0) · [run 4.4.0 from source](#-windows-quickstart) |
 | **My part** | Product, Python code, interface in English, Spanish and Hebrew, analytics, backups, tests and releases. |
 | **Built with** | Python, Tkinter and SQLite on desktop. React 19, TypeScript, Dexie and Vite on the web. |
-| **Checks** | 141 Python tests in the Windows and Ubuntu matrix. Run 43 web tests and the Chromium journey locally with [these commands](web/README.md#verification). |
+| **Checks** | 161 Python tests in the Windows and Ubuntu matrix, 43 web tests, and a [workout transfer check](scripts/verify_workout_transfer.py). [Run the browser checks](web/README.md#verification). |
 | **Limits** | The demo resets on reload. The journal keeps records in this browser profile. NovaFit gives no medical advice. |
 
 ## 🌄 Browser journal · 0.3.0
@@ -53,11 +53,36 @@ Select a date below the lake to see your steps and water or edit that day. Tap *
 
 Open the [demo](https://liriothteltanion.github.io/NovaFit/app/?demo=1), change a daily entry and return to **Command Center**. A recorded zero counts toward the average. Blank days leave gaps in the chart. Reload to reset the sample.
 
-Choose [**Open my journal**](https://liriothteltanion.github.io/NovaFit/app/) to save records locally. Anyone with access to your browser profile can see them. Export JSON before clearing browser data. Training sessions travel in the web JSON file only.
+Choose [**Open my journal**](https://liriothteltanion.github.io/NovaFit/app/) to save records locally. Anyone with access to your browser profile can see them. Export JSON before clearing browser data. Use JSON to move workouts between the web journal and the current desktop source. The packaged Windows 4.2.0 build ignores workouts.
 
 [Mobile](web/docs/dashboard-en-mobile.png) · [Tendencias en español](web/docs/trends-es.png) · [יומן אימונים בעברית](web/docs/training-he.png) · [Storage and offline behavior](web/README.md#storage-and-offline-behavior)
 
 _Captured in Chromium on 27 December 2026 using synthetic records._
+
+## One training log across two clients
+
+[![Seven workouts left the desktop, seven returned through the web journal, and a repeated import added zero duplicates.](docs/training-transfer.svg)](scripts/verify_workout_transfer.py)
+
+The [Training Log](#-training-log) and the browser journal share a file format.
+Export JSON from one client, choose the right profile in the other, and import
+the file. The transfer is manual. Keep exported files private.
+
+<details>
+<summary>Reproduce the transfer check with synthetic records</summary>
+
+Use Node.js 22.13 or newer and Python 3.13. Run from the repository root.
+
+~~~bash
+npm ci --prefix web --ignore-scripts
+python scripts/verify_workout_transfer.py
+~~~
+
+The check creates two temporary SQLite databases and uses the web journal’s
+TypeScript parser and serializer. It compares one daily entry and seven
+workouts field by field, then imports the same file again to catch duplicates.
+It opens no personal database and starts no listening server.
+
+</details>
 
 ## My week · 4.4.0
 
