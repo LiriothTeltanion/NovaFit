@@ -15,3 +15,7 @@
 *.txt text eol=lf
 *.spec text eol=lf
 *.ico binary
+web/*.mjs text eol=lf
+web/**/*.ts text eol=lf
+web/**/*.tsx text eol=lf
+web/**/*.cjs text eol=lf

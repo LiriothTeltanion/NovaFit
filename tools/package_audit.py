@@ -24,6 +24,7 @@ SKIP_DIRECTORIES = {
     ".pytest_cache",
     ".ruff_cache",
     ".venv",
+    "node_modules",
     "_site",
     "__pycache__",
     "build",
@@ -192,6 +193,8 @@ def audit_distribution_files(root: Path, *, strict_distribution: bool) -> AuditR
         elif is_runtime:
             report.add("ERROR", f"Release packaging excludes NovaFit/data runtime files: {relative}")
 
+    if strict_distribution and any(root.rglob("node_modules")):
+        report.add("ERROR", "Node dependencies must not ship in a source archive.")
     backup_root = root / ".nova-pack-backup"
     if backup_root.exists():
         level = "ERROR" if strict_distribution else "WARNING"

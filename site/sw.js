@@ -1,7 +1,7 @@
 "use strict";
 
 const CACHE_PREFIX = "novafit-showcase-";
-const CACHE_NAME = `${CACHE_PREFIX}4.4.0`;
+const CACHE_NAME = `${CACHE_PREFIX}4.4.0-web-0.2.0`;
 const CORE_SHELL = [
   "./",
   "./index.html",
@@ -56,7 +56,8 @@ self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET" || request.headers.has("range")) return;
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
+  // /app/ has its own shell, cache version and offline fallback.
+  if (url.origin !== self.location.origin || url.href.startsWith(new URL('./app/', self.registration.scope).href)) return;
   if (request.mode === "navigate") {
     event.respondWith(networkFirstNavigation(request));
     return;

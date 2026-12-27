@@ -29,10 +29,9 @@ NovaFit does not:
 
 ## GitHub Pages boundary
 
-The browser-installable Pages experience is a public static showcase. It has no
-backend, account, authentication, telemetry or bridge to the Windows desktop
-application. It cannot read SQLite profiles, OneDrive, `%LOCALAPPDATA%`, local
-exports or backups.
+The landing page presents public examples. The journal at `/app/` has two modes. A demo visit uses generated records in memory and skips profile storage. Journal mode keeps entries and workouts in IndexedDB, with profile names, preferences and goals in localStorage. The journal has no backend, accounts or automatic synchronization. Import and export happen through files chosen by the user.
+
+**Browser profiles are the privacy boundary.** NovaFit profiles organize records without passwords or encryption. Other scripts hosted on the same origin can access that origin's storage. Use the demo for public walkthroughs. For private use, prefer a dedicated, trusted origin and a private browser profile. Exported files contain readable data. Keep them private.
 
 Deployment stages only tracked `site/`, root public `assets/` and generated
 `portfolio/project.json`. `tools/site_audit.py` examines the exact artifact and

@@ -13,13 +13,23 @@
 
 ---
 
+## 🌄 Diario web · 0.2.0
+
+[**Probar la demo**](https://liriothteltanion.github.io/NovaFit/app/?demo=1&lang=es) · [Abrir mi diario](https://liriothteltanion.github.io/NovaFit/app/?lang=es) · [Guía técnica](web/README.md)
+
+[![Diario de ejemplo en español con siete semanas de datos y gráficos de pasos y agua](web/docs/dashboard-es.png)](https://liriothteltanion.github.io/NovaFit/app/?demo=1&lang=es)
+
+Cambia un día en la demo y vuelve al centro de mando. Los gráficos se actualizan y los cambios se borran al recargar. En **Abrir mi diario**, los registros se guardan en este navegador. Quien use el mismo perfil del navegador podrá verlos. Antes de borrar los datos del sitio, exporta una copia en JSON.
+
+[Gráficos de tendencias](web/docs/trends-es.png) · Capturas de Chromium del 27-12-2026 con datos ficticios.
+
 ## Mi semana · 4.4.0
 
 Elige un día, alterna entre pasos y agua y abre el registro para editarlo. **Anterior** y **Siguiente** cambian de semana. **Hoy** vuelve al periodo actual. Si hay un borrador pendiente, se abre primero para evitar perderlo.
 
 [![Aplicación para Windows en español con seis días registrados, un martes vacío y un sábado con cero pasos](./assets/novafit-week-es.png)](./assets/novafit-week-es.png)
 
-Prueba el sábado y el martes en la [demo interactiva](https://liriothteltanion.github.io/NovaFit/). Un cero cuenta para la media. Un día sin registro queda fuera. La web muestra una semana ficticia. La edición y la base SQLite están en el escritorio.
+Prueba el sábado y el martes en la [demo interactiva](https://liriothteltanion.github.io/NovaFit/). Un cero cuenta para la media. Un día sin registro queda fuera. La portada muestra una semana ficticia. El diario web permite editar y el escritorio conserva su propia base SQLite.
 
 [![Demostración web de siete días en una pantalla grande](./assets/novafit-web-desktop.png)](https://liriothteltanion.github.io/NovaFit/)
 
@@ -63,13 +73,11 @@ NovaFit es la aplicación local de escritorio y terminal de Kevin “Lirioth” 
 
 ---
 
-## 🌐 Showcase en vivo y límites del PWA
+## 🌐 Portada, diario web y aplicación de escritorio
 
 Abre **[liriothteltanion.github.io/NovaFit](https://liriothteltanion.github.io/NovaFit/)** para ver la experiencia pública e instalable.
 
-El PWA es un showcase estático: presenta el producto, sus imágenes, métricas
-verificadas y enlaces de descarga. No es la aplicación Tkinter en el navegador y
-no puede leer perfiles, SQLite, OneDrive, exports ni backups locales.
+La portada y el diario son aplicaciones instalables independientes. Abre el diario antes de instalarlo para tener acceso sin conexión. Los registros diarios se pueden transferir mediante JSON o CSV. Las sesiones de entrenamiento solo se conservan en el JSON de la web.
 
 La experiencia completa se obtiene mediante el ejecutable de
 [GitHub Releases](https://github.com/LiriothTeltanion/NovaFit/releases/latest)

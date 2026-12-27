@@ -452,6 +452,12 @@ def audit_site(
         audit_project_manifest(root, report)
     if (root / "sw.js").is_file():
         audit_service_worker(root, report, base_path=normalize_base_path(base_path))
+    # The journal registers a separate worker. Check its offline resources relative to /app/.
+    journal = root / "app"
+    if journal.is_dir():
+        journal_base = normalize_base_path(base_path) + "app/"
+        audit_service_worker(journal, report, base_path=journal_base)
+        audit_manifest(journal, report, asset_root=None, base_path=journal_base)
     return report
 
 
