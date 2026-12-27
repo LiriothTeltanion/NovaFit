@@ -11,13 +11,9 @@
 
 ### Local-first wellness intelligence · full EN/ES/HE · purposeful motion · verified backups · explainable analytics
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Desktop](https://img.shields.io/badge/Desktop-Tkinter%20%2F%20ttk-2DD4BF?style=for-the-badge)](#-desktop-experience)
-[![Storage](https://img.shields.io/badge/Storage-SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](#-multi-user-data-model)
-[![NovaFit Quality](https://github.com/LiriothTeltanion/NovaFit/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/LiriothTeltanion/NovaFit/actions/workflows/quality.yml)
-[![Live Showcase](https://img.shields.io/badge/Live-GitHub%20Pages-2DD4BF?style=for-the-badge&logo=github)](https://liriothteltanion.github.io/NovaFit/)
-[![Languages](https://img.shields.io/badge/UI-English%20%C2%B7%20Espa%C3%B1ol%20%C2%B7%20%D7%A2%D7%91%D7%A8%D7%99%D7%AA-F59E0B?style=for-the-badge)](#-three-language-interface)
-[![Privacy](https://img.shields.io/badge/Privacy-Local--first-7C3AED?style=for-the-badge)](#-privacy-and-safety-boundaries)
+[![CI](https://github.com/LiriothTeltanion/NovaFit/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/LiriothTeltanion/NovaFit/actions/workflows/quality.yml)
+[![Live](https://img.shields.io/badge/live-open-0e7490)](https://liriothteltanion.github.io/NovaFit/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-475569)](LICENSE)
 
 **Turn daily signals into a sustainable, understandable system — without sending personal wellness records to a server.**
 
@@ -29,13 +25,16 @@
 
 ---
 
-## ⏱️ NovaFit in 30 seconds
+## At a glance
 
-- **What it is:** a desktop wellness studio for Windows that turns daily steps, hydration, mood and training into clear charts and gentle suggestions.
-- **Who it is for:** people who want to track their habits without sending personal health records to a server; every record stays in a local SQLite file.
-- **What I built:** the Python app, the Tkinter interface in English, Spanish and Hebrew (right-to-left), the analytics, the backups, the tests and the Windows releases.
-- **Built with:** Python, Tkinter/ttk, SQLite, unittest and GitHub Actions.
-- **Try it:** open the [live showcase](https://liriothteltanion.github.io/NovaFit/) or download the [Windows build from release v4.2.0](https://github.com/LiriothTeltanion/NovaFit/releases/tag/v4.2.0).
+| | |
+|---|---|
+| **What it is** | A Windows app that turns daily steps, water, mood and training into charts and careful suggestions. Every record stays in a local SQLite file. |
+| **Try it** | [Browser sample](https://liriothteltanion.github.io/NovaFit/) · [Windows build 4.2.0](https://github.com/LiriothTeltanion/NovaFit/releases/tag/v4.2.0) · [run 4.4.0 from source](#-windows-quickstart) |
+| **My part** | Product, Python code, interface in English, Spanish and Hebrew, analytics, backups, tests and releases. |
+| **Built with** | Python, Tkinter/ttk, SQLite, Matplotlib, Pillow and unittest. |
+| **Checks** | 141 automated tests, a package audit and a site audit in GitHub Actions on Windows and Ubuntu. |
+| **Limits** | The browser version is a fixed sample. The download is older than the source. NovaFit gives no medical advice. |
 
 ## My week · 4.4.0
 
@@ -112,6 +111,9 @@ permissions. See [PAGES_AND_RELEASES.md](docs/PAGES_AND_RELEASES.md).
 
 ## ✅ What changed after the reported checker failure
 
+<details>
+<summary>How the audit treats a user database</summary>
+
 The application tests, smoke checks and profile generation had all passed. The final package audit failed only because it found `NovaFit/data/novafit.db` — a legitimate runtime database created by actual use of the program.
 
 The public showcase and the Windows app have different roles.
@@ -124,6 +126,8 @@ The public showcase and the Windows app have different roles.
 <img src="./assets/distribution-safety-animated.svg" width="100%" alt="Animated diagram showing workspace-safe verification and clean distribution staging" />
 
 This is protected by automated regression tests. The checker no longer asks users to delete their own data to prove that the source package is safe.
+
+</details>
 
 ---
 
@@ -278,6 +282,9 @@ Available calendar ranges:
 
 ## 🧠 Sport & Data Coach
 
+<details>
+<summary>Recommendation families and boundaries</summary>
+
 The recommendation engine uses only the active user’s stored records, configured goals and profile preferences.
 
 <img src="./assets/sport-data-engine-animated.svg" width="100%" alt="Animated explainable Sport and Data Coach pipeline" />
@@ -303,9 +310,14 @@ Every recommendation includes:
 
 The engine does **not** infer disease, injury, nutrition needs, training zones or medical risk.
 
+</details>
+
 ---
 
 ## ✨ Motivation and Recovery Center
+
+<details>
+<summary>Tools in this workspace</summary>
 
 The Motivation Center uses deterministic local data rather than artificial personality claims.
 
@@ -334,9 +346,14 @@ The routine score is documented and descriptive:
 
 It is not a medical score.
 
+</details>
+
 ---
 
 ## ⌨️ Expanded CLI
+
+<details>
+<summary>Commands and examples</summary>
 
 The CLI is automation-friendly, colored when supported and readable when ANSI color is disabled.
 
@@ -420,6 +437,8 @@ python -m novafit.cli --weather "Be'er Sheva"
 python -m novafit.cli --export-json data/backup.json
 python -m novafit.cli --export-csv data/backup.csv
 ```
+
+</details>
 
 ---
 
@@ -518,6 +537,9 @@ flowchart LR
 
 ## 🗄️ Multi-user data model
 
+<details>
+<summary>Tables and migration</summary>
+
 ```sql
 CREATE TABLE profiles (
     id INTEGER PRIMARY KEY,
@@ -562,6 +584,8 @@ A historical `logs` table without `user_id` is migrated by:
 6. dropping the temporary legacy table only after successful copy.
 
 See [docs/DATA_MODEL.md](docs/DATA_MODEL.md) and [docs/MULTI_PROFILE.md](docs/MULTI_PROFILE.md).
+
+</details>
 
 ---
 
@@ -626,6 +650,9 @@ Passing the implemented suite is not a claim of complete line or branch coverage
 
 ## 📦 Distribution safety
 
+<details>
+<summary>Release staging and audit</summary>
+
 The integrated checker may run inside an active user workspace. It must therefore preserve `data/novafit.db`.
 
 The release builder instead copies public source files to a temporary staging tree while excluding:
@@ -650,9 +677,14 @@ python tools/package_audit.py --strict-distribution
 
 This directly fixes the contradiction that produced the previous final audit failure.
 
+</details>
+
 ---
 
 ## 📁 Project structure
+
+<details>
+<summary>Folder tree</summary>
 
 ```text
 NovaFit/
@@ -693,9 +725,14 @@ NovaFit/
 └── *.bat
 ```
 
+</details>
+
 ---
 
 ## 📚 Documentation map
+
+<details>
+<summary>All project documents</summary>
 
 | Document | Purpose |
 |---|---|
@@ -714,11 +751,24 @@ NovaFit/
 | [CHANGELOG.md](docs/CHANGELOG.md) | Release history |
 | [RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) | Local, privacy and automated release gates |
 
+</details>
+
+---
+
+## What I learned
+
+- A missing day and a zero are different facts. Averages use recorded days only, and the charts show the gap.
+- A release check must not treat a user’s own data as an error. The strict audit runs on a clean copy, and the everyday check leaves the database alone.
+- Right-to-left support is layout work. It reaches the panels, forms, cards and tables, not only the text.
+
 ---
 
 ## 🛣️ Roadmap
 
 ### Completed in 4.2
+
+<details>
+<summary>Completed items</summary>
 
 - [x] Multi-user profile isolation
 - [x] EN/ES/HE language selector
@@ -740,6 +790,8 @@ NovaFit/
 - [x] Exact Pages privacy/link audit after green `main` quality
 - [x] Generated project facts consumed by Pages and the GitHub profile
 - [x] One-click standalone Windows release path
+
+</details>
 
 ### Reasonable future work
 
