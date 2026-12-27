@@ -36,6 +36,14 @@ const PAGES = [
 ] as const;
 type PageId = (typeof PAGES)[number]['id'];
 
+// The language can arrive from an imported journal or an HTML select.
+// Only the six local destinations below are valid, even with damaged preferences.
+const journalDestination = (demo: boolean, language: Language): string => {
+  if (language === 'he') return demo ? './?lang=he' : './?demo=1&lang=he';
+  if (language === 'es') return demo ? './?lang=es' : './?demo=1&lang=es';
+  return demo ? './?lang=en' : './?demo=1&lang=en';
+};
+
 const pageFromHash = (): PageId => {
   const id = window.location.hash.replace(/^#\/?/, '');
   return (PAGES.some((p) => p.id === id) ? id : 'dashboard') as PageId;
@@ -282,7 +290,7 @@ export function App({ store: base = db, today = localIsoToday() }: { store?: Nov
 
       <div className="journal-switch">
         <span>{t(demo ? 'web_demo_note' : 'web_storage_note')}</span>
-        <a href={demo ? './?lang=' + language : './?demo=1&lang=' + language}>{t(demo ? 'web_open' : 'web_demo')} {language === 'he' ? '←' : '→'}</a>
+        <a href={journalDestination(demo, language)}>{t(demo ? 'web_open' : 'web_demo')} {language === 'he' ? '←' : '→'}</a>
       </div>
       <div className="workspace">
         <nav className="sidebar" aria-label="NovaFit">
