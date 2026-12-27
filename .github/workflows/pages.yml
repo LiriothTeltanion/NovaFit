@@ -8,8 +8,10 @@ on:
 permissions:
   contents: read
 
+# A run for a pull request is skipped, but it used to cancel the deployment of main.
+# Only deployments of main share a group.
 concurrency:
-  group: novafit-pages
+  group: novafit-pages-${{ github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch || github.run_id }}
   cancel-in-progress: true
 
 jobs:
