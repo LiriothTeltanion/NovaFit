@@ -120,3 +120,6 @@ jobs:
           npm ci --ignore-scripts
           npm test
           npm run build
+
+      - name: Round-trip workouts between SQLite and the web serializer
+        run: python ../scripts/verify_workout_transfer.py
