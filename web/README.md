@@ -45,7 +45,7 @@ The journal uses a separate service worker under `/NovaFit/app/`. Wait for the f
 
 ### Import safety
 
-The web journal supports the `health_data` records from the desktop JSON export and CSV columns beginning with `Date,Steps,Water (L)`. Web JSON adds `training_sessions`. Desktop 4.4 does not manage these sessions. There is no automatic synchronization.
+The web journal supports the `health_data` records from the desktop JSON export and CSV columns beginning with `Date,Steps,Water (L)`. Web JSON adds `training_sessions`. The desktop source reads and writes them too, in its own Training Log; the packaged Windows 4.2.0 build ignores them. There is no automatic synchronization.
 
 An import keeps existing dates, takes the first row for a repeated input date and skips duplicate sessions. It commits both tables in one transaction. Change an existing date with the record editor. When switching profiles, controls wait for the new snapshot and late responses cannot replace it.
 
