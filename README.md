@@ -7,7 +7,7 @@
 
 <div align="center">
 
-# NovaFit · Desktop 4.4 & Web 0.2 💙
+# NovaFit · Desktop 4.4 & Web 0.3 💙
 
 **Keep a daily journal of steps, water and workouts. Explore a seven-week sample without creating an account.**
 
@@ -45,9 +45,11 @@
 | **Checks** | 141 Python tests in the Windows and Ubuntu matrix. Run 43 web tests and the Chromium journey locally with [these commands](web/README.md#verification). |
 | **Limits** | The demo resets on reload. The journal keeps records in this browser profile. NovaFit gives no medical advice. |
 
-## 🌄 Browser journal · 0.2.0
+## 🌄 Browser journal · 0.3.0
 
-[![Browser journal with a seven-week sample, fourteen days of step bars and a water chart](web/docs/dashboard-en.png)](https://liriothteltanion.github.io/NovaFit/app/?demo=1)
+[![Browser journal with a mountain lake at sunrise, seven selectable days and sample step and water totals](web/docs/dashboard-en.png)](https://liriothteltanion.github.io/NovaFit/app/?demo=1)
+
+Select a date below the lake to see your steps and water or edit that day. Tap **Sunrise** to change the view. The landscapes, miniature icons and journal work offline after the first load. [Weather](web/README.md#optional-weather) is an explicit online action.
 
 Open the [demo](https://liriothteltanion.github.io/NovaFit/app/?demo=1), change a daily entry and return to **Command Center**. A recorded zero counts toward the average. Blank days leave gaps in the chart. Reload to reset the sample.
 

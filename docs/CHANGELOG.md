@@ -2,6 +2,12 @@
 
 All notable NovaFit changes are documented here.
 
+## Web 0.3.0 · 2026-12-27 17:18 Asia/Jerusalem
+
+- Select any of the past seven dates to inspect or edit its entry. Start an empty journal with a workout or personal goals. Compact navigation keeps all sections within reach on phones.
+- Three locally drawn landscapes, a new launcher icon and sixteen miniature icons share the [journal](../web/README.md) with glass panels and a solid high-contrast mode.
+- [Optional weather](../web/README.md#optional-weather) checks a city on demand. The journal still works offline. Database names, export formats and desktop 4.4.0 are unchanged.
+
 ## Web 0.2.0 · 2026-12-27 16:30 Asia/Jerusalem
 
 - The [browser journal](../web/README.md) adds local daily records, profiles, workouts and charts in English, Spanish and Hebrew. The [sample](../web/docs/dashboard-en.png) uses temporary data and never opens the saved journal.

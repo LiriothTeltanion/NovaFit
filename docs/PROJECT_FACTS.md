@@ -17,7 +17,7 @@
 - **Profile synchronization source:** `portfolio/project.json`
 - **Runtime data policy:** SQLite, config, logs, exports and backups stay outside Git tracking.
 
-Browser journal `0.2.0` · https://liriothteltanion.github.io/NovaFit/app/
+Browser journal `0.3.0` · https://liriothteltanion.github.io/NovaFit/app/
 
 The browser journal stores data separately from Windows. Its demo resets on reload.
 

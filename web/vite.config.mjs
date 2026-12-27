@@ -12,7 +12,7 @@ export default defineConfig({
         tag: 'meta', injectTo: 'head-prepend',
         attrs: {
           'http-equiv': 'Content-Security-Policy',
-          content: "default-src 'self'; connect-src 'none'; img-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'",
+          content: "default-src 'self'; connect-src https://api.open-meteo.com; img-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'",
         },
       }];
     },

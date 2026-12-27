@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BookOpen, ChartLine, Dumbbell, HeartPulse, LayoutDashboard, Lock, Settings2, Sparkles, UserRound } from 'lucide-react';
+import { Lock } from 'lucide-react';
+import { Charm } from './components/Charm';
+import { Weather } from './components/Weather';
 import { CoachPage } from './components/CoachPage';
 import { DashboardPage } from './components/DashboardPage';
 import { MotivationPage } from './components/MotivationPage';
@@ -25,14 +27,14 @@ const EMPTY_ENTRIES: HealthEntry[] = [];
 const EMPTY_SESSIONS: WorkoutSession[] = [];
 
 const PAGES = [
-  { id: 'dashboard', key: 'nav_dashboard', icon: LayoutDashboard },
-  { id: 'motivation', key: 'nav_motivation', icon: Sparkles },
-  { id: 'trends', key: 'chart_view_trend_lab', icon: ChartLine },
-  { id: 'records', key: 'nav_records', icon: BookOpen },
-  { id: 'training', key: 'nav_training', icon: Dumbbell },
-  { id: 'coach', key: 'nav_recommendations', icon: HeartPulse },
-  { id: 'profiles', key: 'nav_profiles', icon: UserRound },
-  { id: 'settings', key: 'nav_tools', icon: Settings2 },
+  { id: 'dashboard', key: 'nav_dashboard' },
+  { id: 'motivation', key: 'nav_motivation' },
+  { id: 'trends', key: 'chart_view_trend_lab' },
+  { id: 'records', key: 'nav_records' },
+  { id: 'training', key: 'nav_training' },
+  { id: 'coach', key: 'nav_recommendations' },
+  { id: 'profiles', key: 'nav_profiles' },
+  { id: 'settings', key: 'nav_tools' },
 ] as const;
 type PageId = (typeof PAGES)[number]['id'];
 
@@ -58,6 +60,15 @@ export function App({ store: base = db, today = localIsoToday() }: { store?: Nov
     demo ? demoSessions(today).map((session, id) => ({ ...session, id: id + 1 })).reverse() : []);
   const sampleId = useRef(sampleSessions.length);
   const pages = demo ? PAGES.filter((p) => p.id !== 'profiles' && p.id !== 'settings') : PAGES;
+  // Use one visible, accessible name on each surface, including the narrow bottom navigation.
+  const [narrow] = useState(() => window.matchMedia?.('(max-width: 760px)'));
+  const [compact, setCompact] = useState(narrow?.matches ?? false);
+  useEffect(() => {
+    const resize = () => setCompact(narrow?.matches ?? false);
+    narrow?.addEventListener('change', resize);
+    return () => narrow?.removeEventListener('change', resize);
+  }, [narrow]);
+  const [requestedDate, setRequestedDate] = useState<string>();
   const [counts, setCounts] = useState<Record<number, number>>({});
   const profileId = profiles.some((p) => p.id === prefs.profileId) ? prefs.profileId : 1;
   const store = useMemo(() => storeFor(base, profileId), [base, profileId]);
@@ -88,7 +99,15 @@ export function App({ store: base = db, today = localIsoToday() }: { store?: Nov
     window.history.replaceState(null, '', url);
   };
   // Each profile keeps its own goals, language, theme, level, sport focus and personal why.
-  const switchProfile = (id: number) => updatePrefs(readProfilePrefs(id, prefs));
+  const switchProfile = (id: number) => {
+    setRequestedDate(undefined);
+    updatePrefs(readProfilePrefs(id, prefs));
+  };
+
+  useEffect(() => {
+    if (page !== 'records') setRequestedDate(undefined);
+    document.documentElement.scrollTop = 0;
+  }, [page]);
 
   useEffect(() => {
     applyTheme(theme);
@@ -250,9 +269,7 @@ export function App({ store: base = db, today = localIsoToday() }: { store?: Nov
       >{t('web_skip')} ↓</a>
       <header className="topbar">
         <div className="brand">
-          <span className="brand__mark" aria-hidden>
-            <HeartPulse size={22} />
-          </span>
+          <img className="app-mark" alt="" src="./novafit-icon-192.png" width="46" height="46" />
           <div>
             <p className="brand__name">
               NovaFit <span className="badge" dir="ltr">{t('web_badge')}</span>
@@ -260,12 +277,13 @@ export function App({ store: base = db, today = localIsoToday() }: { store?: Nov
             <p className="brand__tagline">{t('web_tagline')}</p>
           </div>
         </div>
+        <Weather language={language} key={profileId} />
         <div className="selectors">
           {!demo && <label>
             {t('user')}
             <select value={profileId} onChange={(e) => switchProfile(Number(e.target.value))}>
               {profiles.map((p) => (
-                <option key={p.id} value={p.id}>{p.name}</option>
+                <option key={p.id} value={p.id}>{p.id === 1 && p.name === 'Primary User' && language !== 'en' ? t('web_default_profile') : p.name}</option>
               ))}
             </select>
           </label>}
@@ -289,17 +307,19 @@ export function App({ store: base = db, today = localIsoToday() }: { store?: Nov
       </header>
 
       <div className="journal-switch">
-        <span>{t(demo ? 'web_demo_note' : 'web_storage_note')}</span>
+        {demo ? <span>{t('web_demo_note')}</span> : (
+          <details><summary>{t('web_local')}</summary><p>{t('web_storage_note')}</p></details>
+        )}
         <a href={journalDestination(demo, language)}>{t(demo ? 'web_open' : 'web_demo')} {language === 'he' ? '←' : '→'}</a>
       </div>
       <div className="workspace">
         <nav className="sidebar" aria-label="NovaFit">
-          <p className="sidebar__title">NOVA / FIT</p>
           <ul>
-            {pages.map(({ id, key, icon: Icon }) => (
+            {pages.map(({ id, key }) => (
               <li key={id}>
                 <a href={`#/${id}`} className={page === id ? 'nav nav--active' : 'nav'} aria-current={page === id ? 'page' : undefined} onClick={(e) => { e.preventDefault(); go(id); }}>
-                  <Icon aria-hidden size={18} /> {t(key)}
+                  <Charm name={id} />
+                  <span>{t(compact ? 'web_nav_' + id : key)}</span>
                 </a>
               </li>
             ))}
@@ -314,7 +334,7 @@ export function App({ store: base = db, today = localIsoToday() }: { store?: Nov
           {!demo && !ready && page !== 'profiles' ? <p role={loadError ? 'alert' : 'status'}>{loadError
             ? ({ en: 'Unable to load this profile. Reload to retry.', es: 'No se pudo cargar este perfil. Recarga para reintentar.', he: 'לא ניתן לטעון את הפרופיל. יש לטעון מחדש כדי לנסות שוב.' })[language]
             : ({ en: 'Loading profile…', es: 'Cargando perfil…', he: 'טוען פרופיל…' })[language]}</p> : <>
-          {page === 'dashboard' && <DashboardPage demo={demo} language={language} entries={entries} goals={prefs.goals} today={today} why={demo ? t('web_demo_why') : prefs.why} onAddRecord={() => go('records')} />}
+          {page === 'dashboard' && <DashboardPage demo={demo} language={language} entries={entries} goals={prefs.goals} today={today} why={demo ? t('web_demo_why') : prefs.why} onAddRecord={(date) => { setRequestedDate(date); go('records'); }} onNavigate={go} />}
           {page === 'records' && (
             <RecordsPage
               key={prefs.profileId}
@@ -322,6 +342,7 @@ export function App({ store: base = db, today = localIsoToday() }: { store?: Nov
               entries={entries}
               today={today}
               demo={demo}
+              initialDate={requestedDate}
               onSave={saveEntry}
               onDelete={deleteEntry}
             />

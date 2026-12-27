@@ -24,7 +24,7 @@ const COPY = {
     },
     nav: { experience: "Experience", demo: "Public demo", themes: "Themes", privacy: "Privacy", architecture: "Architecture", install: "Install site" },
     hero: {
-      eyebrow: "WINDOWS 4.4 · WEB 0.2",
+      eyebrow: "WINDOWS 4.4 · WEB 0.3",
       title: "One week at a time.",
       lede: "Track steps, water and workouts. Try the sample journal, then start your own in this browser.",
       download: "Windows · 4.2",
@@ -111,7 +111,7 @@ const COPY = {
     },
     nav: { experience: "Experiencia", demo: "Demo pública", themes: "Temas", privacy: "Privacidad", architecture: "Arquitectura", install: "Instalar sitio" },
     hero: {
-      eyebrow: "WINDOWS 4.4 · WEB 0.2",
+      eyebrow: "WINDOWS 4.4 · WEB 0.3",
       title: "Una semana a la vez.",
       lede: "Registra pasos, agua y entrenamientos. Explora la demo o empieza tu diario en este navegador.",
       download: "Windows · 4.2",
@@ -162,7 +162,7 @@ const COPY = {
     },
     nav: { experience: "החוויה", demo: "הדגמה ציבורית", themes: "ערכות נושא", privacy: "פרטיות", architecture: "ארכיטקטורה", install: "התקנת האתר" },
     hero: {
-      eyebrow: "WINDOWS 4.4 · WEB 0.2",
+      eyebrow: "WINDOWS 4.4 · WEB 0.3",
       title: "שבוע אחד בכל פעם.",
       lede: "תעדו צעדים, שתייה ואימונים. נסו את ההדגמה או פתחו יומן אישי בדפדפן הזה.",
       download: "Windows · 4.2",

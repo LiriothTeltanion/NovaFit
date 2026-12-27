@@ -203,13 +203,11 @@ async function run(browser, url) {
   assert.equal(json.health_data[0].steps, 8899);
   assert.equal(json.training_sessions.length, 1);
   assert.equal(json.training_sessions[0].duration_min, 28);
-  await page
-    .getByLabel(rec.import_json)
-    .setInputFiles({
-      name: 'fixture.json',
-      mimeType: 'application/json',
-      buffer: Buffer.from(JSON.stringify(json)),
-    });
+  await page.getByLabel(rec.import_json).setInputFiles({
+    name: 'fixture.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(json)),
+  });
   await page.getByText(/Existing or duplicate records kept: 2/).waitFor();
   console.log('records + training, JSON round trip and duplicate protection passed');
   await page.locator('.selectors select').nth(1).selectOption('he');
@@ -233,8 +231,93 @@ async function run(browser, url) {
     }
   }
   await context.close();
+  await exerciseDashboard(browser, url);
   assert.deepEqual(issues, [], 'Unexpected requests, browser errors, overflow or accessibility violations');
   console.log('Demo and journal: all three languages, four widths and desktop axe checks passed.');
+}
+
+// Use a separate browser context so the original "no external requests" invariant stays strict.
+// Intercept the single permitted URL before the network. A second click tests recovery.
+async function exerciseDashboard(browser, url) {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    reducedMotion: 'reduce',
+  });
+  const page = await context.newPage();
+  const calls = [];
+  const endpoint =
+    'https://api.open-meteo.com/v1/forecast?latitude=40.42&longitude=-3.7&current=temperature_2m%2Cwind_speed_10m&timeformat=unixtime&forecast_days=1';
+  page.setDefaultTimeout(8000);
+  page.on('pageerror', (e) => issues.push(['dashboard', e.message]));
+  await page.route('**/*', async (route) => {
+    const request = route.request();
+    if (request.url().startsWith(url)) return route.continue();
+    if (
+      request.url() !== endpoint ||
+      request.method() !== 'GET' ||
+      request.headers().referer ||
+      request.headers().cookie
+    ) {
+      issues.push(['external request', request.url()]);
+      return route.abort();
+    }
+    calls.push(request.url());
+    const current =
+      calls.length === 1
+        ? { temperature_2m: null }
+        : { temperature_2m: 17.4, wind_speed_10m: 8, time: 1778881200 };
+    await route.fulfill({ json: { current }, headers: { 'Access-Control-Allow-Origin': '*' } });
+  });
+  await page.goto(url + 'app/?lang=en&demo=1');
+  await page.locator('#dashboard-title').waitFor();
+  const scene = page.locator('.vista__scene');
+  for (const key of ['web_lagoon', 'web_starlight', 'web_sunrise']) {
+    await scene.click();
+    assert.equal((await scene.innerText()).trim(), i18n.en[key]);
+  }
+  await checkAxe(page, 'mobile dashboard');
+  const open = page.locator('.weather__open');
+  await open.click();
+  const select = page.locator('dialog select');
+  const button = page.locator('dialog .button');
+  assert.ok(await button.isDisabled());
+  await select.selectOption({ label: 'Madrid' });
+  assert.equal(calls.length, 0);
+  await button.click();
+  await page.getByText(i18n.en.sky_failed).waitFor();
+  await button.click();
+  await page.getByText('17.4 °C').waitFor();
+  await checkAxe(page, 'weather');
+  await page.keyboard.press('Escape');
+  await page.locator('dialog').waitFor({ state: 'hidden' });
+  assert.ok(await open.evaluate((n) => document.activeElement === n));
+  await context.setOffline(true);
+  await open.click();
+  await page.getByText(i18n.en.sky_local).waitFor();
+  assert.equal(await select.inputValue(), '-1');
+  assert.ok(await button.isDisabled());
+  await page.keyboard.press('Escape');
+  await context.setOffline(false);
+  await page.locator('.week__day').first().click();
+  const date = await page.locator('.week__day[aria-pressed=true] strong').innerText();
+  const steps = await page.locator('.week__amounts bdi').first().innerText();
+  await page.locator('.week .button').click();
+  await page.locator('#records-title').waitFor();
+  assert.equal(Number((await page.locator('input[type=date]').inputValue()).slice(-2)), Number(date));
+  assert.equal(await page.getByLabel(i18n.en.steps, { exact: true }).inputValue(), steps.replaceAll(',', ''));
+  await page.goto(url + 'app/?lang=es');
+  await page.locator('.quick__actions').waitFor();
+  await page.locator('.week__day').nth(2).click();
+  const blank = await page.locator('.week__day[aria-pressed=true] strong').innerText();
+  await page.locator('.week .button').click();
+  await page.locator('#records-title').waitFor();
+  assert.equal(Number((await page.locator('input[type=date]').inputValue()).slice(-2)), Number(blank));
+  assert.equal(await page.getByLabel(i18n.es.steps, { exact: true }).inputValue(), '');
+  assert.equal(calls.length, 2);
+  await context.close();
+  console.log(
+    'Sky controls, manual weather, error recovery, offline state, keyboard and selected dates passed',
+  );
 }
 
 main().catch((error) => {

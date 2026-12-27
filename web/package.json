@@ -1,7 +1,7 @@
 {
   "name": "novafit-web",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "NovaFit web: the local-first wellness studio in the browser (IndexedDB, EN/ES/HE with RTL). Records, dashboard, training, coach and settings.",
   "author": {
     "name": "Kevin Cusnir",
