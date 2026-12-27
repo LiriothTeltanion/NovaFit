@@ -10,17 +10,22 @@ This URL follows the latest verified `main` deployment. It stays stable across
 desktop versions and should be used by the GitHub profile, social cards and
 portfolio links.
 
-## Three delivery surfaces, three honest boundaries
+## Delivery surfaces
 
 | Surface | Purpose | Personal data | Full NovaFit runtime |
 |---|---|---|---|
 | **GitHub Pages / installable PWA showcase** | Public product story, visual tour, verified project facts and release links | Never reads or stores desktop profiles, SQLite records, exports or backups | **No** |
+| **[Browser journal](../web/README.md)** | Daily records, workouts and offline charts | The demo lives in memory. Journal records stay in IndexedDB. | **Web edition** |
 | **Windows release executable** | One-click desktop experience with Tkinter, analytics, local profiles and backups | Remains on the user's computer | **Yes** |
 | **Source + BAT/CLI route** | Development, inspection, self-repair and advanced CLI use | Remains in the configured local workspace | **Yes** |
 
 Installing the Pages showcase from a browser installs the public presentation
 shell. It does not turn the website into the Tkinter application and does not
 gain access to `data/novafit.db`, OneDrive, local exports or Windows files.
+
+## Staging the browser journal
+
+The PWA lives under `/NovaFit/app/`. Its own service worker handles only the built journal files. The parent showcase worker leaves this subpath alone. From `web/`, use `npm ci` and `npm run stage` to generate `site/app/` and `web/pages-lock.json`. Commit these alongside the source. The Python verification step checks the generated catalogue, source digest, published file set and offline shell. Run `npm run check:stage` to compare a fresh Node build against the staged files.
 
 ## Verified Pages deployment
 

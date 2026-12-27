@@ -24,11 +24,11 @@ const COPY = {
     },
     nav: { experience: "Experience", demo: "Public demo", themes: "Themes", privacy: "Privacy", architecture: "Architecture", install: "Install site" },
     hero: {
-      eyebrow: "NOVAFIT 4.4 · OPEN SOURCE",
+      eyebrow: "WINDOWS 4.4 · WEB 0.2",
       title: "One week at a time.",
-      lede: "Track your steps and water, spot the gaps and revisit any day. Your journal stays on your PC.",
+      lede: "Track steps, water and workouts. Try the sample journal, then start your own in this browser.",
       download: "Windows · 4.2",
-      explore: "See the desktop app",
+      try: "Try the demo", open: "Open my journal",
       disclaimer: "Sample data only. A dash marks a missing entry. Zero is a recorded value."
     },
     week: {
@@ -81,7 +81,7 @@ const COPY = {
       eyebrow: "PRIVATE BY DESIGN", title: "Your records do not need an audience.", body: "The desktop app stores profiles in local SQLite databases. This showcase is a separate static website: it has no account, no health-record form, no analytics tracker, and no route into your NovaFit database.",
       readSecurity: "Read the security model", core: "YOUR LOCAL RECORDS", profileBoundary: "Profile boundary", backupBoundary: "Verified backup boundary", publicBoundary: "Static showcase stays outside",
       localTitle: "Local by default", localBody: "Your daily records stay on the Windows device unless you deliberately export or back them up.",
-      siteTitle: "A showcase, not a portal", siteBody: "The Pages site uses only fixed public examples and a device-local language preference.",
+      siteTitle: "Browser storage", siteBody: "The demo resets when you reload. The web journal stores entries in this browser, separately from the Windows app.",
       backupTitle: "Backups you can verify", backupBody: "Complete ZIP archives cover every profile and include integrity evidence and SHA-256 verification."
     },
     architecture: {
@@ -111,11 +111,11 @@ const COPY = {
     },
     nav: { experience: "Experiencia", demo: "Demo pública", themes: "Temas", privacy: "Privacidad", architecture: "Arquitectura", install: "Instalar sitio" },
     hero: {
-      eyebrow: "NOVAFIT 4.4 · CÓDIGO ABIERTO",
+      eyebrow: "WINDOWS 4.4 · WEB 0.2",
       title: "Una semana a la vez.",
-      lede: "Registra tus pasos y el agua que tomas. Revisa cualquier día y completa los que faltan. Tu diario se guarda en tu PC.",
+      lede: "Registra pasos, agua y entrenamientos. Explora la demo o empieza tu diario en este navegador.",
       download: "Windows · 4.2",
-      explore: "Ver la aplicación",
+      try: "Probar demo", open: "Abrir mi diario",
       disclaimer: "Datos de ejemplo. La raya indica un día sin registro. El cero es un valor anotado."
     },
     week: {
@@ -141,7 +141,7 @@ const COPY = {
     },
     themes: { eyebrow: "UN SISTEMA QUE SE SIENTE TUYO", title: "Doce mundos visuales. Un lenguaje legible.", body: "Cada gráfico, icono, estado de enfoque y color se adapta como un solo sistema. Elige un tema para ver una exportación analítica real.", realExport: "EXPORTACIÓN REAL DE DEMO PÚBLICA", previewAlt: "Tema analítico {name} de NovaFit" },
     privacy: {
-      eyebrow: "PRIVADO POR DISEÑO", title: "Tus registros no necesitan público.", body: "La app de escritorio guarda los perfiles en bases SQLite locales. Esta presentación es un sitio estático separado: no tiene cuenta, formulario de salud, rastreador analítico ni acceso a tu base de NovaFit.", readSecurity: "Leer el modelo de seguridad", core: "TUS REGISTROS LOCALES", profileBoundary: "Límite del perfil", backupBoundary: "Límite de copia verificada", publicBoundary: "La presentación estática queda fuera", localTitle: "Local por defecto", localBody: "Tus registros diarios permanecen en el dispositivo Windows salvo que decidas exportarlos o respaldarlos.", siteTitle: "Una presentación, no un portal", siteBody: "El sitio Pages solo usa ejemplos públicos fijos y una preferencia de idioma local del dispositivo.", backupTitle: "Copias que puedes verificar", backupBody: "Los archivos ZIP completos cubren cada perfil e incluyen evidencia de integridad y verificación SHA-256."
+      eyebrow: "PRIVADO POR DISEÑO", title: "Tus registros no necesitan público.", body: "La app de escritorio guarda los perfiles en bases SQLite locales. Esta presentación es un sitio estático separado: no tiene cuenta, formulario de salud, rastreador analítico ni acceso a tu base de NovaFit.", readSecurity: "Leer el modelo de seguridad", core: "TUS REGISTROS LOCALES", profileBoundary: "Límite del perfil", backupBoundary: "Límite de copia verificada", publicBoundary: "La presentación estática queda fuera", localTitle: "Local por defecto", localBody: "Tus registros diarios permanecen en el dispositivo Windows salvo que decidas exportarlos o respaldarlos.", siteTitle: "Almacenamiento en el navegador", siteBody: "La demo se reinicia al recargar. El diario web guarda tus datos en este navegador, por separado de la aplicación de Windows.", backupTitle: "Copias que puedes verificar", backupBody: "Los archivos ZIP completos cubren cada perfil e incluyen evidencia de integridad y verificación SHA-256."
     },
     architecture: {
       eyebrow: "ARQUITECTURA CLARA", title: "Producto de escritorio e historia pública: conectados por versiones, no por datos privados.", body: "La aplicación controla los registros y exportaciones. GitHub Actions prueba el código público, publica una versión y actualiza esta presentación estática con datos verificados del proyecto.", desktop: "Escritorio Windows", desktopBody: "Interfaz Tkinter y lógica Python local", storage: "Almacenamiento de perfiles", storageBody: "Registros y preferencias SQLite aislados", backup: "Exportación verificada", backupBody: "ZIP, CSV, JSON, PNG y HTML sin conexión", publicLane: "VÍA DE AUTOMATIZACIÓN PÚBLICA", quality: "Matriz de calidad", release: "Versión de GitHub", noRecords: "Ningún registro personal entra en esta vía."
@@ -162,11 +162,11 @@ const COPY = {
     },
     nav: { experience: "החוויה", demo: "הדגמה ציבורית", themes: "ערכות נושא", privacy: "פרטיות", architecture: "ארכיטקטורה", install: "התקנת האתר" },
     hero: {
-      eyebrow: "NOVAFIT 4.4 · קוד פתוח",
+      eyebrow: "WINDOWS 4.4 · WEB 0.2",
       title: "שבוע אחד בכל פעם.",
-      lede: "תעדו צעדים ושתיית מים, השלימו ימים חסרים וחזרו לכל יום שתבחרו. היומן נשמר במחשב שלכם.",
+      lede: "תעדו צעדים, שתייה ואימונים. נסו את ההדגמה או פתחו יומן אישי בדפדפן הזה.",
       download: "Windows · 4.2",
-      explore: "לתצוגת היישום",
+      try: "להדגמה", open: "ליומן שלי",
       disclaimer: "נתוני דוגמה בלבד. מקף מציין יום ללא רישום. אפס הוא ערך שנרשם."
     },
     week: {
@@ -192,7 +192,7 @@ const COPY = {
     },
     themes: { eyebrow: "מערכת שמרגישה שלך", title: "שנים-עשר עולמות חזותיים. שפה ברורה אחת.", body: "כל תרשים, סמל, מצב מיקוד וצבע סטטוס מסתגלים כמערכת אחת. בחרו ערכת נושא כדי לראות ייצוא אמיתי של הניתוחים.", realExport: "ייצוא אמיתי של דוגמה ציבורית", previewAlt: "ערכת הניתוחים {name} של NovaFit" },
     privacy: {
-      eyebrow: "פרטי כחלק מהעיצוב", title: "הרשומות שלך אינן זקוקות לקהל.", body: "יישום שולחן העבודה שומר פרופילים במסדי SQLite מקומיים. אתר התצוגה הזה נפרד וסטטי: אין בו חשבון, טופס לרשומות בריאות, מעקב אנליטי או דרך גישה למסד NovaFit שלך.", readSecurity: "למודל האבטחה", core: "הרשומות המקומיות שלך", profileBoundary: "גבול הפרופיל", backupBoundary: "גבול הגיבוי המאומת", publicBoundary: "אתר התצוגה נשאר בחוץ", localTitle: "מקומי כברירת מחדל", localBody: "הרשומות היומיות נשארות במכשיר Windows, אלא אם בחרת לייצא או לגבות אותן.", siteTitle: "אתר תצוגה, לא פורטל", siteBody: "אתר Pages משתמש רק בדוגמאות ציבוריות קבועות ובהעדפת שפה מקומית במכשיר.", backupTitle: "גיבויים שאפשר לאמת", backupBody: "ארכיוני ZIP מלאים מכסים כל פרופיל וכוללים ראיות תקינות ואימות SHA-256."
+      eyebrow: "פרטי כחלק מהעיצוב", title: "הרשומות שלך אינן זקוקות לקהל.", body: "יישום שולחן העבודה שומר פרופילים במסדי SQLite מקומיים. אתר התצוגה הזה נפרד וסטטי: אין בו חשבון, טופס לרשומות בריאות, מעקב אנליטי או דרך גישה למסד NovaFit שלך.", readSecurity: "למודל האבטחה", core: "הרשומות המקומיות שלך", profileBoundary: "גבול הפרופיל", backupBoundary: "גבול הגיבוי המאומת", publicBoundary: "אתר התצוגה נשאר בחוץ", localTitle: "מקומי כברירת מחדל", localBody: "הרשומות היומיות נשארות במכשיר Windows, אלא אם בחרת לייצא או לגבות אותן.", siteTitle: "אחסון בדפדפן", siteBody: "ההדגמה מתאפסת ברענון. היומן המקוון שומר את הנתונים בדפדפן הזה בנפרד מיישום המחשב.", backupTitle: "גיבויים שאפשר לאמת", backupBody: "ארכיוני ZIP מלאים מכסים כל פרופיל וכוללים ראיות תקינות ואימות SHA-256."
     },
     architecture: {
       eyebrow: "ארכיטקטורה ברורה", title: "מוצר שולחני וסיפור ציבורי — מחוברים דרך גרסאות, לא דרך מידע פרטי.", body: "היישום מנהל את הרשומות והייצוא. GitHub Actions בודק את הקוד הציבורי, מפרסם גרסה ומרענן את האתר הסטטי באמצעות נתוני פרויקט מאומתים.", desktop: "שולחן עבודה Windows", desktopBody: "ממשק Tkinter ולוגיקת Python מקומית", storage: "אחסון פרופילים", storageBody: "רשומות והעדפות SQLite מבודדות", backup: "ייצוא מאומת", backupBody: "ZIP, CSV, JSON, PNG ו-HTML לא מקוון", publicLane: "מסלול האוטומציה הציבורי", quality: "מטריצת איכות", release: "גרסת GitHub", noRecords: "אף רשומה אישית אינה עוברת למסלול הזה."
@@ -354,6 +354,12 @@ function applyLanguage(language, { persist = true } = {}) {
   state.language = language;
   const root = document.documentElement;
   root.lang = language;
+  document.querySelectorAll("[data-journal]").forEach((link) => {
+    const url = new URL("app/", document.baseURI);
+    if (link.dataset.journal === "demo") url.searchParams.set("demo", "1");
+    url.searchParams.set("lang", language);
+    link.href = url.href;
+  });
   root.dir = language === "he" ? "rtl" : "ltr";
   const portfolioRoutes = { en: "en/", es: "", he: "he/" };
   document.querySelector("[data-creator-portfolio]")?.setAttribute(

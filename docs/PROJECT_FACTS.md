@@ -17,6 +17,8 @@
 - **Profile synchronization source:** `portfolio/project.json`
 - **Runtime data policy:** SQLite, config, logs, exports and backups stay outside Git tracking.
 
-The installable Pages experience is a public showcase, not the Tkinter desktop runtime, and it cannot read local NovaFit profiles or SQLite records.
+Browser journal `0.2.0` · https://liriothteltanion.github.io/NovaFit/app/
+
+The browser journal stores data separately from Windows. Its demo resets on reload.
 
 The GitHub Actions badge is the source of truth for whether the current remote commit is green.

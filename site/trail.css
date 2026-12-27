@@ -204,3 +204,10 @@ body { background: var(--bg); }
   .trail-panel button[aria-pressed="true"] { outline: 2px solid Highlight; }
   #trail-days i, .trail-meter i { background: Highlight; forced-color-adjust: none; }
 }
+@media (max-width: 720px) {
+  .trail-actions a:last-child { grid-column: 1 / -1; min-height: 42px; background: #102840a3; }
+}
+.trail-actions .button-ghost { backdrop-filter: blur(12px); }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .trail-actions .button-ghost { background: #102337; backdrop-filter: none; }
+}

@@ -399,6 +399,8 @@ def main(argv: list[str] | None = None) -> int:
             raise RuntimeError("Tool compilation failed.")
         run_command([sys.executable, "tools/package_audit.py"])
         run_command([sys.executable, "scripts/sync_docs.py", "--check"])
+        run_command([sys.executable, "web/scripts/export_from_python.py", "--check"])
+        run_command([sys.executable, "web/scripts/pages.py", "check"])
         if args.quality:
             verify_static_quality()
             verify_pages_artifact()

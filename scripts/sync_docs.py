@@ -115,7 +115,7 @@ def build_project_manifest(asset_manifest: dict[str, Any], test_count: int) -> d
             "English, Spanish and Hebrew RTL, efficient motion, explainable analytics, "
             "complete verified backups and one-click self-repair."
         ),
-        "platforms": ["Windows desktop", "Python CLI", "Static web showcase/PWA"],
+        "platforms": ["Windows desktop", "Python CLI", "Static web showcase", "Browser journal PWA"],
         "languages": list(LANGUAGES),
         "theme_count": len(theme_ids()),
         "quality": {
@@ -136,6 +136,8 @@ def build_project_manifest(asset_manifest: dict[str, Any], test_count: int) -> d
             "live": "https://liriothteltanion.github.io/NovaFit/",
             "source": "site/",
             "kind": "installable-static-showcase",
+            "journal": "https://liriothteltanion.github.io/NovaFit/app/",
+            "web_version": json.loads((ROOT / "web/package.json").read_text(encoding="utf-8"))["version"],
             "desktop_runtime": False,
         },
         "release": {
@@ -145,6 +147,7 @@ def build_project_manifest(asset_manifest: dict[str, Any], test_count: int) -> d
             "source_fallback": "run_novafit.bat",
         },
         "capabilities": [
+            "browser journal with IndexedDB storage and an in-memory demo",
             "interactive seven-day journal with editable dates and gap-aware totals",
             "multi-profile SQLite isolation",
             "Hebrew right-to-left interface",
@@ -193,8 +196,8 @@ def render_facts(project: dict[str, Any]) -> str:
         "- **Automated GitHub Pages:** `.github/workflows/pages.yml` after green `main` quality\n"
         "- **Profile synchronization source:** `portfolio/project.json`\n"
         "- **Runtime data policy:** SQLite, config, logs, exports and backups stay outside Git tracking.\n\n"
-        "The installable Pages experience is a public showcase, not the Tkinter desktop runtime, "
-        "and it cannot read local NovaFit profiles or SQLite records.\n\n"
+        f"Browser journal `{project['website']['web_version']}` · {project['website']['journal']}\n\n"
+        "The browser journal stores data separately from Windows. Its demo resets on reload.\n\n"
         "The GitHub Actions badge is the source of truth for whether the current remote commit is green.\n"
     )
 

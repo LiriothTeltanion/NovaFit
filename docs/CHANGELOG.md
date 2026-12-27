@@ -2,6 +2,12 @@
 
 All notable NovaFit changes are documented here.
 
+## Web 0.2.0 · 2026-12-27 16:30 Asia/Jerusalem
+
+- The [browser journal](../web/README.md) adds local daily records, profiles, workouts and charts in English, Spanish and Hebrew. The [sample](../web/docs/dashboard-en.png) uses temporary data and never opens the saved journal.
+- The web build includes a dedicated offline shell, a digest of the staged files and a reproducible Chromium test. Gaps in the charts remain visible and the rolling average excludes missing days.
+- Desktop source stays at 4.4.0 and the packaged Windows release stays at 4.2.0. Daily records move by JSON or CSV. Training sessions are a web extension.
+
 ## 4.4.0 · Source and browser preview · 2026-12-21 09:19 Asia/Jerusalem
 
 - The [desktop week](../assets/novafit-week-en.png) now opens first. Select a date, switch between steps and water, revisit earlier windows or open analytics. Blank days are editable, a recorded zero counts toward the average and existing drafts take priority.

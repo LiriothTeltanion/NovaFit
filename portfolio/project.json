@@ -10,7 +10,8 @@
   "platforms": [
     "Windows desktop",
     "Python CLI",
-    "Static web showcase/PWA"
+    "Static web showcase",
+    "Browser journal PWA"
   ],
   "languages": [
     "en",
@@ -36,6 +37,8 @@
     "live": "https://liriothteltanion.github.io/NovaFit/",
     "source": "site/",
     "kind": "installable-static-showcase",
+    "journal": "https://liriothteltanion.github.io/NovaFit/app/",
+    "web_version": "0.2.0",
     "desktop_runtime": false
   },
   "release": {
@@ -45,6 +48,7 @@
     "source_fallback": "run_novafit.bat"
   },
   "capabilities": [
+    "browser journal with IndexedDB storage and an in-memory demo",
     "interactive seven-day journal with editable dates and gap-aware totals",
     "multi-profile SQLite isolation",
     "Hebrew right-to-left interface",

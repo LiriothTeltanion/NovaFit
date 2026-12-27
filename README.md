@@ -7,9 +7,11 @@
 
 <div align="center">
 
-# NovaFit Ultimate 4.4 💙
+# NovaFit · Desktop 4.4 & Web 0.2 💙
 
-### Local-first wellness intelligence · full EN/ES/HE · purposeful motion · verified backups · explainable analytics
+**Keep a daily journal of steps, water and workouts. Explore a seven-week sample without creating an account.**
+
+[**Try the demo →**](https://liriothteltanion.github.io/NovaFit/app/?demo=1) · [Open my journal](https://liriothteltanion.github.io/NovaFit/app/) · [Build the PWA](web/README.md)
 
 [![CI](https://img.shields.io/github/actions/workflow/status/LiriothTeltanion/NovaFit/quality.yml?branch=main&label=CI&logo=githubactions&logoColor=white)](https://github.com/LiriothTeltanion/NovaFit/actions/workflows/quality.yml)
 [![Live](https://img.shields.io/badge/live-browser%20sample-0e7490?logo=googlechrome&logoColor=white)](https://liriothteltanion.github.io/NovaFit/)
@@ -36,12 +38,24 @@
 
 | | |
 |---|---|
-| **What it is** | A Windows app that turns daily steps, water, mood and training into charts and careful suggestions. Every record stays in a local SQLite file. |
+| **Storage** | Windows uses local SQLite files. The web journal uses IndexedDB. Transfer daily records by exporting a file. |
 | **Try it** | [Browser sample](https://liriothteltanion.github.io/NovaFit/) · [Windows build 4.2.0](https://github.com/LiriothTeltanion/NovaFit/releases/tag/v4.2.0) · [run 4.4.0 from source](#-windows-quickstart) |
 | **My part** | Product, Python code, interface in English, Spanish and Hebrew, analytics, backups, tests and releases. |
-| **Built with** | Python, Tkinter/ttk, SQLite, Matplotlib, Pillow and unittest. |
-| **Checks** | 141 automated tests, a package audit and a site audit in GitHub Actions on Windows and Ubuntu. |
-| **Limits** | The browser version is a fixed sample. The download is older than the source. NovaFit gives no medical advice. |
+| **Built with** | Python, Tkinter and SQLite on desktop. React 19, TypeScript, Dexie and Vite on the web. |
+| **Checks** | 141 Python tests in the Windows and Ubuntu matrix. Run 43 web tests and the Chromium journey locally with [these commands](web/README.md#verification). |
+| **Limits** | The demo resets on reload. The journal keeps records in this browser profile. NovaFit gives no medical advice. |
+
+## 🌄 Browser journal · 0.2.0
+
+[![Browser journal with a seven-week sample, fourteen days of step bars and a water chart](web/docs/dashboard-en.png)](https://liriothteltanion.github.io/NovaFit/app/?demo=1)
+
+Open the [demo](https://liriothteltanion.github.io/NovaFit/app/?demo=1), change a daily entry and return to **Command Center**. A recorded zero counts toward the average. Blank days leave gaps in the chart. Reload to reset the sample.
+
+Choose [**Open my journal**](https://liriothteltanion.github.io/NovaFit/app/) to save records locally. Anyone with access to your browser profile can see them. Export JSON before clearing browser data. Training sessions travel in the web JSON file only.
+
+[Mobile](web/docs/dashboard-en-mobile.png) · [Tendencias en español](web/docs/trends-es.png) · [יומן אימונים בעברית](web/docs/training-he.png) · [Storage and offline behavior](web/README.md#storage-and-offline-behavior)
+
+_Captured in Chromium on 27 December 2026 using synthetic records._
 
 ## My week · 4.4.0
 
@@ -49,7 +63,7 @@ Pick any of the last seven days, switch between steps and water and open its ent
 
 [![Windows app with six logged days, a missing Tuesday and a Saturday with zero steps](./assets/novafit-week-en.png)](./assets/novafit-week-en.png)
 
-**Try the [interactive browser sample](https://liriothteltanion.github.io/NovaFit/).** Select Saturday, then Tuesday. Zero contributes to the average and a missing entry does not. The browser uses a fixed sample. Editing and local SQLite storage are available in the desktop source.
+**Try the [interactive browser sample](https://liriothteltanion.github.io/NovaFit/).** Select Saturday, then Tuesday. Zero contributes to the average and a missing entry does not. The landing page has a fixed sample. The separate browser journal supports editing and the desktop source uses SQLite.
 
 [![Desktop browser preview of the seven-day sample and metric switch](./assets/novafit-web-desktop.png)](https://liriothteltanion.github.io/NovaFit/)
 
@@ -100,14 +114,12 @@ Open the public experience at **[liriothteltanion.github.io/NovaFit](https://lir
 
 | Experience | What it provides | What it never does |
 |---|---|---|
-| **GitHub Pages / installable PWA** | Public product tour, visuals, verified facts and links to releases | It cannot read local profiles, SQLite records, OneDrive files, exports or backups |
+| **Public showcase** | Interactive sample week, desktop screenshots and release links | It does not read the Windows database |
+| **Web journal** | Local profiles, daily records, training sessions and offline charts | It does not automatically sync data to other devices or desktop |
 | **Windows release executable** | The complete Tkinter application with local data, analytics and backups | It does not send wellness records to the showcase |
 | **Source launchers** | `run_novafit.bat`, CLI and complete `VERIFY_ALL.bat` repair/QA | They do not turn Pages into the desktop runtime |
 
-The PWA is intentionally a polished, installable **showcase**, not a browser
-rewrite of NovaFit. Desktop binaries remain in
-[GitHub Releases](https://github.com/LiriothTeltanion/NovaFit/releases/latest),
-and the source route remains available for inspection and development.
+The showcase and web journal have distinct installation scopes. Open the journal before installing it. Its own worker caches the matching HTML, JavaScript, CSS, manifest and icons. The [Windows downloads](https://github.com/LiriothTeltanion/NovaFit/releases/latest) remain separate.
 
 Pages deploys only after a successful same-repository `main` quality run. CI
 stages `site/`, shared public `assets/` and generated `project.json`, audits that
@@ -719,7 +731,8 @@ NovaFit/
 ├── scripts/
 │   └── sync_docs.py
 ├── docs/
-├── site/                         # Public showcase/PWA source
+├── site/                         # Showcase and the staged journal at app/
+├── web/                          # React source, tests, offline shell and build lock
 ├── assets/
 │   └── manifest.json
 ├── portfolio/project.json
