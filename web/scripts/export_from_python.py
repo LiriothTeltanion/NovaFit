@@ -27,7 +27,7 @@ from novafit.recommendations import _COPY, _weekly_rhythm  # noqa: E402
 
 def build() -> dict[str, str]:
     """Return the generated files as {file name: JSON text}."""
-    # The web catalogue adds the browser-only copy to the shared desktop messages.
+    # Desktop 4.4 shares the base catalogue but does not include the web training log.
     web = json.loads(Path(__file__).with_name("web_catalogue.json").read_text(encoding="utf-8"))
     for section in ("messages", "coach"):
         keys = set(web[section]["en"])
