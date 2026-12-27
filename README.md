@@ -19,7 +19,7 @@
 
 [English](README.md) · [Español](README_ES.md) · [עברית](README_HE.md)
 
-[Live showcase](https://liriothteltanion.github.io/NovaFit/) · [Quickstart](#-windows-quickstart) · [GUI](#-desktop-experience) · [CLI](#-expanded-cli) · [Architecture](#-architecture) · [Testing](#-quality-and-verification) · [Docs](#-documentation-map)
+[Live showcase](https://liriothteltanion.github.io/NovaFit/) · [Quickstart](#-windows-quickstart) · [GUI](#%EF%B8%8F-desktop-experience) · [CLI](#%EF%B8%8F-expanded-cli) · [Architecture](#%EF%B8%8F-architecture) · [Testing](#-quality-and-verification) · [Docs](#-documentation-map)
 
 </div>
 
