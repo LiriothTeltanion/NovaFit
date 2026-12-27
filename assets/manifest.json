@@ -606,7 +606,7 @@
     {
       "path": "assets/readme/novafit-identity-animated.svg",
       "bytes": 10557,
-      "sha256": "8d1f39d9f5e07581e0551d8748004fb1eb119a868ef10fe919965507eabaec25",
+      "sha256": "f081445dc38932c5ec1a4e25f0b3a5bd73e0a63873f1c2893e81d74c6ef7ad6a",
       "media_type": "image/svg+xml",
       "width": 1500,
       "height": 460,
@@ -620,7 +620,7 @@
     {
       "path": "assets/readme/novafit-identity.svg",
       "bytes": 7217,
-      "sha256": "4ecf26fea9876f58a55fcbc5735f69b9800dad75344b2190bec13c6b1874c814",
+      "sha256": "c670b3196976273f08a2e8c32f17aded33da77432c3e587b50a74665ba55a075",
       "media_type": "image/svg+xml",
       "width": 1500,
       "height": 460,
