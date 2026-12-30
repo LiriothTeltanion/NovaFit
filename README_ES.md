@@ -43,7 +43,7 @@ Prueba el sábado y el martes en la [demo interactiva](https://liriothteltanion.
 
 [Vista móvil](./assets/novafit-web-mobile.png) · [Historial](./docs/CHANGELOG.md)
 
-_Capturas del 21-12-2026 con datos de ejemplo. Para usar la 4.4.0, ejecuta el código fuente. La [descarga de Windows](https://github.com/LiriothTeltanion/NovaFit/releases/tag/v4.2.0) corresponde a la 4.2.0._
+_Capturas del 21-12-2026 con datos de ejemplo. Usa la [descarga de Windows 4.4.0](https://github.com/LiriothTeltanion/NovaFit/releases/tag/v4.4.0) o ejecuta el código fuente._
 
 ## Explora un día en el escritorio
 
@@ -85,7 +85,7 @@ NovaFit es la aplicación local de escritorio y terminal de Kevin “Lirioth” 
 
 Abre **[liriothteltanion.github.io/NovaFit](https://liriothteltanion.github.io/NovaFit/)** para ver la experiencia pública e instalable.
 
-La portada y el diario son aplicaciones instalables independientes. Abre el diario antes de instalarlo para tener acceso sin conexión. Los registros diarios se pueden transferir mediante JSON o CSV. Para transferir entrenamientos entre la web y el código actual de escritorio, usa JSON. La descarga de Windows 4.2.0 omite las sesiones.
+La portada y el diario son aplicaciones instalables independientes. Abre el diario antes de instalarlo para tener acceso sin conexión. Los registros diarios se pueden transferir mediante JSON o CSV. Para transferir entrenamientos entre la web y la aplicación de escritorio, usa JSON. Las descargas de Windows anteriores a la 4.4.0 omiten las sesiones.
 
 La experiencia completa se obtiene mediante el ejecutable de
 [GitHub Releases](https://github.com/LiriothTeltanion/NovaFit/releases/latest)

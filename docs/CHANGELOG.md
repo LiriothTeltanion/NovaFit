@@ -2,7 +2,10 @@
 
 All notable NovaFit changes are documented here.
 
-## Unreleased · Desktop Training Log
+## 4.4.0 · Windows release and desktop Training Log · 2026-12-30
+
+First packaged Windows build since 4.2.0. It includes the source view of 21 December below and the Training Log.
+Download it from the [4.4.0 release](https://github.com/LiriothTeltanion/NovaFit/releases/tag/v4.4.0).
 
 ### Added
 

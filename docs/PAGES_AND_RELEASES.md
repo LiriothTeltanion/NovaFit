@@ -112,16 +112,16 @@ signed and its signature has been verified on native Windows.
 
 ## Version and tag strategy
 
-The target release for this delivery layer is **NovaFit 4.2.0**, tagged
-**`v4.2.0`** only after all of these are true:
+The target release for this delivery layer is **NovaFit 4.4.0**, tagged
+**`v4.4.0`** only after all of these are true:
 
-- package and generated manifest versions match `4.2.0`;
+- package and generated manifest versions match `4.4.0`;
 - `main` quality is green;
 - Pages deploys the exact green commit;
 - the Windows executable passes native launch and privacy checks;
 - release notes describe both the showcase and desktop boundaries.
 
-Tags are immutable release coordinates. Do not move or recreate `v4.2.0` after
-publication. Use `v4.2.1` for a compatible bug fix and a later minor version for
+Tags are immutable release coordinates. Do not move or recreate `v4.4.0` after
+publication. Use `v4.4.1` for a compatible bug fix and a later minor version for
 new product behavior. The stable Pages URL continues to follow verified `main`
 and is deliberately not versioned.
