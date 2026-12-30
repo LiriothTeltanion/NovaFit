@@ -39,7 +39,7 @@
 | | |
 |---|---|
 | **Storage** | Windows uses local SQLite files. The web journal uses IndexedDB. Move daily records and training sessions between the current clients with a JSON file. |
-| **Try it** | [Browser sample](https://liriothteltanion.github.io/NovaFit/) · [Windows build 4.2.0](https://github.com/LiriothTeltanion/NovaFit/releases/tag/v4.2.0) · [run 4.4.0 from source](#-windows-quickstart) |
+| **Try it** | [Browser sample](https://liriothteltanion.github.io/NovaFit/) · [Windows build 4.4.0](https://github.com/LiriothTeltanion/NovaFit/releases/tag/v4.4.0) · [run from source](#-windows-quickstart) |
 | **My part** | Product, Python code, interface in English, Spanish and Hebrew, analytics, backups, tests and releases. |
 | **Built with** | Python, Tkinter and SQLite on desktop. React 19, TypeScript, Dexie and Vite on the web. |
 | **Checks** | 161 Python tests in the Windows and Ubuntu matrix, 43 web tests, and a [workout transfer check](scripts/verify_workout_transfer.py). [Run the browser checks](web/README.md#verification). |
@@ -53,7 +53,7 @@ Select a date below the lake to see your steps and water or edit that day. Tap *
 
 Open the [demo](https://liriothteltanion.github.io/NovaFit/app/?demo=1), change a daily entry and return to **Command Center**. A recorded zero counts toward the average. Blank days leave gaps in the chart. Reload to reset the sample.
 
-Choose [**Open my journal**](https://liriothteltanion.github.io/NovaFit/app/) to save records locally. Anyone with access to your browser profile can see them. Export JSON before clearing browser data. Use JSON to move workouts between the web journal and the current desktop source. The packaged Windows 4.2.0 build ignores workouts.
+Choose [**Open my journal**](https://liriothteltanion.github.io/NovaFit/app/) to save records locally. Anyone with access to your browser profile can see them. Export JSON before clearing browser data. Use JSON to move workouts between the web journal and the desktop app. Windows builds before 4.4.0 ignore workouts.
 
 [Mobile](web/docs/dashboard-en-mobile.png) · [Tendencias en español](web/docs/trends-es.png) · [יומן אימונים בעברית](web/docs/training-he.png) · [Storage and offline behavior](web/README.md#storage-and-offline-behavior)
 
@@ -96,7 +96,7 @@ Pick any of the last seven days, switch between steps and water and open its ent
 
 [Mobile preview](./assets/novafit-web-mobile.png) · [Spanish desktop](./assets/novafit-week-es.png) · [Hebrew desktop](./assets/novafit-week-he.png) · [Change history](./docs/CHANGELOG.md)
 
-_Captured 21 December 2026 with synthetic data. Run the source for 4.4.0 using the [Windows quickstart](#-windows-quickstart). The [packaged download](https://github.com/LiriothTeltanion/NovaFit/releases/tag/v4.2.0) is 4.2.0._
+_Captured 21 December 2026 with synthetic data. Get the [Windows build 4.4.0](https://github.com/LiriothTeltanion/NovaFit/releases/tag/v4.4.0), or run the source with the [Windows quickstart](#-windows-quickstart)._
 
 ## Explore a day on the desktop
 

@@ -1,4 +1,4 @@
-# NovaFit 4.2 Release Checklist ✅
+# NovaFit 4.4 Release Checklist ✅
 
 ## Source
 
@@ -6,7 +6,7 @@
 - [ ] Branch name is focused and intentional
 - [ ] No generated dependency folders staged
 - [ ] No database, export, log or secret staged
-- [ ] Version is `4.2.0` in package and generated project metadata
+- [ ] Version is `4.4.0` in package and generated project metadata
 - [ ] `python scripts/sync_docs.py --check`
 - [ ] Changelog updated
 
@@ -90,7 +90,7 @@
 
 - [ ] Commit messages are descriptive
 - [ ] Direct-main publication was explicitly authorized, or a reviewed pull request is ready
-- [ ] Create immutable tag `v4.2.0` only after Pages and native Windows verification
+- [ ] Create immutable tag `v4.4.0` only after Pages and native Windows verification
 - [ ] Attach source ZIP
 - [ ] Attach Windows-ready ZIP
 - [ ] Attach `NovaFit-vX.Y.Z-Windows-x64-Standalone.zip`
