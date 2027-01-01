@@ -1,0 +1,38 @@
+.nf-dashboard .vista {min-block-size:340px; display:flex; align-items:center; gap:20px; padding:clamp(16px,2.4vw,32px); padding-block-end:70px;}
+.nf-dashboard .vista__copy{inline-size: min(58%,580px);min-inline-size:0;flex:1;}
+.nf-dashboard .field-station {flex:0 0 min(39%,360px); min-inline-size:0; padding:16px; border:1px solid #8bdce69c; border-radius:22px; color:#eaf7ff; background:#07172eef; box-shadow:0 8px 28px #03102088,inset 0 1px #b7e6ff32;}
+.field-station p {margin:0;}
+.field-station__caption {font-size:.7rem; font-weight:800; letter-spacing:.1em;color:#9feee1;}
+.field-station__date {font-size:.75rem; display:flex; gap:8px; flex-wrap:wrap; margin-block-start:5px!important;}
+.field-station__readings {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-block:16px;}
+.field-station__dial {display:grid; text-align:center; place-items:center; min-inline-size:0; font-variant-numeric:tabular-nums;}
+.field-station__dial>svg {grid-row:1;grid-column:1; inline-size: min(100%,96px);block-size:auto;}
+.field-station__ticks {stroke:#91c8da;fill:none;stroke-width:2;stroke-dasharray:1 5;}
+.field-station__track {stroke:#244868;fill:none;stroke-width:5;}
+.field-station__arc {stroke:#7bffe0;fill:none;stroke-width:5;stroke-linecap:round;}
+.field-station__symbol {grid-row:1;grid-column:1;}
+.field-station__symbol .charm {inline-size:38px;block-size:38px;}
+.field-station__name {font-size:.78rem; overflow-wrap:anywhere;}
+.field-station__dial strong {font-size:1.18rem;}
+.field-station__dial small {color:#bfd7ec;font-size:.76rem;}
+.field-station__signature {border-block-start:1px solid #376182;padding-block-start:8px;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:.7rem;font-weight:700;color:#b4deed;}
+.nf-dashboard .metrics>article {position:relative;isolation:isolate;overflow:hidden;min-block-size:148px; display:flex;flex-direction:column;justify-content:space-between;gap:8px;}
+.nf-dashboard .metrics .card__title {position:relative;z-index:1;}
+.nf-dashboard .metrics .card__value {position:relative;font-size:clamp(1.35rem,2.5vw,2.2rem);}
+.metric-etching {position:absolute;inset-inline-end:8px;inset-block-end:8px;inline-size:84px;block-size:84px;opacity:.13;color:var(--nf-accent-text);z-index:-1;}
+.nf-dashboard .metrics .card__title .charm {inline-size:40px;block-size:40px;flex:0 0 auto;}
+.nf-dashboard .metrics .card__detail {overflow-wrap:anywhere;max-inline-size:100%;}
+@media(max-width:900px){
+ .nf-dashboard .vista {display:grid;min-block-size:unset;grid-template-columns:minmax(0,1fr);padding:18px 15px 140px;gap:18px;}
+ .nf-dashboard .vista__copy {inline-size:100%;}
+ .nf-dashboard .field-station {inline-size:100%;max-inline-size:420px;justify-self:start;}
+ .nf-dashboard .landscape {block-size:250px;}
+ :root[data-mode=dark] .nf-dashboard .vista::after,.nf-dashboard .vista::after{background:linear-gradient(0deg,transparent 70px,#07182f45 110px,#07182ff0 214px,#07182f 254px);}
+}
+@media(max-width:420px){
+ .nf-dashboard .metrics>article {min-block-size:125px;}
+ .nf-dashboard .metrics .card__title .charm {inline-size:34px;block-size:34px;}
+ .nf-dashboard .vista__copy .card__title {overflow-wrap:anywhere;}
+ .nf-dashboard .field-station {padding:12px;}
+}
+@media print{.nf-dashboard .vista{display:block;padding:16px;min-block-size:0}.nf-dashboard .field-station{margin-block:12px;inline-size:100%;background:#fff;color:#111}.field-station__caption,.field-station__signature,.field-station__dial small{color:#333}}

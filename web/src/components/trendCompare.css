@@ -1,0 +1,23 @@
+.trail-compare {display:grid;gap:18px;min-inline-size:0;position:relative;overflow:hidden;border-inline-start:3px solid var(--nf-accent);}
+.trail-compare__heading {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.trail-compare__heading>div:first-child {flex:1 1 220px;min-inline-size:0;}
+.trail-compare__switch {display:flex;gap:4px;}
+.trail-compare__switch button {padding:6px 14px;min-block-size:44px;border:1px solid var(--nf-border);border-radius:9px;background:var(--nf-panel-alt);color:var(--nf-text);cursor:pointer;font-variant-numeric:tabular-nums;}
+.trail-compare__switch button[aria-pressed=true]{border-color:var(--nf-accent);box-shadow:inset 0 -3px var(--nf-accent);font-weight:700;}
+.trail-compare__periods,.trail-compare__metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.trail-compare__range,.trail-compare__metric{border:1px solid var(--nf-border);border-radius:14px;background:var(--nf-panel-alt);padding:12px;min-inline-size:0;}
+.trail-compare__range{border-block-start:3px solid var(--trail-color);}
+.trail-compare__range--before{--trail-color:var(--nf-accent-alt);}
+.trail-compare__range--after{--trail-color:var(--nf-accent);}
+.trail-compare h3 {margin:0 0 5px;font-size:.95rem;overflow-wrap:anywhere;}
+.trail-compare__range small {font-size:.78rem;color:var(--nf-muted-text);}
+.trail-compare__marks{display:flex;gap:3px;margin-block:10px;min-block-size:15px;}
+.trail-compare__marks i{flex:1 1 0;border:1px solid var(--nf-muted-text);border-radius:2px;}
+.trail-compare__marks .trail-compare__recorded{background:var(--trail-color);border-color:var(--trail-color);}
+.trail-compare__row{margin-block:10px;}
+.trail-compare__row>div:first-child{display:flex;flex-wrap:wrap;gap:5px;justify-content:space-between;align-items:baseline;font-size:.78rem;}
+.trail-compare__row strong{font-size:.93rem;overflow-wrap:anywhere;}
+.trail-compare__track {block-size:11px;margin-block-start:5px;background:var(--nf-bg);border:1px solid var(--nf-border);border-radius:5px;overflow:hidden;}
+.trail-compare__track i{display:block;block-size:100%;background:var(--trail-color);border-radius:4px;}
+.trail-compare__metric h3{display:flex;align-items:center;gap:6px;}
+@media(max-width:560px){.trail-compare__periods,.trail-compare__metrics{grid-template-columns:minmax(0,1fr);}}

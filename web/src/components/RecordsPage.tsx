@@ -1,3 +1,4 @@
+import { QuickAdjust } from './QuickLog';
 import { Ridge } from './Ridge';
 import { detailText } from './coreDetails';
 import { useMemo, useState, type FormEvent } from 'react';
@@ -78,7 +79,9 @@ export function RecordsPage({ language, entries, today, demo, initialDate, onSav
           <h2 className="card__value">{t('nav_add')}</h2>
           <label>{t('date')}<input type="date" value={form.date} onChange={field('date')} required /></label>
           <label>{t('steps')}<input inputMode="numeric" value={form.steps} onChange={field('steps')} required /></label>
+          <QuickAdjust language={language} type="steps" value={form.steps} onChange={steps => setForm(current => ({ ...current, steps }))} />
           <label>{t('water')}<input inputMode="decimal" value={form.waterL} onChange={field('waterL')} required /></label>
+          <QuickAdjust language={language} type="water" value={form.waterL} onChange={waterL => setForm(current => ({ ...current, waterL }))} />
           <label>{t('calories')}<input inputMode="numeric" value={form.calories} onChange={field('calories')} /></label>
           <fieldset className="moods">
             <legend>{t('mood')}</legend>

@@ -1,0 +1,27 @@
+.studio-recommendations .recommendation {
+  position:relative; overflow:hidden; padding:clamp(14px,2vw,22px);
+  background:linear-gradient(125deg,var(--nf-panel-alt),var(--nf-panel) 72%);
+  border-inline-start:4px solid var(--nf-border);
+}
+.studio-recommendations .recommendation--high { border-inline-start-color:var(--nf-warning); }
+.studio-recommendations .recommendation--medium { border-inline-start-color:var(--nf-accent); }
+.studio-recommendations .recommendation__head { flex-wrap:wrap; align-items:center; gap:12px; }
+.studio-recommendations .recommendation__head h2 { flex:1 1 12rem; min-inline-size:0; overflow-wrap:anywhere; line-height:1.4; }
+.coach-medal,.studio-medal {
+  position:relative; flex:none; display:grid; place-items:center;
+  inline-size:52px; block-size:52px; border-radius:14px;
+  color:var(--nf-accent-text); background:
+    radial-gradient(ellipse at 30% 10%,color-mix(in srgb,var(--nf-accent) 24%,transparent),transparent 72%),
+    linear-gradient(135deg,var(--nf-panel-alt),var(--nf-bg));
+  border:1px solid var(--nf-border); box-shadow:inset 0 1px 0 color-mix(in srgb,var(--nf-accent) 25%,transparent),0 4px 12px #0004;
+}
+.coach-action { background:var(--nf-panel-alt); padding:12px; border-radius:10px; line-height:1.6; }
+.studio-badges .badge-card { min-inline-size:0; align-items:start; border:1px solid var(--nf-border); padding:14px; }
+.studio-badges .badge-card__title { font-size:1rem; line-height:1.35; }
+.studio-badges .card__detail { line-height:1.55; margin-block:6px 10px; overflow-wrap:anywhere; }
+.studio-badges .badge-card--earned { border-color:var(--nf-accent); box-shadow:inset 0 3px var(--nf-accent); }
+.studio-medal__check {
+  position:absolute; inset-inline-end:-5px; inset-block-end:-4px;
+  padding:2px; inline-size:20px; block-size:20px;
+  color:var(--nf-bg); background:var(--nf-accent); border-radius:50%; border:1px solid var(--nf-bg);
+}

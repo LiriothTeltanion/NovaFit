@@ -1,3 +1,4 @@
+import { DayRail } from './components/DayRail';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Lock } from 'lucide-react';
 import { Charm } from './components/Charm';
@@ -314,6 +315,7 @@ export function App({ store: base = db, today = localIsoToday() }: { store?: Nov
       </div>
       <div className="workspace">
         <nav className="sidebar" aria-label="NovaFit">
+          {!compact && (ready || demo) && <DayRail key={profileId} entries={entries} sessions={sessions} today={today} language={language} />}
           <ul>
             {pages.map(({ id, key }) => (
               <li key={id}>
@@ -365,6 +367,7 @@ export function App({ store: base = db, today = localIsoToday() }: { store?: Nov
           )}
           {page === 'settings' && <SettingsPage key={prefs.profileId} language={language} prefs={prefs} onSave={updatePrefs} onExport={exportJson} onImport={importJson} onExportCsv={exportCsv} onExportReport={exportReport} onImportCsv={importCsv} />}
           </>}
+          {compact && (ready || demo) && <DayRail key={profileId} entries={entries} sessions={sessions} today={today} language={language} />}
         </main>
       </div>
     </div>

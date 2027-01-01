@@ -23,6 +23,7 @@ from typing import TypeVar
 from . import APP_NAME, __version__
 from .analytics import calculate_dashboard
 from .backup import BACKUP_DIR, create_complete_backup
+from .chapter_strip import ChapterStrip
 from .charts import CHART_VIEWS
 from .config import (
     CONFIG_PATH,
@@ -659,6 +660,10 @@ class NovaFitApp(tk.Tk):
         ).pack(fill="x", expand=True)
         footer_divider.pack(side="bottom", fill="x", pady=(6, 0))
         self._chrome_dividers.append(footer_divider)
+        self.chapter_strip = ChapterStrip(
+            content, self.language, self._open_today, lambda: self._select_page("training")
+        )
+        self.chapter_strip.pack(fill="x", pady=(0, 5))
         self.notebook.pack(fill="both", expand=True)
         self.week_tab = ttk.Frame(self.notebook, style="Panel.TFrame")
         self.dashboard_tab = ttk.Frame(self.notebook, style="Panel.TFrame", padding=0)
@@ -744,6 +749,9 @@ class NovaFitApp(tk.Tk):
         self.current_page = page_key
         palette = self.palette
         self.stage_rail.select(self._stage_names[page_key], tuple(self._stage_names).index(page_key), palette)
+        self.chapter_strip.select(
+            page_key, tuple(self._stage_names).index(page_key) + 1, self._stage_names[page_key], palette
+        )
         for key, button in self.nav_buttons.items():
             is_active = key == page_key
             image = self.icon_factory.get(

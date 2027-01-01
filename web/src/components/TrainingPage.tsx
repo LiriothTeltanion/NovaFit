@@ -1,3 +1,4 @@
+import { ReuseSession } from './QuickLog';
 import { Ridge } from './Ridge';
 import { detailText } from './coreDetails';
 import { useMemo, useState, type FormEvent } from 'react';
@@ -27,6 +28,9 @@ export function TrainingPage({ language, sessions, today, onAdd, onDelete }: Pro
   const snapshot = useMemo(() => trainingSnapshot(sessions, today), [sessions, today]);
   const [form, setForm] = useState({ date: today, kind: WORKOUT_KINDS[0], durationMin: '', rpe: '5', distanceKm: '', note: '' });
   const [message, setMessage] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null);
+  const latest = useMemo(() => sessions.filter(s => s.date <= today).reduce<WorkoutSession | null>(
+    (best, session) => !best || session.date > best.date || (session.date === best.date && (session.id ?? 0) > (best.id ?? 0)) ? session : best, null),
+    [sessions, today]);
   const [showAll, setShowAll] = useState(false);
   const labels = detailText(language);
   const [kindFilter, setKindFilter] = useState('');
@@ -60,6 +64,9 @@ export function TrainingPage({ language, sessions, today, onAdd, onDelete }: Pro
       <div className="training">
         <form className="card form" onSubmit={submit} aria-label={t('new_session')}>
           <h2 className="card__value">{t('new_session')}</h2>
+          {latest && <ReuseSession language={language} summary={`${latest.date} · ${t(`workout_kind_${latest.kind}`)} · ${latest.durationMin} min`}
+            onCopy={() => setForm(current => ({ ...current, kind: latest.kind, durationMin: String(latest.durationMin),
+              rpe: latest.rpe === null ? current.rpe : String(latest.rpe), distanceKm: latest.distanceKm === null ? '' : String(latest.distanceKm) }))} />}
           <label>
             {t('date')}
             <input type="date" value={form.date} onChange={field('date')} required />

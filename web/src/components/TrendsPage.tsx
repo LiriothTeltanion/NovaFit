@@ -1,3 +1,4 @@
+import { TrendComparison } from './TrendComparison';
 import { Ridge } from './Ridge';
 import { DayLens } from './coreDetails';
 import { fill, path } from './chartPaths';
@@ -132,6 +133,7 @@ export function TrendsPage({ language, entries, goals, today }: Props) {
         <p className="card empty">{t('no_records')}</p>
       ) : (
         <>
+          <TrendComparison points={points} language={language} />
           <DayLens points={points} language={language} />
           <article className="card">
             <h2 className="card__title"><Footprints aria-hidden size={16} /> {t('web_trend_steps')}</h2>

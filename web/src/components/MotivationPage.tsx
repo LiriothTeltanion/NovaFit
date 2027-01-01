@@ -1,11 +1,15 @@
 import { Ridge } from './Ridge';
 import { detailLabels } from './moreDetails';
 import { useMemo, useState } from 'react';
-import { Compass, Flag, RefreshCw, Sparkles, Target } from 'lucide-react';
+import { Compass, Flag, RefreshCw, Sparkles, Target, Sprout, BrickWall, CalendarDays, Flame, Star, Rocket, Check } from 'lucide-react';
 import type { Goals } from '../domain/analytics';
 import type { HealthEntry } from '../domain/entries';
 import { buildMotivation } from '../domain/motivation';
 import { tr, type Language } from '../i18n';
+
+import './coachMedals.css';
+
+const medalIcons = [Sprout, BrickWall, CalendarDays, Flame, Star, Rocket];
 
 interface Props {
   language: Language;
@@ -68,10 +72,15 @@ export function MotivationPage({ language, entries, goals, today, why }: Props) 
             <button type="button" key={key} aria-pressed={key === mode} onClick={() => setMode(key)}>{copy[key]}</button>)}
         </div>
         {!visible.length && <p className="card__detail">{mode === 'earned' ? copy.noBadges : copy.complete}</p>}
-        <ul className="badges">
-          {visible.map((a) => (
+        <ul className="badges studio-badges">
+          {visible.map((a) => {
+            const Icon = medalIcons[m.achievements.indexOf(a)] ?? Star;
+            return (
             <li key={a.title} className={a.earned ? 'badge-card badge-card--earned' : 'badge-card'}>
-              <span className="badge-card__icon" aria-hidden>{a.icon}</span>
+              <span className="badge-card__icon studio-medal" aria-hidden>
+                <Icon size={28} strokeWidth={1.6} />
+                {a.earned && <Check className="studio-medal__check" size={14} strokeWidth={3} />}
+              </span>
               <div>
                 <p className="badge-card__title">{a.title} {a.earned && <span className="visually-hidden">{copy.earned}</span>}</p>
                 <p className="card__detail">{a.description} · <bdi>{a.progressPct}%</bdi></p>
@@ -80,7 +89,8 @@ export function MotivationPage({ language, entries, goals, today, why }: Props) 
                 </div>
               </div>
             </li>
-          ))}
+            );
+          })}
         </ul>
       </article>
 
