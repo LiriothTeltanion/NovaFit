@@ -351,6 +351,48 @@ THEME_ALIASES = {
 }
 
 
+# Tk draws its own gradients and hairlines. Adjust the two dark palettes here
+# while keeping the exported browser tokens stable for existing web journals.
+_DESKTOP_OVERRIDES: dict[str, ThemeDefinition] = {
+    "midnight": _theme(
+        "midnight",
+        "Midnight Neon",
+        "dark",
+        bg="#070d19",
+        panel="#0d1728",
+        panel_alt="#14233b",
+        text="#eff5fc",
+        muted="#98aec7",
+        accent="#56cfe1",
+        accent_alt="#f0a875",
+        success="#4ad69d",
+        warning="#f6c465",
+        danger="#f2788b",
+        border="#263c5b",
+        blue="#6eb8f5",
+        pink="#e991bc",
+    ),
+    "aurora": _theme(
+        "aurora",
+        "Aurora Borealis",
+        "dark",
+        bg="#08121c",
+        panel="#0e1b29",
+        panel_alt="#152638",
+        text="#f2f6fa",
+        muted="#9bb2c7",
+        accent="#4fd1c5",
+        accent_alt="#f2a878",
+        success="#5cd6a0",
+        warning="#f5c26b",
+        danger="#f27488",
+        border="#273e54",
+        blue="#6ec1e4",
+        pink="#e892b4",
+    ),
+}
+
+
 def normalize_theme_id(value: str) -> str:
     """Normalize a theme key or display label.
 
@@ -393,7 +435,8 @@ def get_theme(value: str) -> ThemeDefinition:
         >>> get_theme("dark").theme_id
         'midnight'
     """
-    return THEMES[normalize_theme_id(value)]
+    theme_id = normalize_theme_id(value)
+    return _DESKTOP_OVERRIDES.get(theme_id, THEMES[theme_id])
 
 
 def theme_labels() -> tuple[str, ...]:
@@ -469,11 +512,38 @@ def accessible_text_color(background: str) -> str:
     return dark if contrast_ratio(background, dark) >= contrast_ratio(background, light) else light
 
 
-def _relative_luminance(color: str) -> float:
+def hex_to_rgb(color: str) -> tuple[int, int, int]:
+    """Parse a six-digit hexadecimal color into an RGB tuple."""
     normalized = color.strip().lstrip("#")
     if len(normalized) != 6:
         raise ValueError(f"Expected a six-digit hexadecimal color: {color}")
-    channels = [int(normalized[index : index + 2], 16) / 255 for index in (0, 2, 4)]
+    return (
+        int(normalized[0:2], 16),
+        int(normalized[2:4], 16),
+        int(normalized[4:6], 16),
+    )
+
+
+def blend_hex(first: str, second: str, ratio: float) -> str:
+    """Blend two hexadecimal colors linearly for subtle surfaces and hairlines.
+
+    Args:
+        first: Base six-digit hex color.
+        second: Target six-digit hex color.
+        ratio: Weight of ``second`` clamped to ``[0.0, 1.0]``.
+    """
+    weight = max(0.0, min(1.0, float(ratio)))
+    r1, g1, b1 = hex_to_rgb(first)
+    r2, g2, b2 = hex_to_rgb(second)
+    return "#{:02x}{:02x}{:02x}".format(
+        round(r1 + (r2 - r1) * weight),
+        round(g1 + (g2 - g1) * weight),
+        round(b1 + (b2 - b1) * weight),
+    )
+
+
+def _relative_luminance(color: str) -> float:
+    channels = [channel / 255 for channel in hex_to_rgb(color)]
     linear = [
         channel / 12.92 if channel <= 0.04045 else ((channel + 0.055) / 1.055) ** 2.4 for channel in channels
     ]

@@ -1,7 +1,7 @@
 """
 Module: reusable Tkinter components
-Purpose: Provide efficient, accessible motion and visual identity without mixing
-    decorative UI code into NovaFit's data or analytics layers.
+Purpose: Provide efficient, accessible coastal dusk-to-sunrise motion and visual
+    identity without mixing decorative UI code into NovaFit's data or analytics layers.
 Author: Kevin "Lirioth" Cusnir
 Date: 2026-07-16 | TZ: Asia/Jerusalem
 Notes: Tkinter stdlib only; animated items are persisted and moved in place.
@@ -13,6 +13,7 @@ import math
 import tkinter as tk
 from collections.abc import Mapping
 
+from .themes import blend_hex
 
 _LANGUAGES = {"en", "es", "he"}
 
@@ -131,9 +132,10 @@ class _MotionCanvas(tk.Canvas):
 
 
 class NovaPulseCanvas(_MotionCanvas):
-    """Render a compact ECG and orbit header with persistent canvas items."""
+    """Render a quiet coastal cadence and dawn-ring header with persistent items."""
 
     FRAME_MS = 50
+    ORBIT_X = 244
 
     def __init__(
         self,
@@ -171,11 +173,13 @@ class NovaPulseCanvas(_MotionCanvas):
     def _rebuild_scene(self) -> None:
         self.delete("all")
         palette = self._palette
-        center_x, center_y = 226, 37
-        points = [6, 39, 46, 39, 61, 29, 75, 51, 91, 16, 108, 45, 128, 36, 151, 39]
+        center_x, center_y = self.ORBIT_X, 37
+        hairline = blend_hex(palette["bg"], palette["border"], 0.65)
+        self.create_line(6, 40, 152, 40, fill=hairline, width=1)
+        points = [6, 40, 46, 40, 61, 30, 75, 50, 91, 17, 108, 44, 128, 37, 151, 40]
         self.create_line(points, fill=palette["accent"], width=2, smooth=True)
         self._pulse_id = self.create_oval(0, 0, 0, 0, fill=palette["accent_alt"], outline="")
-        for radius, color in ((29, palette["border"]), (21, palette["accent_alt"])):
+        for radius, color in ((28, hairline), (20, blend_hex(palette["bg"], palette["accent_alt"], 0.65))):
             self.create_oval(
                 center_x - radius,
                 center_y - radius,
@@ -186,10 +190,10 @@ class NovaPulseCanvas(_MotionCanvas):
             )
         self._orbit_id = self.create_oval(0, 0, 0, 0, fill=palette["accent"], outline="")
         self.create_oval(
-            center_x - 8,
-            center_y - 8,
-            center_x + 8,
-            center_y + 8,
+            center_x - 7,
+            center_y - 7,
+            center_x + 7,
+            center_y + 7,
             fill=palette["accent_alt"],
             outline="",
         )
@@ -198,31 +202,34 @@ class NovaPulseCanvas(_MotionCanvas):
             "es": "DATOS LOCALES  •  SEÑALES CLARAS",
             "he": "נתונים מקומיים  •  אותות ברורים",
         }[self._language]
+        # Keep the caption below the trace, clear of the orbit on the right.
+        # The font uses the same pixel units as this fixed-size drawing.
+        rtl = self._language == "he"
         self.create_text(
-            151,
+            190 if rtl else 6,
             62,
             text=copy,
-            anchor="w",
+            anchor="e" if rtl else "w",
             fill=palette["muted"],
-            font=("Segoe UI", 7, "bold"),
+            font=("Segoe UI", -11, "bold"),
         )
         self._render_motion()
 
     def _advance_motion(self) -> None:
-        self._phase = (self._phase + 0.075) % math.tau
+        self._phase = (self._phase + 0.065) % math.tau
 
     def _render_motion(self) -> None:
         if not self._pulse_id or not self.winfo_exists():
             return
-        pulse = 2.5 + (math.sin(self._phase) + 1) * 1.8
-        self.coords(self._pulse_id, 88 - pulse, 16 - pulse, 88 + pulse, 16 + pulse)
-        orbit_x = 226 + math.cos(self._phase) * 27
-        orbit_y = 37 + math.sin(self._phase) * 15
-        self.coords(self._orbit_id, orbit_x - 4, orbit_y - 4, orbit_x + 4, orbit_y + 4)
+        pulse = 2.4 + (math.sin(self._phase) + 1) * 1.5
+        self.coords(self._pulse_id, 88 - pulse, 17 - pulse, 88 + pulse, 17 + pulse)
+        orbit_x = self.ORBIT_X + math.cos(self._phase) * 26
+        orbit_y = 37 + math.sin(self._phase) * 14
+        self.coords(self._orbit_id, orbit_x - 3.5, orbit_y - 3.5, orbit_x + 3.5, orbit_y + 3.5)
 
 
 class MotivationGalaxyCanvas(_MotionCanvas):
-    """Render a responsive motivation galaxy without reallocating each frame."""
+    """Render a calm coastal dusk-to-sunrise horizon band without reallocating each frame."""
 
     FRAME_MS = 66
     _MAX_ORBITS = 29
@@ -283,11 +290,33 @@ class MotivationGalaxyCanvas(_MotionCanvas):
         palette = self._palette
         width = max(420, self.winfo_width())
         height = max(120, self.winfo_height())
-        for index in range(7):
-            y = int((index / 7) * height)
-            color = palette["panel_alt"] if index % 2 == 0 else palette["panel"]
-            self.create_rectangle(0, y, width, y + height / 7 + 2, fill=color, outline="")
-        colors = (palette["accent"], palette["accent_alt"], palette.get("pink", palette["warning"]))
+        # Smooth twilight-to-horizon bands anchored to the active theme.
+        bands = 9
+        for index in range(bands):
+            y0 = int((index / bands) * height)
+            y1 = int(((index + 1) / bands) * height) + 2
+            ratio = index / max(1, bands - 1)
+            band_color = blend_hex(palette["panel"], palette["panel_alt"], 0.15 + 0.72 * ratio)
+            if index == bands - 2:
+                band_color = blend_hex(band_color, palette["accent_alt"], 0.10)
+            self.create_rectangle(0, y0, width, y1, fill=band_color, outline="")
+
+        hairline = blend_hex(palette["panel_alt"], palette["border"], 0.75)
+        self.create_rectangle(0, 0, width - 1, height - 1, outline=hairline, width=1)
+        center_x = width * (0.20 if self._language == "he" else 0.80)
+        center_y = height * 0.54
+        self.create_line(24, center_y + 22, width - 24, center_y + 22, fill=hairline, width=1)
+        for rad_x, rad_y in ((68, 30), (46, 20)):
+            self.create_oval(
+                center_x - rad_x,
+                center_y - rad_y,
+                center_x + rad_x,
+                center_y + rad_y,
+                outline=hairline,
+                width=1,
+            )
+
+        colors = (palette["accent"], palette["accent_alt"], palette.get("blue", palette["warning"]))
         self._orbit_ids = [
             self.create_oval(0, 0, 0, 0, fill=colors[index % 3], outline="")
             for index in range(self._MAX_ORBITS)
@@ -299,7 +328,7 @@ class MotivationGalaxyCanvas(_MotionCanvas):
             0,
             fill=palette["accent_alt"],
             outline=palette["accent"],
-            width=2,
+            width=1.8,
         )
         copy = {
             "en": (
@@ -318,12 +347,12 @@ class MotivationGalaxyCanvas(_MotionCanvas):
                 "הנתונים שלך הם מצפן, לא שופט.",
             ),
         }[self._language]
-        text_x = width - 28 if self._language == "he" else 28
+        text_x = width - 30 if self._language == "he" else 30
         anchor = "e" if self._language == "he" else "w"
-        text_width = max(220, int(width * 0.57))
+        text_width = max(220, int(width * 0.58))
         self.create_text(
             text_x,
-            height * 0.28,
+            height * 0.27,
             anchor=anchor,
             width=text_width,
             text=copy[0],
@@ -332,7 +361,7 @@ class MotivationGalaxyCanvas(_MotionCanvas):
         )
         self.create_text(
             text_x,
-            height * 0.54,
+            height * 0.53,
             anchor=anchor,
             width=text_width,
             text=copy[1],
@@ -351,29 +380,29 @@ class MotivationGalaxyCanvas(_MotionCanvas):
         self._render_motion()
 
     def _advance_motion(self) -> None:
-        self._phase = (self._phase + 0.045) % math.tau
+        self._phase = (self._phase + 0.04) % math.tau
 
     def _render_motion(self) -> None:
         if not self._orbit_ids or not self.winfo_exists():
             return
         width = max(420, self.winfo_width())
         height = max(120, self.winfo_height())
-        center_x = width * (0.22 if self._language == "he" else 0.78)
-        center_y = height * 0.52
-        orbit_count = 14 + self._spark_level * 5
+        center_x = width * (0.20 if self._language == "he" else 0.80)
+        center_y = height * 0.54
+        orbit_count = 12 + self._spark_level * 4
         for index, item_id in enumerate(self._orbit_ids):
             if index >= orbit_count:
                 self.itemconfigure(item_id, state="hidden")
                 continue
             self.itemconfigure(item_id, state="normal")
-            angle = self._phase * (0.35 + (index % 4) * 0.08) + index * 0.78
-            radius_x = 35 + (index % 5) * 16
-            radius_y = 18 + (index % 4) * 9
+            angle = self._phase * (0.30 + (index % 4) * 0.07) + index * 0.78
+            radius_x = 32 + (index % 5) * 14
+            radius_y = 16 + (index % 4) * 8
             x = center_x + math.cos(angle) * radius_x
             y = center_y + math.sin(angle) * radius_y
-            radius = 1.5 + (index % 3) * 0.7
+            radius = 1.4 + (index % 3) * 0.65
             self.coords(item_id, x - radius, y - radius, x + radius, y + radius)
-        pulse = 14 + (math.sin(self._phase * 2) + 1) * 4
+        pulse = 12 + (math.sin(self._phase * 2) + 1) * 3.5
         self.coords(
             self._core_id,
             center_x - pulse,
@@ -447,13 +476,18 @@ class FocusBreathingCanvas(_MotionCanvas):
     def _rebuild_scene(self) -> None:
         self.delete("all")
         palette = self._palette
-        self.create_oval(20, 20, 150, 150, outline=palette["border"], width=2)
+        outer_ring = blend_hex(palette["panel_alt"], palette["border"], 0.85)
+        inner_fill = blend_hex(palette["panel_alt"], palette["accent"], 0.24)
+        self.create_oval(16, 16, 154, 154, outline=outer_ring, width=1.5)
+        self.create_oval(
+            28, 28, 142, 142, outline=blend_hex(palette["panel_alt"], palette["accent_alt"], 0.35), width=1
+        )
         self._breath_id = self.create_oval(
             0,
             0,
             0,
             0,
-            fill=palette["accent_alt"],
+            fill=inner_fill,
             outline=palette["accent"],
             width=2,
         )
@@ -476,7 +510,7 @@ class FocusBreathingCanvas(_MotionCanvas):
         if not self._breath_id or not self.winfo_exists():
             return
         wave = (math.sin(self._phase) + 1) / 2 if self._running else 0.35
-        radius = 35 + wave * 25
+        radius = 35 + wave * 24
         self.coords(self._breath_id, 85 - radius, 85 - radius, 85 + radius, 85 + radius)
         labels = {
             "en": ("60s RESET", "BREATHE IN", "BREATHE OUT"),
@@ -488,7 +522,7 @@ class FocusBreathingCanvas(_MotionCanvas):
 
 
 class UltimateHeroCanvas(_MotionCanvas):
-    """Render the responsive NovaFit command-center hero with efficient motion."""
+    """Render a quiet coastal dusk-to-sunrise hero with persistent animated items."""
 
     FRAME_MS = 50
 
@@ -532,26 +566,39 @@ class UltimateHeroCanvas(_MotionCanvas):
         palette = self._palette
         width = max(620, self.winfo_width())
         height = max(170, self.winfo_height())
-        self.create_rectangle(0, 0, width, height, fill=palette["panel"], outline="")
-        for row in range(0, height, 28):
-            self.create_line(0, row, width, row, fill=palette["border"], width=1)
-        for column in range(0, width, 64):
-            self.create_line(column, 0, column, height, fill=palette["border"], width=1)
-        self._wave_id = self.create_line(0, 0, 1, 1, fill=palette["accent"], width=2.2, smooth=True)
+        # Quiet coastal dusk-to-sunrise strata without harsh neon grids.
+        bands = 10
+        for index in range(bands):
+            y0 = int((index / bands) * height)
+            y1 = int(((index + 1) / bands) * height) + 2
+            ratio = index / max(1, bands - 1)
+            tone = blend_hex(palette["bg"], palette["panel_alt"], 0.25 + 0.65 * ratio)
+            if index in {5, 6}:
+                tone = blend_hex(tone, palette["accent_alt"], 0.09)
+            self.create_rectangle(0, y0, width, y1, fill=tone, outline="")
+
+        hairline = blend_hex(palette["panel"], palette["border"], 0.65)
+        self.create_rectangle(0, 0, width - 1, height - 1, outline=hairline, width=1)
+        baseline = self.create_line(0, 0, width, 0, fill=hairline, width=1)
+        self._wave_id = self.create_line(0, 0, 1, 1, fill=palette["accent"], width=2.0, smooth=True)
 
         center_x = width * (0.18 if self._language == "he" else 0.82)
         center_y = height * 0.48
-        orbit_colors = (palette["accent"], palette["accent_alt"], palette.get("blue", palette["accent"]))
-        for index, radius in enumerate((65, 48, 31)):
+        orbit_colors = (
+            blend_hex(palette["panel"], palette["accent"], 0.55),
+            blend_hex(palette["panel"], palette["accent_alt"], 0.55),
+            hairline,
+        )
+        for index, radius in enumerate((64, 46, 29)):
             self.create_oval(
                 center_x - radius,
-                center_y - radius * 0.62,
+                center_y - radius * 0.60,
                 center_x + radius,
-                center_y + radius * 0.62,
+                center_y + radius * 0.60,
                 outline=orbit_colors[index],
-                width=1.4,
+                width=1.2,
             )
-        dot_colors = (palette["accent"], palette["accent_alt"], palette.get("pink", palette["warning"]))
+        dot_colors = (palette["accent"], palette["accent_alt"], palette.get("blue", palette["warning"]))
         self._orbit_ids = [
             self.create_oval(0, 0, 0, 0, fill=dot_colors[index % 3], outline="") for index in range(18)
         ]
@@ -562,7 +609,7 @@ class UltimateHeroCanvas(_MotionCanvas):
             0,
             fill=palette["accent_alt"],
             outline=palette["accent"],
-            width=2,
+            width=1.8,
         )
         copy = {
             "en": (
@@ -585,47 +632,41 @@ class UltimateHeroCanvas(_MotionCanvas):
             ),
         }[self._language]
         text_x = width - 30 if self._language == "he" else 30
-        anchor = "e" if self._language == "he" else "w"
+        anchor = "ne" if self._language == "he" else "nw"
         safe_width = max(260, int(width * 0.64))
-        self.create_text(
-            text_x,
-            34,
-            text=copy[0],
-            anchor=anchor,
-            width=safe_width,
-            fill=palette["accent"],
-            font=("Segoe UI", 10, "bold"),
-        )
-        self.create_text(
-            text_x,
-            72,
-            text=copy[1],
-            anchor=anchor,
-            width=safe_width,
-            fill=palette["text"],
-            font=("Segoe UI", 17, "bold"),
-        )
-        self.create_text(
-            text_x,
-            110,
-            text=copy[2],
-            anchor=anchor,
-            width=safe_width,
-            fill=palette["muted"],
-            font=("Segoe UI", 9),
-        )
+        # Stack actual wrapped line boxes, not fixed baselines. Match the canvas
+        # pixel units so DPI scaling cannot push text into the neighboring orbit.
+        y = max(10, (height - 150) // 2)
+        for line, ink, font in (
+            (copy[0], "accent", ("Segoe UI", -13, "bold")),
+            (copy[1], "text", ("Segoe UI", -22, "bold")),
+            (copy[2], "muted", ("Segoe UI", -12)),
+        ):
+            item = self.create_text(
+                text_x, y, text=line, anchor=anchor, width=safe_width, fill=palette[ink], font=font
+            )
+            bounds = self.bbox(item)
+            if bounds:
+                y = bounds[3] + 5
         profile_text = f"{copy[3]}  •  {self._profile_name}"
-        self.create_text(
+        profile = self.create_text(
             center_x,
             height - 16,
             text=profile_text,
             fill=palette["muted"],
-            font=("Segoe UI", 8, "bold"),
+            font=("Segoe UI", -11, "bold"),
         )
+        # Reserve the entire 14.5 px peak on either side of the wave. Only
+        # reduce its amplitude if a translation has consumed that space.
+        profile_box = self.bbox(profile)
+        floor = profile_box[1] - 5 if profile_box else height - 28
+        self._wave_y = (y + floor) / 2
+        self._wave_scale = min(1.0, max(0.0, (floor - y) / 29))
+        self.coords(baseline, 0, self._wave_y, width, self._wave_y)
         self._render_motion()
 
     def _advance_motion(self) -> None:
-        self._phase = (self._phase + 0.035) % math.tau
+        self._phase = (self._phase + 0.03) % math.tau
 
     def _render_motion(self) -> None:
         if not self._wave_id or not self._orbit_ids or not self.winfo_exists():
@@ -633,22 +674,22 @@ class UltimateHeroCanvas(_MotionCanvas):
         width = max(620, self.winfo_width())
         height = max(170, self.winfo_height())
         points: list[float] = []
-        for x in range(-20, width + 20, 11):
-            wave = math.sin((x / 85) + self._phase * 2.2) * 14
-            pulse = math.sin((x / 31) - self._phase * 1.3) * 4
-            points.extend((x, height * 0.70 + wave + pulse))
+        for x in range(-20, width + 20, 12):
+            wave = math.sin((x / 92) + self._phase * 2.0) * 11
+            pulse = math.sin((x / 36) - self._phase * 1.2) * 3.5
+            points.extend((x, self._wave_y + (wave + pulse) * self._wave_scale))
         self.coords(self._wave_id, *points)
         center_x = width * (0.18 if self._language == "he" else 0.82)
         center_y = height * 0.48
         for index, item_id in enumerate(self._orbit_ids):
-            angle = self._phase * (0.6 + (index % 3) * 0.12) + index * 0.57
-            radius_x = 32 + (index % 5) * 10
-            radius_y = 19 + (index % 4) * 7
+            angle = self._phase * (0.52 + (index % 3) * 0.10) + index * 0.57
+            radius_x = 30 + (index % 5) * 9.5
+            radius_y = 18 + (index % 4) * 6.5
             x = center_x + math.cos(angle) * radius_x
             y = center_y + math.sin(angle) * radius_y
-            dot = 1.5 + (index % 3)
+            dot = 1.4 + (index % 3) * 0.85
             self.coords(item_id, x - dot, y - dot, x + dot, y + dot)
-        core = 11 + (math.sin(self._phase * 2) + 1) * 3
+        core = 10 + (math.sin(self._phase * 2) + 1) * 2.8
         self.coords(self._core_id, center_x - core, center_y - core, center_x + core, center_y + core)
 
 
@@ -694,20 +735,25 @@ class ActivityOrbitCanvas(_MotionCanvas):
         self.delete("all")
         palette = self._palette
         cx, cy = 120, 75
+        ring_colors = (
+            blend_hex(palette["panel"], palette["border"], 0.75),
+            blend_hex(palette["panel"], palette["accent_alt"], 0.50),
+            blend_hex(palette["panel"], palette["accent"], 0.55),
+        )
         for index, (rx, ry) in enumerate(((88, 44), (63, 32), (38, 20))):
             self.create_oval(
                 cx - rx,
                 cy - ry,
                 cx + rx,
                 cy + ry,
-                outline=(palette["border"], palette["accent_alt"], palette["accent"])[index],
-                width=1.4,
+                outline=ring_colors[index],
+                width=1.2,
             )
         colors = (
             palette["accent"],
             palette.get("blue", palette["accent"]),
             palette["accent_alt"],
-            palette.get("pink", palette["warning"]),
+            palette.get("success", palette["warning"]),
         )
         labels = {
             "en": ("MOVE", "HYDRATE", "RECOVER", "TRACK"),
@@ -726,13 +772,13 @@ class ActivityOrbitCanvas(_MotionCanvas):
             cy + 17,
             fill=palette["panel_alt"],
             outline=palette["accent"],
-            width=2,
+            width=1.8,
         )
         self.create_text(cx, cy, text="NOVA", fill=palette["text"], font=("Segoe UI", 8, "bold"))
         self._render_motion()
 
     def _advance_motion(self) -> None:
-        self._phase = (self._phase + 0.05) % math.tau
+        self._phase = (self._phase + 0.045) % math.tau
 
     def _render_motion(self) -> None:
         if not self._dot_ids or not self.winfo_exists():
@@ -742,5 +788,5 @@ class ActivityOrbitCanvas(_MotionCanvas):
             angle = self._phase + index * math.tau / len(self._dot_ids)
             x = cx + math.cos(angle) * (72 - index * 7)
             y = cy + math.sin(angle) * (36 - index * 3)
-            self.coords(dot_id, x - 6, y - 6, x + 6, y + 6)
+            self.coords(dot_id, x - 5.5, y - 5.5, x + 5.5, y + 5.5)
             self.coords(label_id, x, y - 15)

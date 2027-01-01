@@ -1,10 +1,10 @@
 """
 Module: icon factory
-Purpose: Draw crisp, theme-aware icons for Tkinter without a platform-specific
-    icon font or unreliable emoji rendering.
+Purpose: Draw crisp, original theme-aware vector icons for Tkinter without a
+    platform-specific icon font or unreliable emoji rendering.
 Author: Kevin "Lirioth" Cusnir
 Date: 2026-07-16 | TZ: Asia/Jerusalem
-Notes: Pillow only; navigation icons remain paired with readable labels.
+Notes: Pillow only; navigation and metric icons remain paired with readable labels.
 """
 
 from __future__ import annotations
@@ -13,6 +13,7 @@ import math
 from collections.abc import Mapping
 from typing import Any
 
+from .themes import blend_hex, hex_to_rgb
 
 ICON_NAMES: tuple[str, ...] = (
     "app",
@@ -27,6 +28,16 @@ ICON_NAMES: tuple[str, ...] = (
     "tools",
     "language",
     "theme",
+    "steps",
+    "water",
+    "goal",
+    "trend",
+    "streak",
+    "calendar",
+    "refresh",
+    "export",
+    "edit",
+    "journal",
 )
 
 _ALIASES = {
@@ -39,15 +50,20 @@ _ALIASES = {
     "settings": "tools",
     "workout": "training",
     "workouts": "training",
+    "hydration": "water",
+    "water_l": "water",
+    "stride": "steps",
+    "target": "goal",
+    "summary": "journal",
 }
 
 
 class IconFactory:
-    """Create and cache antialiased, vector-like Tkinter icons with Pillow."""
+    """Create and cache antialiased, editorial vector icons with Pillow."""
 
     def __init__(self, root: Any) -> None:
         self.root = root
-        self._cache: dict[tuple[str, str, str, str, str, int, str], Any] = {}
+        self._cache: dict[tuple[str, tuple[str, ...], int, str], Any] = {}
 
     def get(
         self,
@@ -70,15 +86,20 @@ class IconFactory:
             ValueError: If the size, name, or state is unsupported.
         """
         canonical_name = self._validate(name, size, state)
-        key = (
-            canonical_name,
+        # Views also use derived palettes between full theme changes. Include
+        # every color read by render(), with the same optional-color defaults.
+        colors = (
             palette["accent"],
             palette["accent_alt"],
+            palette.get("blue", palette["accent"]),
             palette["panel_alt"],
             palette["border"],
-            size,
-            state,
+            palette["muted"],
+            palette.get("panel", palette["panel_alt"]),
+            palette.get("text", palette["accent"]),
+            palette.get("warning", palette["accent"]),
         )
+        key = (canonical_name, colors, size, state)
         if key in self._cache:
             return self._cache[key]
 
@@ -105,21 +126,70 @@ class IconFactory:
         scale = 4
         canvas_size = size * scale
         image = Image.new("RGBA", (canvas_size, canvas_size), (0, 0, 0, 0))
-        draw = ImageDraw.Draw(image)
-        accent = palette["muted"] if state == "muted" else palette["accent"]
-        accent_alt = palette["muted"] if state == "muted" else palette["accent_alt"]
-        panel = palette["panel_alt"]
-        border = palette["accent"] if state == "active" else palette["border"]
-        pad = 2 * scale
-        radius = max(5, round(size * 0.24)) * scale
-        draw.rounded_rectangle(
-            (pad, pad, canvas_size - pad - 1, canvas_size - pad - 1),
-            radius=radius,
-            fill=panel,
-            outline=border,
-            width=(2 if state == "active" else 1) * scale,
-        )
-        cls._draw_symbol(draw, canonical_name, canvas_size, accent, accent_alt, scale)
+        draw = ImageDraw.Draw(image, "RGBA")
+
+        accent_base = palette["accent"]
+        secondary_base = palette["accent_alt"]
+        blue_base = palette.get("blue", accent_base)
+        muted_base = palette["muted"]
+        text_base = palette.get("text", accent_base)
+
+        if state == "active":
+            primary = accent_base
+            secondary = secondary_base
+        elif state == "muted":
+            primary = muted_base
+            secondary = blend_hex(muted_base, palette["border"], 0.25)
+        else:
+            primary = blend_hex(muted_base, text_base, 0.35)
+            secondary = accent_base
+
+        if canonical_name == "water" and state != "muted":
+            primary = blue_base
+            secondary = accent_base
+        elif canonical_name == "streak" and state != "muted":
+            primary = secondary_base
+            secondary = palette.get("warning", accent_base)
+
+        # Keep standard icons open and lightweight; use a luminous frosted badge
+        # for the brand mark and active navigation states.
+        if canonical_name == "app":
+            pad = max(2, round(size * 0.06)) * scale
+            radius = max(7, round(size * 0.28)) * scale
+            bg_rgb = hex_to_rgb(blend_hex(palette["panel"], palette["panel_alt"], 0.6))
+            border_rgb = hex_to_rgb(blend_hex(palette["border"], accent_base, 0.45))
+            draw.rounded_rectangle(
+                (pad, pad, canvas_size - pad - 1, canvas_size - pad - 1),
+                radius=radius,
+                fill=(*bg_rgb, 245),
+                outline=(*border_rgb, 230),
+                width=max(scale, round(size * 0.045) * scale),
+            )
+            # Subtle warm coastal sunrise glow inside the upper crest of the mark.
+            sun_rgb = hex_to_rgb(secondary_base)
+            draw.ellipse(
+                (
+                    canvas_size * 0.26,
+                    canvas_size * 0.16,
+                    canvas_size * 0.74,
+                    canvas_size * 0.60,
+                ),
+                fill=(*sun_rgb, 48),
+            )
+        elif state == "active":
+            pad = max(1, round(size * 0.05)) * scale
+            radius = max(6, round(size * 0.26)) * scale
+            fill_rgb = hex_to_rgb(blend_hex(palette["panel_alt"], accent_base, 0.14))
+            edge_rgb = hex_to_rgb(blend_hex(palette["border"], accent_base, 0.50))
+            draw.rounded_rectangle(
+                (pad, pad, canvas_size - pad - 1, canvas_size - pad - 1),
+                radius=radius,
+                fill=(*fill_rgb, 210),
+                outline=(*edge_rgb, 140),
+                width=scale,
+            )
+
+        cls._draw_symbol(draw, canonical_name, canvas_size, primary, secondary, scale)
         return image.resize((size, size), Image.Resampling.LANCZOS)
 
     def clear(self) -> None:
@@ -139,7 +209,16 @@ class IconFactory:
         return canonical_name
 
     @staticmethod
+    def _round_line(draw: Any, points: list[tuple[float, float]], color: str, width: int) -> None:
+        """Draw a polyline with smooth rounded end caps and joins."""
+        draw.line(points, fill=color, width=width, joint="curve")
+        r = width / 2
+        for px, py in (points[0], points[-1]):
+            draw.ellipse((px - r, py - r, px + r, py + r), fill=color)
+
+    @classmethod
     def _draw_symbol(
+        cls,
         draw: Any,
         name: str,
         size: int,
@@ -147,136 +226,249 @@ class IconFactory:
         accent_alt: str,
         scale: int,
     ) -> None:
-        """Draw one optically balanced symbol on a shared 24-style grid."""
+        """Draw one optically balanced symbol on a shared 24-unit grid."""
         cx = cy = size / 2
-        stroke = max(2 * scale, round(size * 0.045))
-        thin = max(scale, round(size * 0.028))
+        stroke = max(2 * scale, round(size * 0.068))
+        thin = max(scale, round(size * 0.048))
+        s = size
 
         if name == "app":
-            draw.ellipse((size * 0.27, size * 0.25, size * 0.53, size * 0.52), fill=accent)
-            draw.ellipse((size * 0.47, size * 0.25, size * 0.73, size * 0.52), fill=accent)
-            draw.polygon(
-                (
-                    (size * 0.27, size * 0.40),
-                    (size * 0.73, size * 0.40),
-                    (size * 0.50, size * 0.76),
-                ),
-                fill=accent,
-            )
-            draw.line(
-                (
-                    size * 0.24,
-                    size * 0.50,
-                    size * 0.39,
-                    size * 0.50,
-                    size * 0.45,
-                    size * 0.38,
-                    size * 0.53,
-                    size * 0.62,
-                    size * 0.60,
-                    size * 0.50,
-                    size * 0.76,
-                    size * 0.50,
-                ),
+            # Coastal dusk-to-sunrise emblem: rising sun arc above calm cadence wave.
+            draw.pieslice(
+                (s * 0.34, s * 0.25, s * 0.66, s * 0.57),
+                start=180,
+                end=360,
                 fill=accent_alt,
-                width=thin,
-                joint="curve",
+            )
+            cls._round_line(
+                draw,
+                [(s * 0.22, s * 0.49), (s * 0.78, s * 0.49)],
+                accent_alt,
+                thin,
+            )
+            cls._round_line(
+                draw,
+                [
+                    (s * 0.20, s * 0.64),
+                    (s * 0.34, s * 0.64),
+                    (s * 0.43, s * 0.44),
+                    (s * 0.53, s * 0.73),
+                    (s * 0.62, s * 0.56),
+                    (s * 0.70, s * 0.64),
+                    (s * 0.80, s * 0.64),
+                ],
+                accent,
+                stroke,
             )
         elif name == "week":
-            for index, level in enumerate((0.53, 0.41, 0.30)):
-                x = (0.30 + index * 0.19) * size
-                draw.line((x, size * level, x, size * 0.68),
-                          fill=accent if index != 1 else accent_alt, width=stroke)
+            # Rising coastal cadence bars over a calm horizon line.
+            cls._round_line(draw, [(s * 0.20, s * 0.75), (s * 0.80, s * 0.75)], accent, thin)
+            for idx, (x_frac, top_frac) in enumerate(
+                ((0.28, 0.52), (0.43, 0.38), (0.58, 0.46), (0.72, 0.25))
+            ):
+                bar_color = accent_alt if idx == 3 else accent
+                cls._round_line(
+                    draw,
+                    [(s * x_frac, s * 0.69), (s * x_frac, s * top_frac)],
+                    bar_color,
+                    stroke,
+                )
         elif name == "dashboard":
-            boxes = (
-                (0.25, 0.25, 0.46, 0.47),
-                (0.54, 0.25, 0.75, 0.60),
-                (0.25, 0.55, 0.46, 0.75),
-                (0.54, 0.68, 0.75, 0.75),
+            # Editorial rhythm chart inside a refined open frame.
+            draw.rounded_rectangle(
+                (s * 0.19, s * 0.21, s * 0.81, s * 0.79),
+                radius=round(s * 0.11),
+                outline=accent,
+                width=thin,
             )
-            for index, box in enumerate(boxes):
-                draw.rounded_rectangle(
-                    tuple(size * value for value in box),
-                    radius=2 * scale,
-                    fill=accent if index in {0, 3} else accent_alt,
-                )
+            cls._round_line(
+                draw,
+                [(s * 0.28, s * 0.62), (s * 0.43, s * 0.46), (s * 0.56, s * 0.54), (s * 0.72, s * 0.35)],
+                accent_alt,
+                stroke,
+            )
+            r = stroke * 0.7
+            draw.ellipse((s * 0.72 - r, s * 0.35 - r, s * 0.72 + r, s * 0.35 + r), fill=accent_alt)
         elif name == "motivation":
-            points: list[tuple[float, float]] = []
-            for index in range(10):
-                angle = -math.pi / 2 + index * math.pi / 5
-                radius = size * (0.29 if index % 2 == 0 else 0.13)
-                points.append((cx + math.cos(angle) * radius, cy + math.sin(angle) * radius))
-            draw.polygon(points, fill=accent)
-            draw.ellipse((size * 0.44, size * 0.44, size * 0.56, size * 0.56), fill=accent_alt)
+            # Four-point compass dawn star with quiet inner ring.
+            pts: list[tuple[float, float]] = []
+            for idx in range(8):
+                ang = -math.pi / 2 + idx * math.pi / 4
+                rad = s * (0.31 if idx % 2 == 0 else 0.11)
+                pts.append((cx + math.cos(ang) * rad, cy + math.sin(ang) * rad))
+            draw.polygon(pts, outline=accent, width=thin)
+            draw.ellipse((cx - s * 0.08, cy - s * 0.08, cx + s * 0.08, cy + s * 0.08), fill=accent_alt)
         elif name == "recommendations":
-            draw.ellipse((size * 0.30, size * 0.23, size * 0.70, size * 0.63), outline=accent, width=stroke)
-            draw.line((size * 0.40, size * 0.69, size * 0.60, size * 0.69), fill=accent, width=stroke)
-            draw.line((size * 0.43, size * 0.76, size * 0.57, size * 0.76), fill=accent, width=thin)
-            draw.line(
-                (size * 0.39, size * 0.48, size * 0.48, size * 0.56, size * 0.63, size * 0.39),
-                fill=accent_alt,
-                width=stroke,
-                joint="curve",
+            # Compass dial pointing north-east toward the next step.
+            draw.ellipse((s * 0.20, s * 0.20, s * 0.80, s * 0.80), outline=accent, width=thin)
+            draw.polygon(
+                ((cx, s * 0.31), (s * 0.58, cy), (cx, s * 0.69), (s * 0.42, cy)),
+                outline=accent_alt,
+                width=thin,
             )
+            draw.polygon(((cx, s * 0.31), (s * 0.57, cy), (cx, cy)), fill=accent_alt)
         elif name == "add":
-            draw.ellipse((size * 0.23, size * 0.23, size * 0.77, size * 0.77), outline=accent, width=stroke)
-            draw.line((cx, size * 0.35, cx, size * 0.65), fill=accent_alt, width=stroke)
-            draw.line((size * 0.35, cy, size * 0.65, cy), fill=accent_alt, width=stroke)
+            # Clean journal plus badge.
+            draw.ellipse((s * 0.20, s * 0.20, s * 0.80, s * 0.80), outline=accent, width=thin)
+            cls._round_line(draw, [(cx, s * 0.34), (cx, s * 0.66)], accent_alt, stroke)
+            cls._round_line(draw, [(s * 0.34, cy), (s * 0.66, cy)], accent_alt, stroke)
         elif name == "training":
-            # Dumbbell: a bar with two weight plates per side.
-            draw.line((size * 0.30, cy, size * 0.70, cy), fill=accent, width=stroke)
-            for x0, x1 in ((0.22, 0.31), (0.69, 0.78)):
+            # Balanced dumbbell silhouette with refined plates.
+            cls._round_line(draw, [(s * 0.28, cy), (s * 0.72, cy)], accent, stroke)
+            for x0, x1 in ((0.18, 0.27), (0.73, 0.82)):
                 draw.rounded_rectangle(
-                    (size * x0, size * 0.32, size * x1, size * 0.68), radius=2 * scale, fill=accent_alt
+                    (s * x0, s * 0.34, s * x1, s * 0.66), radius=round(s * 0.04), fill=accent_alt
                 )
-            for x0, x1 in ((0.31, 0.37), (0.63, 0.69)):
+            for x0, x1 in ((0.29, 0.36), (0.64, 0.71)):
                 draw.rounded_rectangle(
-                    (size * x0, size * 0.38, size * x1, size * 0.62), radius=scale, fill=accent
+                    (s * x0, s * 0.27, s * x1, s * 0.73), radius=round(s * 0.04), fill=accent
                 )
         elif name == "records":
+            # Stacked journal logbook lines.
             draw.rounded_rectangle(
-                (size * 0.25, size * 0.22, size * 0.75, size * 0.79),
-                radius=3 * scale,
+                (s * 0.22, s * 0.19, s * 0.78, s * 0.81),
+                radius=round(s * 0.09),
+                outline=accent,
+                width=thin,
+            )
+            for y_frac, end_frac, dot_color in (
+                (0.36, 0.68, accent_alt),
+                (0.51, 0.65, accent),
+                (0.66, 0.58, accent),
+            ):
+                r = s * 0.032
+                draw.ellipse((s * 0.32 - r, s * y_frac - r, s * 0.32 + r, s * y_frac + r), fill=dot_color)
+                cls._round_line(draw, [(s * 0.42, s * y_frac), (s * end_frac, s * y_frac)], accent, thin)
+        elif name == "profiles":
+            # Refined open-line profile silhouette.
+            draw.ellipse((s * 0.37, s * 0.21, s * 0.63, s * 0.47), outline=accent, width=thin)
+            draw.arc(
+                (s * 0.22, s * 0.52, s * 0.78, s * 0.96),
+                start=200,
+                end=340,
+                fill=accent_alt,
+                width=stroke,
+            )
+        elif name == "tools":
+            # Minimal equalizer sliders (refined settings glyph).
+            for y_frac, knob_frac in ((0.31, 0.38), (0.50, 0.64), (0.69, 0.45)):
+                cls._round_line(draw, [(s * 0.22, s * y_frac), (s * 0.78, s * y_frac)], accent, thin)
+                r = s * 0.068
+                kx = s * knob_frac
+                ky = s * y_frac
+                draw.ellipse((kx - r, ky - r, kx + r, ky + r), fill=accent_alt)
+        elif name == "language":
+            draw.ellipse((s * 0.20, s * 0.20, s * 0.80, s * 0.80), outline=accent, width=thin)
+            draw.arc((s * 0.34, s * 0.20, s * 0.66, s * 0.80), 90, 270, fill=accent_alt, width=thin)
+            draw.arc((s * 0.34, s * 0.20, s * 0.66, s * 0.80), -90, 90, fill=accent_alt, width=thin)
+            cls._round_line(draw, [(s * 0.22, cy), (s * 0.78, cy)], accent, thin)
+        elif name == "theme":
+            # Crescent dusk moon and tiny sunrise spark.
+            draw.arc((s * 0.22, s * 0.22, s * 0.78, s * 0.78), 35, 295, fill=accent, width=stroke)
+            draw.ellipse((s * 0.55, s * 0.24, s * 0.73, s * 0.42), fill=accent_alt)
+        elif name == "steps":
+            # Original stride cadence glyph: paired angled stride tracks + forward rhythm arc.
+            draw.rounded_rectangle(
+                (s * 0.24, s * 0.42, s * 0.44, s * 0.76),
+                radius=round(s * 0.10),
                 outline=accent,
                 width=thin,
             )
             draw.rounded_rectangle(
-                (size * 0.39, size * 0.18, size * 0.61, size * 0.29),
-                radius=2 * scale,
-                fill=accent_alt,
+                (s * 0.54, s * 0.22, s * 0.74, s * 0.56),
+                radius=round(s * 0.10),
+                fill=accent,
             )
-            for y in (0.41, 0.55, 0.69):
-                draw.ellipse(
-                    (size * 0.33, size * (y - 0.025), size * 0.38, size * (y + 0.025)),
-                    fill=accent_alt,
-                )
-                draw.line((size * 0.43, size * y, size * 0.67, size * y), fill=accent, width=thin)
-        elif name == "profiles":
-            draw.ellipse((size * 0.37, size * 0.22, size * 0.63, size * 0.48), fill=accent)
+            draw.ellipse((s * 0.29, s * 0.79, s * 0.39, s * 0.85), fill=accent_alt)
+            draw.ellipse((s * 0.59, s * 0.60, s * 0.69, s * 0.66), fill=accent_alt)
+        elif name == "water":
+            # Original teardrop with clean internal specular crescent.
+            draw.polygon(
+                ((cx, s * 0.18), (s * 0.26, s * 0.55), (s * 0.74, s * 0.55)),
+                fill=accent,
+            )
+            draw.ellipse((s * 0.24, s * 0.37, s * 0.76, s * 0.83), fill=accent)
+            draw.arc(
+                (s * 0.34, s * 0.48, s * 0.66, s * 0.74),
+                start=115,
+                end=195,
+                fill=accent_alt,
+                width=thin,
+            )
+        elif name == "goal":
+            # Concentric sunrise target ring with center dot.
+            draw.ellipse((s * 0.20, s * 0.20, s * 0.80, s * 0.80), outline=accent, width=thin)
+            draw.ellipse((s * 0.34, s * 0.34, s * 0.66, s * 0.66), outline=accent_alt, width=thin)
+            draw.ellipse((s * 0.45, s * 0.45, s * 0.55, s * 0.55), fill=accent)
+        elif name == "trend":
+            # Rising coastal ridge sparkline with horizon baseline.
+            cls._round_line(draw, [(s * 0.18, s * 0.74), (s * 0.82, s * 0.74)], accent, thin)
+            cls._round_line(
+                draw,
+                [(s * 0.20, s * 0.62), (s * 0.40, s * 0.48), (s * 0.55, s * 0.56), (s * 0.78, s * 0.28)],
+                accent_alt,
+                stroke,
+            )
+            cls._round_line(
+                draw, [(s * 0.66, s * 0.28), (s * 0.78, s * 0.28), (s * 0.78, s * 0.40)], accent_alt, thin
+            )
+        elif name == "streak":
+            # Quiet dawn sunrise over two coastal horizon bands.
+            draw.arc((s * 0.28, s * 0.32, s * 0.72, s * 0.76), 180, 360, fill=accent, width=stroke)
+            cls._round_line(draw, [(s * 0.18, s * 0.58), (s * 0.82, s * 0.58)], accent_alt, thin)
+            cls._round_line(draw, [(s * 0.28, s * 0.71), (s * 0.72, s * 0.71)], accent, thin)
+        elif name == "calendar":
+            # Minimalist training journal calendar glyph.
             draw.rounded_rectangle(
-                (size * 0.25, size * 0.53, size * 0.75, size * 0.77),
-                radius=7 * scale,
+                (s * 0.20, s * 0.26, s * 0.80, s * 0.80),
+                radius=round(s * 0.09),
+                outline=accent,
+                width=thin,
+            )
+            cls._round_line(draw, [(s * 0.22, s * 0.42), (s * 0.78, s * 0.42)], accent, thin)
+            cls._round_line(draw, [(s * 0.36, s * 0.18), (s * 0.36, s * 0.31)], accent_alt, stroke)
+            cls._round_line(draw, [(s * 0.64, s * 0.18), (s * 0.64, s * 0.31)], accent_alt, stroke)
+            draw.rounded_rectangle(
+                (s * 0.34, s * 0.54, s * 0.48, s * 0.66),
+                radius=round(s * 0.03),
                 fill=accent_alt,
             )
-            draw.ellipse((size * 0.65, size * 0.31, size * 0.77, size * 0.43), fill=accent_alt)
-        elif name == "tools":
-            draw.ellipse((size * 0.33, size * 0.33, size * 0.67, size * 0.67), outline=accent, width=stroke)
-            draw.ellipse((size * 0.43, size * 0.43, size * 0.57, size * 0.57), fill=accent_alt)
-            for angle in range(0, 360, 45):
-                radians = math.radians(angle)
-                x1 = cx + math.cos(radians) * size * 0.19
-                y1 = cy + math.sin(radians) * size * 0.19
-                x2 = cx + math.cos(radians) * size * 0.29
-                y2 = cy + math.sin(radians) * size * 0.29
-                draw.line((x1, y1, x2, y2), fill=accent, width=stroke)
-        elif name == "language":
-            draw.ellipse((size * 0.22, size * 0.22, size * 0.78, size * 0.78), outline=accent, width=stroke)
-            globe = (size * 0.35, size * 0.22, size * 0.65, size * 0.78)
-            draw.arc(globe, 90, 270, fill=accent_alt, width=thin)
-            draw.arc(globe, -90, 90, fill=accent_alt, width=thin)
-            draw.line((size * 0.24, cy, size * 0.76, cy), fill=accent, width=thin)
-        elif name == "theme":
-            draw.pieslice((size * 0.22, size * 0.22, size * 0.78, size * 0.78), 90, 270, fill=accent)
-            draw.pieslice((size * 0.22, size * 0.22, size * 0.78, size * 0.78), 270, 450, fill=accent_alt)
-            draw.ellipse((size * 0.41, size * 0.33, size * 0.50, size * 0.42), fill=accent_alt)
-            draw.ellipse((size * 0.50, size * 0.58, size * 0.59, size * 0.67), fill=accent)
+        elif name == "refresh":
+            # Balanced circular refresh arc.
+            draw.arc((s * 0.22, s * 0.22, s * 0.78, s * 0.78), 35, 315, fill=accent, width=stroke)
+            cls._round_line(
+                draw,
+                [(s * 0.65, s * 0.22), (s * 0.77, s * 0.34), (s * 0.62, s * 0.37)],
+                accent_alt,
+                thin,
+            )
+        elif name == "export":
+            # Rising arrow leaving an open tray.
+            cls._round_line(draw, [(cx, s * 0.56), (cx, s * 0.22)], accent_alt, stroke)
+            cls._round_line(
+                draw, [(s * 0.35, s * 0.36), (cx, s * 0.22), (s * 0.65, s * 0.36)], accent_alt, thin
+            )
+            cls._round_line(
+                draw,
+                [(s * 0.22, s * 0.58), (s * 0.22, s * 0.76), (s * 0.78, s * 0.76), (s * 0.78, s * 0.58)],
+                accent,
+                thin,
+            )
+        elif name == "edit":
+            # Journal stylus writing on a calm line.
+            cls._round_line(draw, [(s * 0.26, s * 0.72), (s * 0.72, s * 0.26)], accent, stroke)
+            cls._round_line(draw, [(s * 0.22, s * 0.78), (s * 0.78, s * 0.78)], accent_alt, thin)
+            draw.ellipse((s * 0.66, s * 0.20, s * 0.78, s * 0.32), fill=accent_alt)
+        elif name == "journal":
+            # Open personal training journal pages with subtle lines.
+            draw.rounded_rectangle(
+                (s * 0.18, s * 0.24, s * 0.82, s * 0.78),
+                radius=round(s * 0.08),
+                outline=accent,
+                width=thin,
+            )
+            cls._round_line(draw, [(cx, s * 0.25), (cx, s * 0.77)], accent, thin)
+            cls._round_line(draw, [(s * 0.28, s * 0.42), (s * 0.42, s * 0.42)], accent_alt, thin)
+            cls._round_line(draw, [(s * 0.28, s * 0.56), (s * 0.42, s * 0.56)], accent, thin)
+            cls._round_line(draw, [(s * 0.58, s * 0.42), (s * 0.72, s * 0.42)], accent_alt, thin)
+            cls._round_line(draw, [(s * 0.58, s * 0.56), (s * 0.72, s * 0.56)], accent, thin)
