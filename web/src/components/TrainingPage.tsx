@@ -72,6 +72,16 @@ export function TrainingPage({ language, sessions, today, onAdd, onDelete }: Pro
             {t('workout_minutes')}
             <input inputMode="numeric" value={form.durationMin} onChange={field('durationMin')} required />
           </label>
+          <div className="duration-bank" role="group" aria-label={t('workout_minutes') + ' · 10–60'}>
+            {[10, 20, 30, 45, 60].map(minutes => (
+              <button key={minutes} type="button"
+                aria-pressed={form.durationMin === String(minutes)}
+                aria-label={t('workout_minutes') + ': ' + minutes}
+                onClick={() => setForm(current => ({ ...current, durationMin: String(minutes) }))}>
+                {minutes}
+              </button>
+            ))}
+          </div>
           <label>
             {t('workout_rpe')}
             <input type="range" min={1} max={10} value={form.rpe} onChange={field('rpe')} aria-valuetext={`RPE ${form.rpe}`} />

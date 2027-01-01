@@ -98,6 +98,7 @@ class IconFactory:
             palette.get("panel", palette["panel_alt"]),
             palette.get("text", palette["accent"]),
             palette.get("warning", palette["accent"]),
+            palette.get("icon_style", "material"),
         )
         key = (canonical_name, colors, size, state)
         if key in self._cache:
@@ -120,6 +121,23 @@ class IconFactory:
         state: str = "default",
     ) -> Any:
         """Return a headless-testable Pillow image for one icon."""
+        canonical_name = cls._validate(name, size, state)
+        # The original line art remains an explicit compatible fallback for
+        # high-contrast/custom palettes and any future unknown material icon.
+        if palette.get("icon_style") == "classic":
+            return cls.render_classic(canonical_name, palette, size, state=state)
+        from .material_icons import render_material_icon
+
+        try:
+            return render_material_icon(canonical_name, palette, size, state)
+        except (ValueError, KeyError):
+            return cls.render_classic(canonical_name, palette, size, state=state)
+
+    @classmethod
+    def render_classic(
+        cls, name: str, palette: Mapping[str, str], size: int = 30, *, state: str = "default"
+    ) -> Any:
+        """Retain the earlier theme-aware symbol artwork without modification."""
         canonical_name = cls._validate(name, size, state)
         from PIL import Image, ImageDraw
 

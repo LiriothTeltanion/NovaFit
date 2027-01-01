@@ -1,4 +1,4 @@
-"""The coastal dusk-to-sunrise atmosphere shared by the desktop surfaces. No network or font assets."""
+"""Local landscape atmospheres shared by the desktop surfaces. No network or font assets."""
 
 from __future__ import annotations
 
@@ -84,7 +84,7 @@ def _runner(pen: ImageDraw.ImageDraw, x: int, y: int) -> None:
 
 
 @lru_cache(maxsize=1)
-def horizon() -> Image.Image:
+def coastal_horizon() -> Image.Image:
     """Return immutable-by-convention source artwork for the whole process."""
     scene = _sunrise()
     rng = Random(314)
@@ -215,6 +215,15 @@ def horizon() -> Image.Image:
     return scene
 
 
+@lru_cache(maxsize=2)
+def horizon(style: str = "negev") -> Image.Image:
+    """Default to the imagined Negev running circuit; retain the previous coastal scene."""
+    if style == "coastal":
+        return coastal_horizon()
+    from .negev_art import negev_panorama
+    return negev_panorama(WIDTH, HEIGHT)
+
+
 def surface(width: int, height: int, rtl: bool, shade: str, opaque: bool) -> Image.Image:
     """Frost the lower coastal panels with luminous glass rims; keep an exact solid fallback."""
     frame = horizon().resize((width, height), Image.Resampling.LANCZOS)
@@ -259,7 +268,7 @@ def hero_strip(width: int, height: int, rtl: bool, shade: str, accent: str, opaq
         return card
 
     # Sample the serene dusk-horizon slice of the shared coastal scene.
-    source = horizon().crop((0, 48, WIDTH, 440)).resize((width, height), Image.Resampling.LANCZOS)
+    source = horizon().crop((0, 180, WIDTH, 820)).resize((width, height), Image.Resampling.LANCZOS)
     if rtl:
         source = ImageOps.mirror(source)
     tint = Image.new("RGB", (width, height), shade)

@@ -23,6 +23,21 @@ describe('catalogue exported from the desktop app', () => {
 });
 
 describe('training page', () => {
+  it('keeps a duration preset editable and never submits it on selection', async () => {
+    open('/#/training');
+    const user = userEvent.setup();
+    render(<App store={freshStore()} today="2026-10-19" />);
+    const minutes = await screen.findByLabelText('Minutes');
+    const preset = screen.getByRole('button', { name: 'Minutes: 30' });
+    await user.click(preset);
+    expect(minutes).toHaveValue('30');
+    expect(preset).toHaveAttribute('aria-pressed', 'true');
+    await user.clear(minutes);
+    await user.type(minutes, '28');
+    expect(preset).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getAllByText(/No sessions yet/)).toHaveLength(2);
+  });
+
   it('saves a session and shows it in the table and the weekly card', async () => {
     open('/#/training');
     const user = userEvent.setup();

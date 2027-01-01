@@ -58,6 +58,7 @@ from .profile_panel import ProfileManagerPanel
 from .recommendations_panel import RecommendationsPanel
 from .reporting import export_html_report
 from .training_panel import TrainingPanel
+from .stage_rail import StageRail
 from .themes import (
     accessible_text_color,
     blend_hex,
@@ -286,8 +287,8 @@ class NovaFitApp(tk.Tk):
         )
         style.map(
             "TButton",
-            background=[("active", btn_hover_bg), ("pressed", palette["accent"])],
-            foreground=[("active", palette["text"]), ("pressed", on_accent)],
+            background=[("pressed", palette["accent"]), ("active", btn_hover_bg)],
+            foreground=[("pressed", on_accent), ("active", palette["text"])],
             bordercolor=[("active", palette["accent"])],
         )
         style.configure(
@@ -353,7 +354,7 @@ class NovaFitApp(tk.Tk):
             background=palette["panel_alt"],
             fieldbackground=palette["panel_alt"],
             foreground=palette["text"],
-            rowheight=max(28, round(32 * font_scale)),
+            rowheight=max(31, round(35 * font_scale)),
             bordercolor=hairline,
         )
         style.configure(
@@ -410,8 +411,11 @@ class NovaFitApp(tk.Tk):
             background=palette["panel"],
             foreground=palette["muted"],
             anchor=anchor,
-            padding=(10, 8),
-            borderwidth=0,
+            padding=(7, 4),
+            borderwidth=1,
+            bordercolor=palette["panel"],
+            lightcolor=palette["panel"],
+            darkcolor=palette["panel"],
             focuscolor=palette["accent"],
             font=("Segoe UI", -13),
         )
@@ -425,13 +429,17 @@ class NovaFitApp(tk.Tk):
             background=nav_active_bg,
             foreground=palette["text"],
             anchor=anchor,
-            padding=(10, 8),
-            borderwidth=0,
+            padding=(7, 4),
+            borderwidth=1,
+            bordercolor=palette["panel"],
+            lightcolor=palette["panel"],
+            darkcolor=palette["panel"],
             focuscolor=palette["accent"],
             font=("Segoe UI", -13, "bold"),
         )
         style.map(
             "NavActive.TButton",
+            bordercolor=[("!disabled", palette["accent"])],
             background=[("active", nav_active_bg)],
             foreground=[("active", palette["accent"])],
         )
@@ -531,6 +539,9 @@ class NovaFitApp(tk.Tk):
             selectors, self.t("theme"), self.theme_choice_var, theme_labels(), self._theme_changed, width=16
         )
 
+        self.stage_rail = StageRail(topbar, rtl)
+        self.stage_rail.pack(side="right" if rtl else "left", fill="x", expand=True, padx=16)
+
         top_divider = tk.Frame(root, height=1, background=hairline, bd=0, highlightthickness=0)
         top_divider.pack(fill="x")
         self._chrome_dividers.append(top_divider)
@@ -560,8 +571,10 @@ class NovaFitApp(tk.Tk):
             ("tools", "tools", self.t("nav_tools")),
         )
         section_breaks = {"motivation", "profiles"}
+        self._stage_names = {key: label for key, _, label in navigation}
         nav_rows: list[ttk.Frame] = []
         separators: list[tk.Frame] = []
+        self._nav_size = 32
         self.nav_images: dict[str, object] = {}
         self.nav_icon_names: dict[str, str] = {}
         for key, icon_name, label in navigation:
@@ -576,7 +589,7 @@ class NovaFitApp(tk.Tk):
             indicator = tk.Frame(row, width=3, background=palette["panel"], bd=0, highlightthickness=0)
             indicator.pack(side="right" if rtl else "left", fill="y", pady=4)
             self.nav_indicators[key] = indicator
-            image = self.icon_factory.get(icon_name, palette, 24)
+            image = self.icon_factory.get(icon_name, palette, 32)
             self.nav_images[key] = image
             self.nav_icon_names[key] = icon_name
             button = ttk.Button(
@@ -616,6 +629,12 @@ class NovaFitApp(tk.Tk):
                 return
             compact_sidebar = event.height < 630
             sidebar.configure(padding=(7 if self.language == "es" else 12, 7 if compact_sidebar else 16))
+            self._nav_size = 24 if compact_sidebar else 32
+            for key, button in self.nav_buttons.items():
+                state = "active" if key == getattr(self, "current_page", "week") else "default"
+                icon = self.icon_factory.get(self.nav_icon_names[key], self.palette, self._nav_size, state=state)
+                self.nav_images[key] = icon
+                button.configure(image=icon)
             privacy.configure(padding=(9, 5) if compact_sidebar else (13, 11))
             for separator in separators:
                 separator.pack_configure(pady=3 if compact_sidebar else 9)
@@ -717,12 +736,13 @@ class NovaFitApp(tk.Tk):
         self.notebook.select(frame)
         self.current_page = page_key
         palette = self.palette
+        self.stage_rail.select(self._stage_names[page_key], tuple(self._stage_names).index(page_key), palette)
         for key, button in self.nav_buttons.items():
             is_active = key == page_key
             image = self.icon_factory.get(
                 self.nav_icon_names[key],
                 palette,
-                24,
+                self._nav_size,
                 state="active" if is_active else "default",
             )
             self.nav_images[key] = image
@@ -1127,6 +1147,8 @@ class NovaFitApp(tk.Tk):
         self.bind("<Control-m>", lambda _event: self._select_page("motivation"))
         self.bind("<Control-k>", lambda _event: self._select_page("recommendations"))
         self.bind("<Control-q>", lambda _event: self._on_close())
+        for number, key in enumerate(self._stage_names, 1):
+            self.bind(f"<Alt-Key-{number}>", lambda _event, page=key: self._select_page(page))
         self.bind("<F1>", lambda _event: self._show_about())
 
     def refresh_all(self) -> None:
