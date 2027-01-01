@@ -254,8 +254,7 @@ python -m novafit.cli \
 
 MIT — ראו [LICENSE](LICENSE).
 
-<details>
-<summary>עיצוב קודם של גרסת המחשב · 4.2</summary>
+**עיצוב קודם של גרסת המחשב · 4.2**
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="./assets/hebrew-rtl-command-center.png" />
@@ -264,6 +263,13 @@ MIT — ראו [LICENSE](LICENSE).
 
 **NovaFit Ultimate 4.2 · Wellness Intelligence Studio · 2026-07-16**
 
-</details>
+</div>
 
+---
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LiriothTeltanion/LiriothTeltanion/bf431e9359c02235126bd863726f793f1b528e57/assets/brand/kc-lt-signature-v3b-on-dark.svg">
+    <img src="https://raw.githubusercontent.com/LiriothTeltanion/LiriothTeltanion/bf431e9359c02235126bd863726f793f1b528e57/assets/brand/kc-lt-signature-v3b-on-light.svg" width="160" alt="Kevin Cusnir / Lirioth Teltanion signature">
+  </picture>
 </div>
