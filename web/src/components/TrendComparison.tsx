@@ -34,9 +34,9 @@ export function TrendComparison({points, language}: {points: DailyPoint[]; langu
     <div className="trail-compare__heading">
       <div><h2 className="card__title"><Charm name="trends" />{labels.title}</h2>
         <p className="card__detail">{labels.explanation}</p></div>
-      <div className="trail-compare__switch" dir="ltr">
+      <div className="trail-compare__switch" dir={language === "he" ? "rtl" : "ltr"}>
         {[7,14].map(n=><button type="button" key={n} aria-pressed={span===n} onClick={()=>setSpan(n)}
-          aria-label={n+' '+tr(language,'web_trend_range')}>{n}d</button>)}
+          >{n} {{ en: 'days', es: 'días', he: 'ימים' }[language]}</button>)}
       </div>
     </div>
     <div className="trail-compare__periods">

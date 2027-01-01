@@ -1,10 +1,10 @@
 // The build injects the complete list of static files and a content-specific cache ID.
 // A new worker waits for open tabs to close. Each tab keeps a matching HTML/JS/CSS set.
 const CACHE_PREFIX = 'novafit-web-' + self.registration.scope + ':';
-const CACHE = CACHE_PREFIX + 'd1e73b635b852e7c';
+const CACHE = CACHE_PREFIX + '0f32fcba3be8d63e';
 const CORE_SHELL = [
+  "./assets/index-DjfRHB5t.js",
   "./assets/index-hmuSWx5Q.css",
-  "./assets/index-inqlUpqn.js",
   "./index.html",
   "./manifest.webmanifest",
   "./novafit-icon-192.png",
