@@ -1,4 +1,4 @@
-"""A keyboard-operable coastal training journal week overview, scoped to the active local profile."""
+"""A keyboard-operable Negev training journal week overview, scoped to the active local profile."""
 
 from __future__ import annotations
 
@@ -517,8 +517,10 @@ class WeekPanel(tk.Canvas):
         ) -> None:
             widget = self.buttons[name]
             background = accent if active else (hero_surface if hero else blend_hex(p["panel"], p["panel_alt"], 0.78))
-            color = foreground if active else ("#f0f7fd" if hero else text)
+            color = foreground if active else accessible_text_color(background)
             border_color = accent if active else (hero_surface_border if hero else hairline)
+            # A bevel on the platform-native control, never an image-only button.
+            hover_background = blend_hex(background, color, .11)
             photo_icon: Any = ""
             if icon_name and width >= 94:
                 icon_size = 16 if compact else 18
@@ -536,11 +538,11 @@ class WeekPanel(tk.Canvas):
                 font=("Segoe UI", -small, "bold"),
                 background=background,
                 foreground=color,
-                activebackground=blend_hex(background, p["text"], 0.14),
-                activeforeground=color,
+                activebackground=hover_background,
+                activeforeground=accessible_text_color(hover_background),
                 highlightbackground=border_color,
                 highlightcolor=accent if not active else color,
-                disabledforeground=muted,
+                disabledforeground=blend_hex(background, color, .68),
                 state="disabled" if disabled else "normal",
             )
             widget.place(
@@ -551,7 +553,7 @@ class WeekPanel(tk.Canvas):
                 height=max(32, round(38 * scale * height_scale)),
             )
 
-        # ---- HERO: Confident, quiet coastal reading with real trend context ----
+        # ---- HERO: Instrumented Negev reading with real trend context ----
         values = week_values(self.rows, self.metric)
         count, total, average = week_stats(values)
         delta_pct = self._week_delta_pct(average)
@@ -608,7 +610,7 @@ class WeekPanel(tk.Canvas):
             bold=False,
         )
 
-        # Refined coastal progress bar with quiet track and goal completion tone.
+        # Brushed route-progress instrument, independent of landscape art.
         bar_len = min(w * 0.36, left_card_x1 - left)
         bar_y = h * 0.304
         ratio = min((value or 0) / goal, 1.0) if goal else 0.0
@@ -622,6 +624,10 @@ class WeekPanel(tk.Canvas):
             capstyle="round",
             tags="content",
         )
+        # Calibrated quarter marks around the progress strip, not extra data.
+        for part in (0,.25,.5,.75,1):
+            tick = x(left + part*bar_len)
+            self.create_line(tick,bar_y-7,tick,bar_y-5,fill="#bdd3e9",width=1,tags="content")
         if ratio > 0:
             bar_fill = p["success"] if (value or 0) >= goal else accent
             self.create_line(
@@ -636,8 +642,9 @@ class WeekPanel(tk.Canvas):
             )
 
         # Action pill row with distinctive vector icons.
-        pill_w = max(92, round(112 * scale))
-        edit_w = max(132, round(160 * scale))
+        available_hero = max(180, w - left - margin - 24)
+        pill_w = min(max(92, round(112 * scale)), round(available_hero * .27))
+        edit_w = min(max(132, round(160 * scale)), available_hero - 2*pill_w)
         hero_btn_y = h * 0.376
         button(
             "steps",
@@ -670,7 +677,7 @@ class WeekPanel(tk.Canvas):
         # ---- LEFT FROSTED PANEL: 7-day cadence chart ----
         header_y = top + inner * 0.125
         label(left, header_y, msg["week"], max(17, round(23 * scale)))
-        pager_w = max(66, round(86 * scale))
+        pager_w = min(max(66, round(86 * scale)), max(40, round((right-left-90)/3)))
         button(
             "previous",
             right - 3 * pager_w - 10,
@@ -774,7 +781,7 @@ class WeekPanel(tk.Canvas):
         label(summary, top + inner * 0.275, msg["average"], xs_font if compact else small, muted, bold=False)
         label(summary, top + inner * 0.375, self._number(average), max(24, round(36 * scale)))
         if delta_pct is not None:
-            delta_color = p["success"] if delta_pct >= 0 else sunrise_accent
+            delta_color = ink(p, "success" if delta_pct >= 0 else "accent_alt", "panel")
             label(
                 edge,
                 top + inner * 0.375,

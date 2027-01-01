@@ -211,6 +211,53 @@ function illustrate(ctx: CanvasRenderingContext2D, sky: Sky, day: string) {
     ctx.lineWidth = 2;
     ctx.stroke();
   }
+  // Stylized Negev-inspired trail, not a navigational map. Dimensional contours
+  // are seeded by the same day; no external terrain or location data is used.
+  ctx.save();
+  const reliefY = 353;
+  const trace = (offset: number) => {
+    ctx.beginPath();
+    ctx.moveTo(710, 500 + offset);
+    ctx.bezierCurveTo(870, 455 + offset, 1110, 480 + offset, 1100, 415 + offset);
+    ctx.bezierCurveTo(1094, 385 + offset, 1335, 390 + offset, 1340, reliefY + offset);
+    ctx.bezierCurveTo(1345, 330 + offset, 1255, 332 + offset, 1198, 326 + offset);
+    ctx.bezierCurveTo(1110, 318 + offset, 1160, 304 + offset, 1242, 289 + offset);
+  };
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+  const sand = sky === 'sunrise' ? '#ad6b65' : '#344b70';
+  // Terraced, wind-cut strata. The trail lies on top of the terrain, not in the sky.
+  for (let layer = 8; layer >= 0; layer--) {
+    ctx.beginPath();
+    ctx.moveTo(620 + layer * 12, 500);
+    ctx.bezierCurveTo(739, 450 - layer*5, 956, 450-layer*8, 1098, 385-layer*5);
+    ctx.bezierCurveTo(1262, 355-layer*7, 1404, 327-layer*3, 1500, 300-layer*2);
+    ctx.lineTo(1500, 500); ctx.closePath();
+    ctx.fillStyle = layer%2 ? wash(286,500,[sand, '#16263f']) : wash(286,500,['#657393','#172b43']);
+    ctx.globalAlpha = .62;
+    ctx.fill();
+    ctx.globalAlpha = .48;
+    ctx.strokeStyle = '#b1b8c970'; ctx.lineWidth = 1.2;ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  trace(5); ctx.lineWidth = 30;ctx.strokeStyle = '#07182f';ctx.stroke();
+  trace(0); ctx.lineWidth = 27;ctx.strokeStyle = '#63829b';ctx.stroke();
+  trace(0); ctx.lineWidth = 22;ctx.strokeStyle = '#192c48';ctx.stroke();
+  trace(0); ctx.lineWidth = 14;ctx.strokeStyle = sky==='sunrise' ? '#934d53' : '#36617f';ctx.stroke();
+  trace(0); ctx.setLineDash([9,12]);ctx.lineWidth=1.8;ctx.strokeStyle='#d8fbffb3';ctx.stroke();ctx.setLineDash([]);
+  const posts = [[894,470],[1077,438],[1178,394],[1339,356],[1242,326],[1183,314]];
+  posts.forEach(([x,y],i)=>{
+    ctx.fillStyle='#071528';ctx.fillRect(x-2,y-15,4,15);
+    ctx.fillStyle=i%2?'#ff9b85':'#92ffd7';ctx.fillRect(x-3,y-17,6,7);
+    ctx.strokeStyle='#c6f4ff55';ctx.lineWidth=1;ctx.strokeRect(x-3,y-17,6,7);
+  });
+  // Near-field sandstone slabs add scale and material to the illustrated route.
+  for(let i=0;i<55;i++){
+    const x=1000+random()*490, y=405+random()*90, w=4+random()*14,h=2+random()*4;
+    ctx.beginPath();ctx.moveTo(x-w,y);ctx.lineTo(x-.2*w,y-h);ctx.lineTo(x+w*.8,y-h*.5);ctx.lineTo(x+w,y+2);ctx.closePath();
+    ctx.fillStyle=i%2?'#09192f':'#7da1b459';ctx.fill();
+  }
+  ctx.restore();
 }
 
 export function Landscape({ day, sky }: { day: string; sky: Sky }) {

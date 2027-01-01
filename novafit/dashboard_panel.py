@@ -20,6 +20,7 @@ from .analytics import DashboardStats
 from .charts import CHART_VIEWS, create_dashboard_figure, normalize_chart_view, save_dashboard_chart
 from .config import AppSettings
 from .daily_view import DayChart, TodayStrip, daily_series
+from .horizon import horizon
 from .i18n import direction_for, normalize_language, tr
 from .icon_factory import IconFactory
 from .models import HealthEntry
@@ -64,6 +65,8 @@ class DashboardPanel(ttk.Frame):
         self._open_today = open_today
         self._details = False
         self._chart_image: Any = None
+        self._landscape_image: Any = None
+        self._landscape_job: str | None = None
         self._icons = IconFactory(self)
         self._icon_refs: list[Any] = []
         self._framed_shells: list[tk.Frame] = []
@@ -118,6 +121,23 @@ class DashboardPanel(ttk.Frame):
         # Zone 1: Quiet Hero Strip (Today's real status & goal gauges).
         hero_shell = self._framed_card(self)
         hero_shell.pack(fill="x")
+        # A separate engraved exhibition strip keeps decoration off the
+        # metrics and preserves native controls, tab order and screen readers.
+        exhibition = ttk.Frame(hero_shell, style="Card.TFrame")
+        exhibition.pack(fill="x")
+        self._landscape = tk.Canvas(exhibition, height=62, highlightthickness=0, bd=0)
+        self._landscape.pack(side=end, fill="x", expand=True)
+        self._landscape.bind("<Configure>", self._schedule_landscape)
+        self._landscape_caption = ttk.Label(
+            exhibition, style="CardTitle.TLabel",
+            text={
+                "es": "NEGEV  ·  BE'ER SHEVA",
+                "en": "NEGEV  ·  BE'ER SHEVA",
+                "he": "הנגב  ·  באר שבע",
+            }.get(self.language, "NEGEV  ·  BE'ER SHEVA"),
+            font=("Segoe UI", -12, "bold"), padding=(10, 4),
+        )
+        self._landscape_caption.pack(side=start, anchor=anchor)
         self.today = TodayStrip(hero_shell, self.language, self._open_today)
         self.today.pack(fill="x")
 
@@ -251,6 +271,36 @@ class DashboardPanel(ttk.Frame):
                 heading.configure(wraplength=78 if compact else 0)
 
         self.bind("<Configure>", fit_panel, add="+")
+
+    def _schedule_landscape(self, _event: tk.Event | None = None) -> None:
+        if self._landscape_job:
+            self._landscape.after_cancel(self._landscape_job)
+        self._landscape_job = self._landscape.after(70, self._draw_landscape)
+
+    def _draw_landscape(self) -> None:
+        """Fit the exhibition to the actual screen, without stretching or covering UI."""
+        self._landscape_job = None
+        from PIL import Image, ImageDraw, ImageOps, ImageTk
+
+        width, height = self._landscape.winfo_width(), self._landscape.winfo_height()
+        if width < 12 or height < 12:
+            return
+        source = horizon()
+        if self._rtl:
+            source = ImageOps.mirror(source)
+        image = ImageOps.fit(source, (width, height), method=Image.Resampling.LANCZOS, centering=(.5, .58))
+        # On extremely wide strips expose a second lower crop, where the
+        # luminous running lanes are visible, rather than horizontally stretching.
+        if width / height > 7:
+            crop_width = min(source.width, round(source.height * width / height))
+            image = ImageOps.fit(source.crop(((source.width-crop_width)//2, 430, (source.width+crop_width)//2, 810)), (width,height), method=Image.Resampling.LANCZOS, centering=(.5,.65))
+        palette = self._palette_provider()
+        pen = ImageDraw.Draw(image)
+        pen.line((0,height-1,width,height-1), fill=palette["accent"], width=1)
+        self._landscape_image = ImageTk.PhotoImage(image, master=self)
+        self._landscape.delete("landscape")
+        self._landscape.create_image(0,0, image=self._landscape_image, anchor="nw", tags=("landscape",))
+
 
     def _build_details(self) -> None:
         anchor = "e" if self._rtl else "w"
@@ -417,6 +467,7 @@ class DashboardPanel(ttk.Frame):
         self._update_insights()
         self._apply_text_palette()
         self._refresh_chrome_icons()
+        self._schedule_landscape()
         self.refresh_chart()
 
     def refresh_chart(self) -> None:
@@ -479,6 +530,12 @@ class DashboardPanel(ttk.Frame):
     def destroy(self) -> None:
         """Release Tcl timers and retained icon caches before removal."""
         self._cancel_resize()
+        if self._landscape_job:
+            try:
+                self._landscape.after_cancel(self._landscape_job)
+            except tk.TclError:
+                pass
+            self._landscape_job = None
         if hasattr(self, "_icons"):
             self._icons.clear()
             self._icon_refs.clear()

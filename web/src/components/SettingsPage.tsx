@@ -1,3 +1,5 @@
+import { Ridge } from './Ridge';
+import { detailLabels } from './moreDetails';
 import { useRef, useState, type FormEvent } from 'react';
 import { Download, FileText, Upload } from 'lucide-react';
 import type { ActivityLevel } from '../domain/coach';
@@ -16,8 +18,15 @@ interface Props {
 }
 
 export function SettingsPage({ language, prefs, onSave, onExport, onImport, onExportCsv, onExportReport, onImportCsv }: Props) {
+  const copy = detailLabels[language];
   const t = (key: string) => tr(language, key);
-  const [draft, setDraft] = useState({ stepGoal: String(prefs.goals.stepGoal), waterGoalL: String(prefs.goals.waterGoalL), calorieGoal: String(prefs.goals.calorieGoal), activityLevel: prefs.activityLevel, sportFocus: prefs.sportFocus, why: prefs.why });
+  const saved = { stepGoal: String(prefs.goals.stepGoal), waterGoalL: String(prefs.goals.waterGoalL), calorieGoal: String(prefs.goals.calorieGoal), activityLevel: prefs.activityLevel, sportFocus: prefs.sportFocus, why: prefs.why };
+  const [draft, setDraft] = useState(saved);
+  const fields = {
+    stepGoal: t('step_goal'), waterGoalL: t('water_goal'), calorieGoal: t('calorie_reference'),
+    activityLevel: t('activity_level'), sportFocus: t('sport_focus'), why: t('motivation_personal_why'),
+  };
+  const changed = (Object.keys(saved) as Array<keyof typeof saved>).filter(k => draft[k] !== saved[k]);
   const [message, setMessage] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const csvInput = useRef<HTMLInputElement>(null);
@@ -29,6 +38,7 @@ export function SettingsPage({ language, prefs, onSave, onExport, onImport, onEx
       setMessage({ tone: 'error', text: `${t('preferences_save_error')}: 1–100000 · 0.1–10 L · 1–10000` });
       return;
     }
+    setDraft({ ...draft, stepGoal: String(stepGoal), waterGoalL: String(waterGoalL), calorieGoal: String(calorieGoal), why: draft.why.trim() });
     onSave({ ...prefs, goals: { stepGoal, waterGoalL, calorieGoal }, activityLevel: draft.activityLevel, sportFocus: draft.sportFocus, why: draft.why.trim().slice(0, 160) });
     setMessage({ tone: 'ok', text: `${t('settings_saved')} ✅` });
   }
@@ -47,11 +57,12 @@ export function SettingsPage({ language, prefs, onSave, onExport, onImport, onEx
   return (
     <section className="page" aria-labelledby="settings-title">
       <header className="page__header">
+        <Ridge scene="settings" />
         <h1 id="settings-title">{t('nav_tools')}</h1>
         <p>{t('motivation_purpose_hint')}</p>
       </header>
       <div className="settings">
-        <form className="card form" onSubmit={submit}>
+        <form className="card form" onChange={() => setMessage(null)} onSubmit={submit}>
           <h2 className="card__value">{t('goals')}</h2>
           <label>{t('step_goal')}<input inputMode="numeric" value={draft.stepGoal} onChange={(e) => setDraft({ ...draft, stepGoal: e.target.value })} /></label>
           <label>{t('water_goal')}<input inputMode="decimal" value={draft.waterGoalL} onChange={(e) => setDraft({ ...draft, waterGoalL: e.target.value })} /></label>
@@ -72,6 +83,13 @@ export function SettingsPage({ language, prefs, onSave, onExport, onImport, onEx
             {t('motivation_personal_why')}
             <input value={draft.why} maxLength={160} placeholder={t('web_why_placeholder')} onChange={(e) => setDraft({ ...draft, why: e.target.value })} />
           </label>
+          {changed.length > 0 && <div className="nf-lens">
+            <strong>{copy.pending} · {changed.length}</strong>
+            {changed.map(k => <button key={k} type="button" onClick={() => {
+              setDraft({ ...draft, [k]: saved[k] });
+              setMessage(null);
+            }}>{copy.undo}: {fields[k]}</button>)}
+          </div>}
           <button className="button button--accent" type="submit">{t('save_preferences')}</button>
         </form>
         <article className="card form">

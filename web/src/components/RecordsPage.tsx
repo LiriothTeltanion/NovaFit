@@ -1,3 +1,6 @@
+import { QuickAdjust } from './QuickLog';
+import { Ridge } from './Ridge';
+import { detailText } from './coreDetails';
 import { useMemo, useState, type FormEvent } from 'react';
 import { Pencil, Save, Trash2 } from 'lucide-react';
 import { buildEntry, EntryValidationError, MOOD_KEYS, moodLabel, type HealthEntry } from '../domain/entries';
@@ -36,10 +39,13 @@ export function RecordsPage({ language, entries, today, demo, initialDate, onSav
   const [message, setMessage] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null);
   const nf = new Intl.NumberFormat(language === 'he' ? 'he-IL' : language);
   const field = (name: keyof typeof form) => (event: { target: { value: string } }) => setForm({ ...form, [name]: event.target.value });
+  const labels = detailText(language);
+  const [notesOnly, setNotesOnly] = useState(false);
   const filtered = useMemo(() => {
     const q = query.trim().toLocaleLowerCase();
-    return q ? entries.filter((e) => [e.date, e.note ?? '', moodLabel(e.mood, language)].some((v) => v.toLocaleLowerCase().includes(q))) : entries;
-  }, [entries, query, language]);
+    const matches = notesOnly ? entries.filter(e => e.note?.trim()) : entries;
+    return q ? matches.filter((e) => [e.date, e.note ?? '', moodLabel(e.mood, language)].some((v) => v.toLocaleLowerCase().includes(q))) : matches;
+  }, [entries, query, language, notesOnly]);
   const visible = showAll ? filtered : filtered.slice(0, 14);
 
   async function submit(event: FormEvent) {
@@ -64,6 +70,7 @@ export function RecordsPage({ language, entries, today, demo, initialDate, onSav
   return (
     <section className="page" aria-labelledby="records-title">
       <header className="page__header">
+        <Ridge scene="records" />
         <h1 id="records-title">{t('tab_records')}</h1>
         <p>{t(demo ? 'web_demo_note' : 'web_storage_note')}</p>
       </header>
@@ -72,7 +79,9 @@ export function RecordsPage({ language, entries, today, demo, initialDate, onSav
           <h2 className="card__value">{t('nav_add')}</h2>
           <label>{t('date')}<input type="date" value={form.date} onChange={field('date')} required /></label>
           <label>{t('steps')}<input inputMode="numeric" value={form.steps} onChange={field('steps')} required /></label>
+          <QuickAdjust language={language} type="steps" value={form.steps} onChange={steps => setForm(current => ({ ...current, steps }))} />
           <label>{t('water')}<input inputMode="decimal" value={form.waterL} onChange={field('waterL')} required /></label>
+          <QuickAdjust language={language} type="water" value={form.waterL} onChange={waterL => setForm(current => ({ ...current, waterL }))} />
           <label>{t('calories')}<input inputMode="numeric" value={form.calories} onChange={field('calories')} /></label>
           <fieldset className="moods">
             <legend>{t('mood')}</legend>
@@ -99,7 +108,11 @@ export function RecordsPage({ language, entries, today, demo, initialDate, onSav
               <input type="search" placeholder={t('search')} value={query} onChange={(e) => setQuery(e.target.value)} />
             </label>
           </div>
-          {entries.length === 0 ? (
+          {entries.length > 0 && <div className="fit-switch">
+            <button type="button" aria-pressed={!notesOnly} onClick={() => setNotesOnly(false)}>{labels.all}</button>
+            <button type="button" aria-pressed={notesOnly} onClick={() => setNotesOnly(true)}>{labels.notes}</button>
+          </div>}
+          {filtered.length === 0 ? (
             <p className="empty">{t('no_records')}</p>
           ) : (
             <div className="table-wrap">

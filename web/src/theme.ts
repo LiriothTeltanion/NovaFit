@@ -15,5 +15,6 @@ export function applyTheme(themeId: string, root: HTMLElement = document.documen
   root.style.setProperty('--nf-accent-text', light ? `color-mix(in srgb, ${theme.ui.accent} 52%, ${theme.ui.text})` : theme.ui.accent);
   root.style.setProperty('--nf-muted-text', light ? `color-mix(in srgb, ${theme.ui.muted} 55%, ${theme.ui.text})` : theme.ui.muted);
   root.dataset.theme = themeId in THEMES ? themeId : DEFAULT_THEME;
+  root.dataset.mode = theme.mode;
   root.style.colorScheme = theme.mode;
 }

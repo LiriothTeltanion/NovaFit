@@ -1,0 +1,30 @@
+.content header:has(.ridge) {
+  position:relative; isolation:isolate; color:#fff; background:#091a33;
+  padding:20px; padding-inline-end:clamp(90px,22vw,290px);
+  border:1px solid #547895; border-radius:18px; min-height:108px;
+}
+.content header:has(.ridge) :is(p,label,h1) {color:#effaff}
+.ridge {
+  position:absolute; inset-block:0; inset-inline-end:0; width:min(42%,380px);
+  display:flex; align-items:center; justify-content:flex-end; overflow:hidden;
+  border-radius:inherit; pointer-events:none; z-index:-1;
+}
+.ridge > svg {
+  position:absolute; inset:0; width:100%; height:100%;
+  mask-image:linear-gradient(to right, transparent, #000 58%);
+}
+[dir=rtl] .ridge > svg {transform:scaleX(-1)}
+.ridge .charm {
+  width:clamp(54px,7vw,86px); height:auto; aspect-ratio:1;
+  margin-inline-end:6%; filter:drop-shadow(0 6px 5px #00112a);
+}
+@media(max-width:680px) {
+  .content header:has(.ridge){padding:14px;padding-inline-end:80px}
+  .ridge {width:76px}
+  .ridge .charm {margin-inline-end:12px}
+  .content .page__header--split label {flex-wrap:wrap}
+}
+@media(forced-colors:active),print {
+  .ridge {display:none}
+  .content header:has(.ridge){padding-inline-end:12px}
+}

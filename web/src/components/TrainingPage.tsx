@@ -1,3 +1,6 @@
+import { ReuseSession } from './QuickLog';
+import { Ridge } from './Ridge';
+import { detailText } from './coreDetails';
 import { useMemo, useState, type FormEvent } from 'react';
 import { Dumbbell, Flame, Gauge, Trash2 } from 'lucide-react';
 import {
@@ -25,8 +28,14 @@ export function TrainingPage({ language, sessions, today, onAdd, onDelete }: Pro
   const snapshot = useMemo(() => trainingSnapshot(sessions, today), [sessions, today]);
   const [form, setForm] = useState({ date: today, kind: WORKOUT_KINDS[0], durationMin: '', rpe: '5', distanceKm: '', note: '' });
   const [message, setMessage] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null);
+  const latest = useMemo(() => sessions.filter(s => s.date <= today).reduce<WorkoutSession | null>(
+    (best, session) => !best || session.date > best.date || (session.date === best.date && (session.id ?? 0) > (best.id ?? 0)) ? session : best, null),
+    [sessions, today]);
   const [showAll, setShowAll] = useState(false);
-  const visible = showAll ? sessions : sessions.slice(0, 12);
+  const labels = detailText(language);
+  const [kindFilter, setKindFilter] = useState('');
+  const matches = kindFilter ? sessions.filter(s => s.kind === kindFilter) : sessions;
+  const visible = showAll ? matches : matches.slice(0, 12);
   const field = (name: keyof typeof form) => (event: { target: { value: string } }) => setForm({ ...form, [name]: event.target.value });
 
   async function submit(event: FormEvent) {
@@ -47,6 +56,7 @@ export function TrainingPage({ language, sessions, today, onAdd, onDelete }: Pro
   return (
     <section className="page" aria-labelledby="training-title">
       <header className="page__header">
+        <Ridge scene="training" />
         <h1 id="training-title">{t('training_title')}</h1>
         <p>{t('training_subtitle')}</p>
       </header>
@@ -54,6 +64,9 @@ export function TrainingPage({ language, sessions, today, onAdd, onDelete }: Pro
       <div className="training">
         <form className="card form" onSubmit={submit} aria-label={t('new_session')}>
           <h2 className="card__value">{t('new_session')}</h2>
+          {latest && <ReuseSession language={language} summary={`${latest.date} · ${t(`workout_kind_${latest.kind}`)} · ${latest.durationMin} min`}
+            onCopy={() => setForm(current => ({ ...current, kind: latest.kind, durationMin: String(latest.durationMin),
+              rpe: latest.rpe === null ? current.rpe : String(latest.rpe), distanceKm: latest.distanceKm === null ? '' : String(latest.distanceKm) }))} />}
           <label>
             {t('date')}
             <input type="date" value={form.date} onChange={field('date')} required />
@@ -72,6 +85,16 @@ export function TrainingPage({ language, sessions, today, onAdd, onDelete }: Pro
             {t('workout_minutes')}
             <input inputMode="numeric" value={form.durationMin} onChange={field('durationMin')} required />
           </label>
+          <div className="duration-bank" role="group" aria-label={t('workout_minutes') + ' · 10–60'}>
+            {[10, 20, 30, 45, 60].map(minutes => (
+              <button key={minutes} type="button"
+                aria-pressed={form.durationMin === String(minutes)}
+                aria-label={t('workout_minutes') + ': ' + minutes}
+                onClick={() => setForm(current => ({ ...current, durationMin: String(minutes) }))}>
+                {minutes}
+              </button>
+            ))}
+          </div>
           <label>
             {t('workout_rpe')}
             <input type="range" min={1} max={10} value={form.rpe} onChange={field('rpe')} aria-valuetext={`RPE ${form.rpe}`} />
@@ -125,7 +148,19 @@ export function TrainingPage({ language, sessions, today, onAdd, onDelete }: Pro
 
           <article className="card">
             <h2 className="card__title">{t('training_recent')}</h2>
-            {sessions.length === 0 ? (
+            {sessions.length > 0 && <div className="fit-lens">
+              <label>{labels.filter}
+                <select value={kindFilter} onChange={event => { setKindFilter(event.target.value); setShowAll(false); }}>
+                  <option value="">{labels.all}</option>
+                  {WORKOUT_KINDS.map(kind => <option key={kind} value={kind}>{t(`workout_kind_${kind}`)}</option>)}
+                </select>
+              </label>
+              <div className="fit-readings" aria-live="polite">
+                <span>{labels.minutes}<strong>{matches.reduce((total, s) => total + s.durationMin, 0).toLocaleString(language)}</strong></span>
+                <span>{labels.logged}<strong>{new Set(matches.map(s => s.date)).size}</strong></span>
+              </div>
+            </div>}
+            {matches.length === 0 ? (
               <p className="empty">{t('training_empty')}</p>
             ) : (
               <div className="table-wrap">
@@ -159,9 +194,9 @@ export function TrainingPage({ language, sessions, today, onAdd, onDelete }: Pro
                     ))}
                   </tbody>
                 </table>
-                {sessions.length > visible.length && (
+                {matches.length > visible.length && (
                   <button className="button button--quiet" type="button" onClick={() => setShowAll(true)}>
-                    {t('show_all')} ({sessions.length})
+                    {t('show_all')} ({matches.length})
                   </button>
                 )}
               </div>

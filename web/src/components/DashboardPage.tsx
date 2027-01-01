@@ -1,3 +1,5 @@
+import { Station, MetricEtching } from './DashboardStudio';
+import { WeekLens } from './coreDetails';
 import { useMemo, useState } from 'react';
 import { ArrowUpRight, Image, Plus, Sparkles } from 'lucide-react';
 import { Charm } from './Charm';
@@ -44,7 +46,7 @@ export function DashboardPage({ demo, language, entries, goals, today, why, onAd
   ];
 
   return (
-    <section className="page" aria-labelledby="dashboard-title">
+    <section className="page nf-dashboard" aria-labelledby="dashboard-title">
       <header className="hero card vista">
         <Landscape day={today} sky={sky} />
         <div className="vista__copy">
@@ -57,6 +59,7 @@ export function DashboardPage({ demo, language, entries, goals, today, why, onAd
             <Plus size={18} aria-hidden /> {t('nav_add')}
           </button>
         </div>
+        <Station point={last14[last14.length - 1]} goals={goals} language={language} />
         <button className="vista__scene" type="button" onClick={()=>setSky(nextSky)}
           aria-label={t('web_scene') + ' · ' + t('web_' + sky)} title={t('web_scene')}>
           <Image size={16} aria-hidden /> <span aria-live="polite">{t('web_'+sky)}</span>
@@ -64,6 +67,7 @@ export function DashboardPage({ demo, language, entries, goals, today, why, onAd
       </header>
       <Week language={language} points={last14.slice(-7)} onOpen={onAddRecord} />
 
+      {stats.entryCount > 0 && <WeekLens points={last14} language={language} />}
       {stats.entryCount === 0 ? (
         <section className="quick">
           <h2>{t('no_records')}</h2>
@@ -81,6 +85,7 @@ export function DashboardPage({ demo, language, entries, goals, today, why, onAd
           <div className="metrics">
             {cards.map(({ icon, title, value, detail, meter }) => (
               <article className="card stat" key={title}>
+                <MetricEtching name={icon} />
                 <h2 className="card__title"><Charm name={icon} /> {title}</h2>
                 <p className="card__value"><bdi dir="ltr">{value}</bdi></p>
                 <p className="card__detail"><bdi>{detail}</bdi></p>

@@ -70,6 +70,15 @@ def gauge_image(ratio: float | None, base: str, color: str) -> Image.Image:
                 cx = center + math.cos(rad) * radius
                 cy = center + math.sin(rad) * radius
                 pen.ellipse((cx - cap_r, cy - cap_r, cx + cap_r, cy + cap_r), fill=color)
+    # Engraved instrument ticks sit outside the reading ring. No progress
+    # information is represented by them; the numerical percent stays central.
+    for n in range(24):
+        angle = math.radians(n * 15 - 90)
+        r0, r1 = (113, 118) if n % 6 == 0 else (116, 118)
+        center = 124
+        pen.line((center + math.cos(angle)*r0, center+math.sin(angle)*r0,
+                  center + math.cos(angle)*r1, center+math.sin(angle)*r1),
+                 fill=color if n % 6 == 0 else base, width=2)
     return image.resize((64, 64), Image.Resampling.LANCZOS)
 
 
@@ -199,7 +208,7 @@ class TodayStrip(ttk.Frame):
         self.date_label.configure(text=date.fromisoformat(row["date"]).strftime("%d/%m/%Y"))
         goals = (settings.step_goal, settings.water_goal_l)
         self._rings.clear()
-        ring_track = blend_hex(palette["panel_alt"], palette["border"], 0.85)
+        ring_track = blend_hex(palette["panel_alt"], palette["border"], 0.65)
         for i, (dial, label, reading) in enumerate(self.gauges):
             key = ("steps", "water_l")[i]
             color = ink(palette, ("accent", "blue")[i])
@@ -374,6 +383,10 @@ class DayChart(tk.Canvas):
 
         # Quiet header hairline separating selected-date telemetry from the dual lanes.
         self.create_line(16, 36, width - 16, 36, fill=hairline)
+        # Small etched PCB pads at the divider edges. Decorative only.
+        for pad in (16, width - 16):
+            self.create_oval(pad-2,34,pad+2,38, outline=ink(palette,"accent","panel"), fill=palette["panel"])
+
         self.create_text(
             18 if self.rtl else width - 18,
             18,
@@ -381,6 +394,8 @@ class DayChart(tk.Canvas):
             text=tr(self.language, "chart_instruction"),
             fill=self.muted,
             font=("Segoe UI", -11),
+            width=max(85, width - 200),
+            justify="left" if self.rtl else "right",
         )
 
         # Supersample only the static plot so cursor scrubbing remains instant.
@@ -407,7 +422,7 @@ class DayChart(tk.Canvas):
                 right + 8,
                 bottom,
                 fill=lane_bg,
-                outline="",
+                outline=hairline,
             )
             self.create_line(self.left - 8, bottom, right + 8, bottom, fill=hairline)
             self.create_line(
@@ -509,7 +524,7 @@ class DayChart(tk.Canvas):
         self.delete("selection")
         row = self.rows[self.selected]
         x = self._x(self.selected)
-        cursor_color = blend_hex(self.palette["border"], self.palette["accent"], 0.55)
+        cursor_color = ink(self.palette, "accent", "panel")
         self.create_line(x, self.top - 6, x, self.bottom + 4, fill=cursor_color, width=1.5, tags="selection")
         caption = date.fromisoformat(row["date"]).strftime("%d/%m/%Y")
         if not row["tracked"]:

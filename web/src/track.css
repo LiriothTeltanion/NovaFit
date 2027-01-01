@@ -1,0 +1,53 @@
+/* Negev III / navigation rail and seven-day ledger */
+.shell .sidebar {background:color-mix(in srgb,var(--nf-panel) 94%,var(--nf-bg));}
+.shell .sidebar .nav {border:1px solid transparent;box-shadow:none;background:transparent;}
+.shell .sidebar .nav:hover {background:color-mix(in srgb,var(--nf-accent) 9%,transparent)}
+.shell .sidebar .nav--active {
+  color:var(--nf-text); font-weight:800; border-color:var(--nf-accent);
+  background:linear-gradient(115deg,color-mix(in srgb,var(--nf-accent) 18%,transparent),transparent);
+  box-shadow:inset 0 -3px 0 var(--nf-accent);
+}
+.shell .brand__name {letter-spacing:-.05em;font-weight:900}
+.shell .brand__name .badge {letter-spacing:0}
+.shell .journal-switch {border-inline-start:4px solid var(--nf-accent)}
+.shell .journal-switch a {font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.dayrail {
+  border:1px solid #376183;border-radius:16px; padding:12px; margin-block-end:12px;
+  background:radial-gradient(ellipse at 95% -10%,#205470,transparent 70%),#08192c;
+  color:#effaff; font-size:.8rem;font-variant-numeric:tabular-nums;
+}
+.dayrail-head,.dayrail [aria-live] div {display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap}
+.dayrail-head time{color:#adf9ff}
+.dayrail-strip {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin-block:9px}
+.dayrail-strip button {
+  background:#0c243d;padding:5px 0;border:1px solid #36526c;border-radius:8px;
+  color:#ebfaff;cursor:pointer;display:grid;justify-items:center;gap:4px;
+  min-width:0;min-height:44px;font:inherit;font-size:.72rem;
+}
+.dayrail-strip button[aria-pressed=true] {border-color:#a5ffff;background:#1c4863;font-weight:bold;box-shadow:inset 0 -2px #a5ffff}
+.dayrail-strip i {height:5px;width:55%;border:1px solid #80f5ef;border-radius:5px;color:#80f5ef}
+.dayrail-strip i:last-child {border-color:#ffc17a;color:#ffc17a}
+.dayrail-strip i[data-on=true]{background:currentColor}
+.dayrail [aria-live] div:first-child {color:#80f5ef}
+.dayrail [aria-live] div:last-child {color:#ffc17a}
+.dayrail bdi {font-weight:800}
+.dayrail button:focus-visible {outline:2px solid white;outline-offset:1px}
+@media(min-width:761px){
+  .shell .workspace {grid-template-columns:clamp(220px,19vw,266px) minmax(0,1fr)}
+  .shell .sidebar ul {gap:3px}
+  .shell .sidebar .nav {padding:7px 9px;min-height:48px}
+  .shell .sidebar .charm {inline-size:34px;block-size:34px}
+  .shell .sidebar li:nth-child(4),.shell .sidebar li:nth-child(7) {margin-top:5px;padding-top:6px;border-top:1px solid var(--edge)}
+}
+@media(max-width:760px){
+  .shell .sidebar {box-shadow:0 -6px 18px #04102222}
+  .shell .sidebar .nav {border-radius:10px}
+  .shell .sidebar .nav--active {box-shadow:inset 0 3px 0 var(--nf-accent)}
+  .dayrail {margin:1rem}
+  .dayrail-strip button {font-size:.92rem;min-height:51px}
+  .dayrail {font-size:.94rem}
+}
+@media(forced-colors:active){
+  .dayrail-strip button[aria-pressed=true],.shell .sidebar .nav--active {outline:2px solid Highlight}
+  .dayrail-strip i[data-on=true] {border-width:3px}
+}

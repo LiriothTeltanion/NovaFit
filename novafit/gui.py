@@ -23,6 +23,7 @@ from typing import TypeVar
 from . import APP_NAME, __version__
 from .analytics import calculate_dashboard
 from .backup import BACKUP_DIR, create_complete_backup
+from .chapter_strip import ChapterStrip
 from .charts import CHART_VIEWS
 from .config import (
     CONFIG_PATH,
@@ -57,7 +58,8 @@ from .motivation_panel import MotivationCenterPanel
 from .profile_panel import ProfileManagerPanel
 from .recommendations_panel import RecommendationsPanel
 from .reporting import export_html_report
-from .training_panel import TrainingPanel
+from .stage_rail import StageRail
+from .studio_lens import lens_label, open_lens
 from .themes import (
     accessible_text_color,
     blend_hex,
@@ -67,8 +69,10 @@ from .themes import (
     theme_label,
     theme_labels,
 )
+from .training_panel import TrainingPanel
 from .weather import format_weather, get_weather
-from .week_view import COPY as WEEK_COPY, WeekPanel
+from .week_view import COPY as WEEK_COPY
+from .week_view import WeekPanel
 from .workouts import WorkoutStore
 
 LOGGER = logging.getLogger(__name__)
@@ -206,14 +210,10 @@ class NovaFitApp(tk.Tk):
         on_warning = accessible_text_color(palette["warning"])
         hairline = palette["border"] if is_contrast else blend_hex(palette["panel"], palette["border"], 0.72)
         nav_active_bg = (
-            palette["panel_alt"]
-            if is_contrast
-            else blend_hex(palette["panel"], palette["accent"], 0.13)
+            palette["panel_alt"] if is_contrast else blend_hex(palette["panel"], palette["accent"], 0.13)
         )
         nav_hover_bg = (
-            palette["panel_alt"]
-            if is_contrast
-            else blend_hex(palette["panel"], palette["panel_alt"], 0.75)
+            palette["panel_alt"] if is_contrast else blend_hex(palette["panel"], palette["panel_alt"], 0.75)
         )
         btn_hover_bg = blend_hex(palette["panel_alt"], palette["accent"], 0.24)
         rtl = direction_for(self.language) == "rtl"
@@ -286,8 +286,8 @@ class NovaFitApp(tk.Tk):
         )
         style.map(
             "TButton",
-            background=[("active", btn_hover_bg), ("pressed", palette["accent"])],
-            foreground=[("active", palette["text"]), ("pressed", on_accent)],
+            background=[("pressed", palette["accent"]), ("active", btn_hover_bg)],
+            foreground=[("pressed", on_accent), ("active", palette["text"])],
             bordercolor=[("active", palette["accent"])],
         )
         style.configure(
@@ -353,7 +353,7 @@ class NovaFitApp(tk.Tk):
             background=palette["panel_alt"],
             fieldbackground=palette["panel_alt"],
             foreground=palette["text"],
-            rowheight=max(28, round(32 * font_scale)),
+            rowheight=max(31, round(35 * font_scale)),
             bordercolor=hairline,
         )
         style.configure(
@@ -410,8 +410,11 @@ class NovaFitApp(tk.Tk):
             background=palette["panel"],
             foreground=palette["muted"],
             anchor=anchor,
-            padding=(10, 8),
-            borderwidth=0,
+            padding=(7, 4),
+            borderwidth=1,
+            bordercolor=palette["panel"],
+            lightcolor=palette["panel"],
+            darkcolor=palette["panel"],
             focuscolor=palette["accent"],
             font=("Segoe UI", -13),
         )
@@ -425,13 +428,17 @@ class NovaFitApp(tk.Tk):
             background=nav_active_bg,
             foreground=palette["text"],
             anchor=anchor,
-            padding=(10, 8),
-            borderwidth=0,
+            padding=(7, 4),
+            borderwidth=1,
+            bordercolor=palette["panel"],
+            lightcolor=palette["panel"],
+            darkcolor=palette["panel"],
             focuscolor=palette["accent"],
             font=("Segoe UI", -13, "bold"),
         )
         style.map(
             "NavActive.TButton",
+            bordercolor=[("!disabled", palette["accent"])],
             background=[("active", nav_active_bg)],
             foreground=[("active", palette["accent"])],
         )
@@ -531,6 +538,9 @@ class NovaFitApp(tk.Tk):
             selectors, self.t("theme"), self.theme_choice_var, theme_labels(), self._theme_changed, width=16
         )
 
+        self.stage_rail = StageRail(topbar, rtl)
+        self.stage_rail.pack(side="right" if rtl else "left", fill="x", expand=True, padx=16)
+
         top_divider = tk.Frame(root, height=1, background=hairline, bd=0, highlightthickness=0)
         top_divider.pack(fill="x")
         self._chrome_dividers.append(top_divider)
@@ -560,8 +570,10 @@ class NovaFitApp(tk.Tk):
             ("tools", "tools", self.t("nav_tools")),
         )
         section_breaks = {"motivation", "profiles"}
+        self._stage_names = {key: label for key, _, label in navigation}
         nav_rows: list[ttk.Frame] = []
         separators: list[tk.Frame] = []
+        self._nav_size = 32
         self.nav_images: dict[str, object] = {}
         self.nav_icon_names: dict[str, str] = {}
         for key, icon_name, label in navigation:
@@ -576,7 +588,7 @@ class NovaFitApp(tk.Tk):
             indicator = tk.Frame(row, width=3, background=palette["panel"], bd=0, highlightthickness=0)
             indicator.pack(side="right" if rtl else "left", fill="y", pady=4)
             self.nav_indicators[key] = indicator
-            image = self.icon_factory.get(icon_name, palette, 24)
+            image = self.icon_factory.get(icon_name, palette, 32)
             self.nav_images[key] = image
             self.nav_icon_names[key] = icon_name
             button = ttk.Button(
@@ -590,7 +602,9 @@ class NovaFitApp(tk.Tk):
             button.pack(side="right" if rtl else "left", fill="x", expand=True)
             self.nav_buttons[key] = button
 
-        self._privacy_shell = tk.Frame(sidebar, background=hairline, bd=0, highlightthickness=0, padx=1, pady=1)
+        self._privacy_shell = tk.Frame(
+            sidebar, background=hairline, bd=0, highlightthickness=0, padx=1, pady=1
+        )
         self._privacy_shell.pack(side="bottom", fill="x", pady=(10, 0))
         self._chrome_dividers.append(self._privacy_shell)
         privacy = ttk.Frame(self._privacy_shell, style="SidebarCard.TFrame", padding=(13, 11))
@@ -616,6 +630,14 @@ class NovaFitApp(tk.Tk):
                 return
             compact_sidebar = event.height < 630
             sidebar.configure(padding=(7 if self.language == "es" else 12, 7 if compact_sidebar else 16))
+            self._nav_size = 24 if compact_sidebar else 32
+            for key, button in self.nav_buttons.items():
+                state = "active" if key == getattr(self, "current_page", "week") else "default"
+                icon = self.icon_factory.get(
+                    self.nav_icon_names[key], self.palette, self._nav_size, state=state
+                )
+                self.nav_images[key] = icon
+                button.configure(image=icon)
             privacy.configure(padding=(9, 5) if compact_sidebar else (13, 11))
             for separator in separators:
                 separator.pack_configure(pady=3 if compact_sidebar else 9)
@@ -628,11 +650,20 @@ class NovaFitApp(tk.Tk):
         content.pack(side="left" if rtl else "right", fill="both", expand=True)
         self.notebook = ttk.Notebook(content, style="Hidden.TNotebook")
         footer_divider = tk.Frame(content, height=1, background=hairline, bd=0, highlightthickness=0)
+        status_row = ttk.Frame(content)
+        status_row.pack(side="bottom", fill="x", pady=(4, 0))
+        ttk.Button(status_row, text=lens_label(self.language), command=self._show_lens).pack(
+            side="left" if rtl else "right"
+        )
         ttk.Label(
-            content, textvariable=self.status_var, style="Status.TLabel", anchor="e" if rtl else "w"
-        ).pack(side="bottom", fill="x", pady=(5, 0))
+            status_row, textvariable=self.status_var, style="Status.TLabel", anchor="e" if rtl else "w"
+        ).pack(fill="x", expand=True)
         footer_divider.pack(side="bottom", fill="x", pady=(6, 0))
         self._chrome_dividers.append(footer_divider)
+        self.chapter_strip = ChapterStrip(
+            content, self.language, self._open_today, lambda: self._select_page("training")
+        )
+        self.chapter_strip.pack(fill="x", pady=(0, 5))
         self.notebook.pack(fill="both", expand=True)
         self.week_tab = ttk.Frame(self.notebook, style="Panel.TFrame")
         self.dashboard_tab = ttk.Frame(self.notebook, style="Panel.TFrame", padding=0)
@@ -717,12 +748,16 @@ class NovaFitApp(tk.Tk):
         self.notebook.select(frame)
         self.current_page = page_key
         palette = self.palette
+        self.stage_rail.select(self._stage_names[page_key], tuple(self._stage_names).index(page_key), palette)
+        self.chapter_strip.select(
+            page_key, tuple(self._stage_names).index(page_key) + 1, self._stage_names[page_key], palette
+        )
         for key, button in self.nav_buttons.items():
             is_active = key == page_key
             image = self.icon_factory.get(
                 self.nav_icon_names[key],
                 palette,
-                24,
+                self._nav_size,
                 state="active" if is_active else "default",
             )
             self.nav_images[key] = image
@@ -1127,7 +1162,29 @@ class NovaFitApp(tk.Tk):
         self.bind("<Control-m>", lambda _event: self._select_page("motivation"))
         self.bind("<Control-k>", lambda _event: self._select_page("recommendations"))
         self.bind("<Control-q>", lambda _event: self._on_close())
+        for number, key in enumerate(self._stage_names, 1):
+            self.bind(f"<Alt-Key-{number}>", lambda _event, page=key: self._select_page(page))
         self.bind("<F1>", lambda _event: self._show_about())
+        self.bind("<F2>", lambda _event: self._show_lens())
+
+    def _show_lens(self) -> None:
+        if self.grab_current() is not None:
+            return
+        try:
+            open_lens(
+                self,
+                self.current_page,
+                self.language,
+                self.palette,
+                self._stage_names,
+                self.database.list(limit=None),
+                WorkoutStore(self.database).list(None),
+                self.settings,
+                self._select_page,
+                self.nav_images[self.current_page],
+            )
+        except (ValueError, sqlite3.Error, tk.TclError) as exc:
+            self._show_error(self.t("refresh_failed"), exc)
 
     def refresh_all(self) -> None:
         try:
