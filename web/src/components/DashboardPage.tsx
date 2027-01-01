@@ -1,3 +1,4 @@
+import { WeekLens } from './coreDetails';
 import { useMemo, useState } from 'react';
 import { ArrowUpRight, Image, Plus, Sparkles } from 'lucide-react';
 import { Charm } from './Charm';
@@ -64,6 +65,7 @@ export function DashboardPage({ demo, language, entries, goals, today, why, onAd
       </header>
       <Week language={language} points={last14.slice(-7)} onOpen={onAddRecord} />
 
+      {stats.entryCount > 0 && <WeekLens points={last14} language={language} />}
       {stats.entryCount === 0 ? (
         <section className="quick">
           <h2>{t('no_records')}</h2>

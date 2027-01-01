@@ -1,3 +1,5 @@
+import { Ridge } from './Ridge';
+import { DayLens } from './coreDetails';
 import { fill, path } from './chartPaths';
 import { useEffect, useMemo, useState } from 'react';
 import { ChartLine, Droplets, Footprints, Gauge, Smile, CalendarDays } from 'lucide-react';
@@ -113,6 +115,7 @@ export function TrendsPage({ language, entries, goals, today }: Props) {
   return (
     <section className="page" aria-labelledby="trends-title">
       <header className="page__header page__header--split">
+        <Ridge scene="trends" />
         <div>
           <h1 id="trends-title"><ChartLine aria-hidden size={22} /> {t('chart_view_trend_lab')}</h1>
           <p className="card__detail">{t('web_trend_subtitle', { days })}</p>
@@ -129,6 +132,7 @@ export function TrendsPage({ language, entries, goals, today }: Props) {
         <p className="card empty">{t('no_records')}</p>
       ) : (
         <>
+          <DayLens points={points} language={language} />
           <article className="card">
             <h2 className="card__title"><Footprints aria-hidden size={16} /> {t('web_trend_steps')}</h2>
             <TrendChart points={points} values={steps} average={stepAverage} goal={goals.stepGoal} goalText={nf.format(goals.stepGoal)} kind="area" label={t('web_trend_steps')} format={(v) => nf.format(v)} width={wide ? 1180 : 640} />

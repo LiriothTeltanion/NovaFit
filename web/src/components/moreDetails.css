@@ -1,0 +1,19 @@
+.nf-roster { display: grid; min-inline-size: 0; align-content: start; gap: 12px; }
+.nf-lens {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  background: linear-gradient(115deg, var(--nf-panel-alt), var(--nf-panel));
+  padding: 10px; border: 1px solid var(--nf-border); border-radius: var(--radius);
+  font-size: .88rem; font-variant-numeric: tabular-nums;
+}
+.nf-lens strong { padding-inline: 6px; }
+.nf-lens input { min-inline-size: 0; flex: 1 1 10rem; inline-size: 100%; }
+.nf-lens button {
+  border: 1px solid var(--nf-border); border-radius: 12px; background: var(--nf-bg);
+  min-block-size: 44px; padding: 6px 12px; cursor: pointer; overflow-wrap: anywhere;
+}
+.nf-lens button:hover { border-color: var(--nf-accent-text); }
+.nf-lens button[aria-pressed="true"] {
+  font-weight: 700; color: var(--nf-accent-text); background: var(--nf-panel);
+  border-color: currentColor; box-shadow: inset 0 -3px currentColor;
+}
+.card__title + .nf-lens { margin-block: 12px; }

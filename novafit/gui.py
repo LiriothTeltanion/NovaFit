@@ -57,8 +57,8 @@ from .motivation_panel import MotivationCenterPanel
 from .profile_panel import ProfileManagerPanel
 from .recommendations_panel import RecommendationsPanel
 from .reporting import export_html_report
-from .training_panel import TrainingPanel
 from .stage_rail import StageRail
+from .studio_lens import lens_label, open_lens
 from .themes import (
     accessible_text_color,
     blend_hex,
@@ -68,8 +68,10 @@ from .themes import (
     theme_label,
     theme_labels,
 )
+from .training_panel import TrainingPanel
 from .weather import format_weather, get_weather
-from .week_view import COPY as WEEK_COPY, WeekPanel
+from .week_view import COPY as WEEK_COPY
+from .week_view import WeekPanel
 from .workouts import WorkoutStore
 
 LOGGER = logging.getLogger(__name__)
@@ -207,14 +209,10 @@ class NovaFitApp(tk.Tk):
         on_warning = accessible_text_color(palette["warning"])
         hairline = palette["border"] if is_contrast else blend_hex(palette["panel"], palette["border"], 0.72)
         nav_active_bg = (
-            palette["panel_alt"]
-            if is_contrast
-            else blend_hex(palette["panel"], palette["accent"], 0.13)
+            palette["panel_alt"] if is_contrast else blend_hex(palette["panel"], palette["accent"], 0.13)
         )
         nav_hover_bg = (
-            palette["panel_alt"]
-            if is_contrast
-            else blend_hex(palette["panel"], palette["panel_alt"], 0.75)
+            palette["panel_alt"] if is_contrast else blend_hex(palette["panel"], palette["panel_alt"], 0.75)
         )
         btn_hover_bg = blend_hex(palette["panel_alt"], palette["accent"], 0.24)
         rtl = direction_for(self.language) == "rtl"
@@ -603,7 +601,9 @@ class NovaFitApp(tk.Tk):
             button.pack(side="right" if rtl else "left", fill="x", expand=True)
             self.nav_buttons[key] = button
 
-        self._privacy_shell = tk.Frame(sidebar, background=hairline, bd=0, highlightthickness=0, padx=1, pady=1)
+        self._privacy_shell = tk.Frame(
+            sidebar, background=hairline, bd=0, highlightthickness=0, padx=1, pady=1
+        )
         self._privacy_shell.pack(side="bottom", fill="x", pady=(10, 0))
         self._chrome_dividers.append(self._privacy_shell)
         privacy = ttk.Frame(self._privacy_shell, style="SidebarCard.TFrame", padding=(13, 11))
@@ -632,7 +632,9 @@ class NovaFitApp(tk.Tk):
             self._nav_size = 24 if compact_sidebar else 32
             for key, button in self.nav_buttons.items():
                 state = "active" if key == getattr(self, "current_page", "week") else "default"
-                icon = self.icon_factory.get(self.nav_icon_names[key], self.palette, self._nav_size, state=state)
+                icon = self.icon_factory.get(
+                    self.nav_icon_names[key], self.palette, self._nav_size, state=state
+                )
                 self.nav_images[key] = icon
                 button.configure(image=icon)
             privacy.configure(padding=(9, 5) if compact_sidebar else (13, 11))
@@ -647,9 +649,14 @@ class NovaFitApp(tk.Tk):
         content.pack(side="left" if rtl else "right", fill="both", expand=True)
         self.notebook = ttk.Notebook(content, style="Hidden.TNotebook")
         footer_divider = tk.Frame(content, height=1, background=hairline, bd=0, highlightthickness=0)
+        status_row = ttk.Frame(content)
+        status_row.pack(side="bottom", fill="x", pady=(4, 0))
+        ttk.Button(status_row, text=lens_label(self.language), command=self._show_lens).pack(
+            side="left" if rtl else "right"
+        )
         ttk.Label(
-            content, textvariable=self.status_var, style="Status.TLabel", anchor="e" if rtl else "w"
-        ).pack(side="bottom", fill="x", pady=(5, 0))
+            status_row, textvariable=self.status_var, style="Status.TLabel", anchor="e" if rtl else "w"
+        ).pack(fill="x", expand=True)
         footer_divider.pack(side="bottom", fill="x", pady=(6, 0))
         self._chrome_dividers.append(footer_divider)
         self.notebook.pack(fill="both", expand=True)
@@ -1150,6 +1157,26 @@ class NovaFitApp(tk.Tk):
         for number, key in enumerate(self._stage_names, 1):
             self.bind(f"<Alt-Key-{number}>", lambda _event, page=key: self._select_page(page))
         self.bind("<F1>", lambda _event: self._show_about())
+        self.bind("<F2>", lambda _event: self._show_lens())
+
+    def _show_lens(self) -> None:
+        if self.grab_current() is not None:
+            return
+        try:
+            open_lens(
+                self,
+                self.current_page,
+                self.language,
+                self.palette,
+                self._stage_names,
+                self.database.list(limit=None),
+                WorkoutStore(self.database).list(None),
+                self.settings,
+                self._select_page,
+                self.nav_images[self.current_page],
+            )
+        except (ValueError, sqlite3.Error, tk.TclError) as exc:
+            self._show_error(self.t("refresh_failed"), exc)
 
     def refresh_all(self) -> None:
         try:

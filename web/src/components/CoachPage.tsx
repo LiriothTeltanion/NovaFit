@@ -1,4 +1,6 @@
-import { useMemo } from 'react';
+import { Ridge } from './Ridge';
+import { detailLabels } from './moreDetails';
+import { useMemo, useState } from 'react';
 import { HeartPulse } from 'lucide-react';
 import type { Goals } from '../domain/analytics';
 import { buildPlan, type ActivityLevel } from '../domain/coach';
@@ -18,14 +20,18 @@ interface Props {
 }
 
 export function CoachPage({ language, entries, sessions, goals, level, focus, today }: Props) {
+  const copy = detailLabels[language];
   const t = (key: string) => tr(language, key);
+  const [priority, setPriority] = useState<string>("all");
   const plan = useMemo(
     () => buildPlan(entries, goals, level, language, today, sessions, (k) => tr(language, `workout_kind_${k}`), tr(language, `sport_${focus}`)),
     [entries, goals, level, language, today, sessions, focus],
   );
+  const selected = plan.items.some(item => item.priority === priority) ? priority : 'all';
   return (
     <section className="page" aria-labelledby="coach-title">
       <header className="page__header">
+        <Ridge scene="coach" />
         <h1 id="coach-title">{t('recommendation_title')}</h1>
         <p>{plan.summary}</p>
       </header>
@@ -44,9 +50,17 @@ export function CoachPage({ language, entries, sessions, goals, level, focus, to
           </ul>
         </article>
       </div>
+      <div className="nf-lens" role="group" aria-label={copy.filter}>
+        <strong>{copy.filter}</strong>
+        {['all', 'high', 'medium', 'low'].map((key) => {
+          const count = plan.items.filter(item => key === 'all' || item.priority === key).length;
+          return count > 0 && <button key={key} type="button" aria-pressed={key === selected}
+            onClick={() => setPriority(key)}>{key === 'all' ? copy.all : t(`priority_${key}`)} · {count}</button>;
+        })}
+      </div>
       <ol className="recommendations" aria-label={t('recommendations_heading')}>
         {plan.items.map((item, index) => (
-          <li key={item.title} className={`card recommendation recommendation--${item.priority}`}>
+          (selected === 'all' || item.priority === selected) && <li key={item.title} className={`card recommendation recommendation--${item.priority}`}>
             <div className="recommendation__head">
               <h2>
                 <span className="recommendation__index">{String(index + 1).padStart(2, '0')}</span> {item.title}
