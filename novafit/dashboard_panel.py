@@ -1,7 +1,7 @@
 """
 Module: analytics dashboard panel
-Purpose: Encapsulate NovaFit's advanced chart controls, metric cards, evidence-based
-    insight sidebar, and Matplotlib embedding in a reusable ttk frame.
+Purpose: Encapsulate NovaFit's journal-grade chart controls, metric cards,
+    evidence-based insight sidebar, and Matplotlib embedding in a reusable ttk frame.
 Author: Kevin "Lirioth" Cusnir
 Date: 2026-07-15 | TZ: Asia/Jerusalem
 Notes: Matplotlib is optional; comments in ENGLISH; emojis sparingly.
@@ -21,7 +21,9 @@ from .charts import CHART_VIEWS, create_dashboard_figure, normalize_chart_view, 
 from .config import AppSettings
 from .daily_view import DayChart, TodayStrip, daily_series
 from .i18n import direction_for, normalize_language, tr
+from .icon_factory import IconFactory
 from .models import HealthEntry
+from .themes import blend_hex
 
 PaletteProvider = Callable[[], Mapping[str, str]]
 StatusCallback = Callable[[str], None]
@@ -29,7 +31,7 @@ ErrorCallback = Callable[[str, Exception], None]
 
 
 class DashboardPanel(ttk.Frame):
-    """Present NovaFit analytics as an interactive desktop command center.
+    """Present NovaFit analytics as an interactive personal training journal command center.
 
     Args:
         master: Parent ttk widget.
@@ -52,7 +54,7 @@ class DashboardPanel(ttk.Frame):
         *,
         open_today: Callable[[], None],
     ) -> None:
-        super().__init__(master, style="Panel.TFrame", padding=12)
+        super().__init__(master, style="Panel.TFrame", padding=(16, 14))
         self.settings = settings
         self._palette_provider = palette_provider
         self._status_callback = status_callback
@@ -62,6 +64,10 @@ class DashboardPanel(ttk.Frame):
         self._open_today = open_today
         self._details = False
         self._chart_image: Any = None
+        self._icons = IconFactory(self)
+        self._icon_refs: list[Any] = []
+        self._framed_shells: list[tk.Frame] = []
+        self._kpi_icon_labels: dict[str, ttk.Label] = {}
         self.language = normalize_language(settings.language)
         self._rtl = direction_for(self.language) == "rtl"
         self._chart_labels = {key: tr(self.language, f"chart_view_{key}") for key in CHART_VIEWS}
@@ -95,20 +101,36 @@ class DashboardPanel(ttk.Frame):
             return self._daily_label
         return self._chart_labels[self.settings.chart_view]
 
+    def _framed_card(self, parent: tk.Misc) -> tk.Frame:
+        """Create a subtle 1px hairline shell around elevated journal sections."""
+        palette = self._palette_provider()
+        border = blend_hex(palette["panel"], palette["border"], 0.72)
+        shell = tk.Frame(parent, background=border, bd=0, highlightthickness=0, padx=1, pady=1)
+        self._framed_shells.append(shell)
+        return shell
+
     def _build(self) -> None:
         start = "right" if self._rtl else "left"
         end = "left" if self._rtl else "right"
         anchor = "e" if self._rtl else "w"
-        self.today = TodayStrip(self, self.language, self._open_today)
+        compound = "right" if self._rtl else "left"
+
+        # Zone 1: Quiet Hero Strip (Today's real status & goal gauges).
+        hero_shell = self._framed_card(self)
+        hero_shell.pack(fill="x")
+        self.today = TodayStrip(hero_shell, self.language, self._open_today)
         self.today.pack(fill="x")
+
+        # Zone 2: Controls Bar (Analytics view, range selector, vector actions).
         controls = ttk.Frame(self, style="Panel.TFrame")
-        controls.pack(fill="x", pady=(10, 8))
+        controls.pack(fill="x", pady=(14, 10))
+        selectors: list[ttk.Combobox] = []
         for label, variable, options, width in (
-            ("analytics_view", self.view_var, (self._daily_label, *self._chart_labels.values()), 26),
+            ("analytics_view", self.view_var, (self._daily_label, *self._chart_labels.values()), 25),
             ("calendar_range", self.range_var, ("7", "14", "30", "60", "90", "180", "365"), 7),
         ):
             field = ttk.Frame(controls, style="Panel.TFrame")
-            field.pack(side=start, padx=5)
+            field.pack(side=start, padx=(0, 12) if not self._rtl else (12, 0))
             caption = tr(self.language, label)
             if label == "calendar_range":
                 caption += f" ({tr(self.language, 'days')})"
@@ -122,21 +144,34 @@ class DashboardPanel(ttk.Frame):
                 justify=start,
                 font=("Segoe UI", -12),
             )
-            combo.pack(fill="x", pady=(2, 0))
+            selectors.append(combo)
+            combo.pack(fill="x", pady=(3, 0))
             combo.bind("<<ComboboxSelected>>", lambda _event: self._show_chart())
-        ttk.Button(controls, text=tr(self.language, "export_report_png"), command=self.export_png).pack(
-            side=end, padx=5, anchor="s"
-        )
-        ttk.Button(controls, text=tr(self.language, "refresh_charts"), command=self._show_chart).pack(
-            side=end, padx=3, anchor="s"
-        )
 
-        self.content = ttk.Frame(self, style="Panel.TFrame")
+        self._export_btn = ttk.Button(
+            controls,
+            text=" " + tr(self.language, "export_report_png"),
+            compound=compound,
+            command=self.export_png,
+        )
+        self._export_btn.pack(side=end, padx=(6, 0) if not self._rtl else (0, 6), anchor="s")
+        self._refresh_btn = ttk.Button(
+            controls,
+            text=" " + tr(self.language, "refresh_charts"),
+            compound=compound,
+            command=self._show_chart,
+        )
+        self._refresh_btn.pack(side=end, padx=4, anchor="s")
+
+        # Main Stage: Daily Rhythm Explorer / Full Matplotlib Analytics / Detailed Metrics.
+        stage_shell = self._framed_card(self)
+        stage_shell.pack(fill="both", expand=True)
+        self.content = ttk.Frame(stage_shell, style="Panel.TFrame")
         self.content.pack(fill="both", expand=True)
         self.content.columnconfigure(0, weight=1)
         self.content.rowconfigure(0, weight=1)
         self.day_chart = DayChart(self.content, self.language)
-        # A place-managed image contributes no requested size. A 1×1 frame can
+        # A place-managed image contributes no requested size. A 1x1 frame can
         # remain unmapped after grid_remove on Tk 8.6 until the next resize.
         self.chart_host = ttk.Frame(self.content, style="Panel.TFrame", width=32, height=32)
         self.chart_host.bind("<Configure>", self._schedule_fit)
@@ -145,43 +180,86 @@ class DashboardPanel(ttk.Frame):
         self._resize_id: str | None = None
         self._preview = tk.Label(self.chart_host, borderwidth=0, highlightthickness=0)
         self._preview.place(relwidth=1, relheight=1)
-        self.details = ttk.Frame(self.content, style="Panel.TFrame")
+        self.details = ttk.Frame(self.content, style="Panel.TFrame", padding=8)
         self._build_details()
 
-        summary = ttk.Frame(self, style="Card.TFrame", padding=(10, 9))
-        summary.pack(fill="x", pady=(8, 0))
+        # Zone 3: Range KPI Summary Strip with original metric icons.
+        summary_shell = self._framed_card(self)
+        summary_shell.pack(fill="x", pady=(12, 0))
+        summary = ttk.Frame(summary_shell, style="Card.TFrame", padding=(14, 11))
+        summary.pack(fill="x")
         self.range_metrics = {}
-        for i, (title, key) in enumerate(
-            (
-                ("metric_tracked_days", "tracked"),
-                ("metric_average_steps", "average_steps"),
-                ("metric_average_water", "average_water"),
-                ("metric_both_goals", "combined_goals"),
-            )
-        ):
+        kpi_specs = (
+            ("metric_tracked_days", "tracked", "calendar"),
+            ("metric_average_steps", "average_steps", "steps"),
+            ("metric_average_water", "average_water", "water"),
+            ("metric_both_goals", "combined_goals", "goal"),
+        )
+        headers: list[ttk.Label] = []
+        for i, (title, key, icon_name) in enumerate(kpi_specs):
             col = 4 - i if self._rtl else i
             summary.columnconfigure(col, weight=1, uniform="highlights")
-            ttk.Label(
-                summary, text=tr(self.language, title), style="CardTitle.TLabel", font=("Segoe UI", -12)
-            ).grid(row=0, column=col, sticky=anchor, padx=6)
+            cell = ttk.Frame(summary, style="Card.TFrame")
+            cell.grid(row=0, column=col, sticky="ew", padx=8)
+            header_row = ttk.Frame(cell, style="Card.TFrame")
+            header_row.pack(anchor=anchor)
+            icon_lbl = ttk.Label(header_row, style="CardTitle.TLabel")
+            icon_lbl.pack(side=start, padx=(0, 5) if not self._rtl else (5, 0))
+            self._kpi_icon_labels[icon_name] = icon_lbl
+            heading = ttk.Label(
+                header_row,
+                text=tr(self.language, title),
+                style="CardTitle.TLabel",
+                font=("Segoe UI", -12),
+                justify=start,
+            )
+            heading.pack(side=start)
+            headers.append(heading)
             self.range_metrics[key] = tk.StringVar()
             ttk.Label(
-                summary,
+                cell,
                 textvariable=self.range_metrics[key],
                 style="CardValue.TLabel",
                 font=("Segoe UI", -17, "bold"),
-            ).grid(row=1, column=col, sticky=anchor, padx=6)
-        self.toggle = ttk.Button(summary, text=tr(self.language, "all_metrics"), command=self.toggle_metrics)
-        self.toggle.grid(row=0, column=0 if self._rtl else 4, rowspan=2, padx=4)
+            ).pack(anchor=anchor, pady=(3, 0))
+        self.toggle = ttk.Button(
+            summary,
+            text=tr(self.language, "all_metrics"),
+            compound=compound,
+            command=self.toggle_metrics,
+        )
+        self.toggle.grid(row=0, column=0 if self._rtl else 4, padx=6)
+        self._refresh_chrome_icons()
+
+        # Measure the panel instead of the screen: the Spanish sidebar is wider.
+        # Preserve all commands and use a second line for longer metric labels.
+        compact = False
+
+        def fit_panel(event: tk.Event) -> None:
+            nonlocal compact
+            if compact == (event.width < 840):
+                return
+            compact = event.width < 840
+            self.configure(padding=(7, 6) if compact else (16, 14))
+            controls.pack_configure(pady=(6, 6) if compact else (14, 10))
+            selectors[0].configure(width=17 if compact else 25)
+            for button in (self._export_btn, self._refresh_btn, self.toggle):
+                button.configure(padding=(6, 7) if compact else ())
+            summary.configure(padding=(4, 5) if compact else (14, 11))
+            summary_shell.pack_configure(pady=(6, 0) if compact else (12, 0))
+            for heading in headers:
+                heading.configure(wraplength=78 if compact else 0)
+
+        self.bind("<Configure>", fit_panel, add="+")
 
     def _build_details(self) -> None:
         anchor = "e" if self._rtl else "w"
         side = "right" if self._rtl else "left"
-        info = ttk.Frame(self.details, style="Card.TFrame", padding=12)
-        info.pack(side=side, fill="both", expand=True, padx=4)
+        info = ttk.Frame(self.details, style="Card.TFrame", padding=16)
+        info.pack(side=side, fill="both", expand=True, padx=6, pady=4)
         info.columnconfigure(0 if self._rtl else 1, weight=1)
         ttk.Label(info, text=tr(self.language, "history_title"), style="CardValue.TLabel").grid(
-            row=0, column=0, columnspan=2, sticky=anchor, pady=(0, 5)
+            row=0, column=0, columnspan=2, sticky=anchor, pady=(0, 8)
         )
         specs = (
             ("metric_consistency", "momentum"),
@@ -199,17 +277,17 @@ class DashboardPanel(ttk.Frame):
             info.rowconfigure(row, weight=1)
             ttk.Label(
                 info, text=tr(self.language, title), style="CardTitle.TLabel", font=("Segoe UI", -12)
-            ).grid(row=row, column=int(self._rtl), sticky=anchor)
+            ).grid(row=row, column=int(self._rtl), sticky=anchor, pady=2)
             ttk.Label(
                 info,
                 textvariable=self.metric_vars[key],
                 style="CardValue.TLabel",
                 font=("Segoe UI", -13, "bold"),
-            ).grid(row=row, column=int(not self._rtl), sticky="w" if self._rtl else "e", padx=4)
-        notes = ttk.Frame(self.details, style="Card.TFrame", padding=12)
-        notes.pack(side=side, fill="both", expand=True, padx=4)
+            ).grid(row=row, column=int(not self._rtl), sticky="w" if self._rtl else "e", padx=6, pady=2)
+        notes = ttk.Frame(self.details, style="Card.TFrame", padding=16)
+        notes.pack(side=side, fill="both", expand=True, padx=6, pady=4)
         ttk.Label(notes, text=tr(self.language, "signal_summary"), style="CardValue.TLabel").pack(
-            anchor=anchor
+            anchor=anchor, pady=(0, 6)
         )
         for name, variable in (
             ("step_progress", self.step_goal_var),
@@ -217,15 +295,15 @@ class DashboardPanel(ttk.Frame):
             ("both_progress", self.both_goal_var),
         ):
             line = ttk.Frame(notes, style="Card.TFrame")
-            line.pack(fill="x", pady=2)
+            line.pack(fill="x", pady=4)
             ttk.Label(line, textvariable=variable, style="CardTitle.TLabel", font=("Segoe UI", -12)).pack(
                 side=side
             )
-            meter = ttk.Progressbar(line, maximum=100, length=75)
+            meter = ttk.Progressbar(line, maximum=100, length=80)
             meter.pack(side=side, fill="x", expand=True, padx=10)
             setattr(self, name, meter)
         scroll = ttk.Scrollbar(notes)
-        scroll.pack(side="left" if self._rtl else "right", fill="y", pady=(6, 0))
+        scroll.pack(side="left" if self._rtl else "right", fill="y", pady=(8, 0))
         self.insight_text = tk.Text(
             notes,
             height=1,
@@ -234,16 +312,47 @@ class DashboardPanel(ttk.Frame):
             relief="flat",
             borderwidth=0,
             highlightthickness=1,
-            padx=5,
-            pady=5,
+            padx=10,
+            pady=8,
+            spacing1=2,
+            spacing3=4,
             font=("Segoe UI", -13),
             state="disabled",
             takefocus=1,
             yscrollcommand=scroll.set,
         )
-        self.insight_text.pack(fill="both", expand=True, pady=(6, 0))
+        self.insight_text.pack(fill="both", expand=True, pady=(8, 0))
         scroll.configure(command=self.insight_text.yview)
         self._apply_text_palette()
+
+    def _refresh_chrome_icons(self) -> None:
+        """Apply theme-aware vector icons and hairline colors when widgets are mounted."""
+        if not hasattr(self, "_icons"):
+            return
+        palette = self._palette_provider()
+        self._icon_refs.clear()
+        border = blend_hex(palette["panel"], palette["border"], 0.72)
+        for shell in getattr(self, "_framed_shells", ()):
+            if shell.winfo_exists():
+                shell.configure(background=border)
+        if hasattr(self, "_refresh_btn"):
+            ref_icon = self._icons.get("refresh", palette, 16, state="default")
+            self._icon_refs.append(ref_icon)
+            self._refresh_btn.configure(image=ref_icon)
+        if hasattr(self, "_export_btn"):
+            exp_icon = self._icons.get("export", palette, 16, state="default")
+            self._icon_refs.append(exp_icon)
+            self._export_btn.configure(image=exp_icon)
+        for icon_name, label_widget in getattr(self, "_kpi_icon_labels", {}).items():
+            kpi_icon = self._icons.get(icon_name, palette, 16, state="default")
+            self._icon_refs.append(kpi_icon)
+            label_widget.configure(image=kpi_icon)
+        if hasattr(self, "toggle"):
+            toggle_icon = self._icons.get(
+                "trend" if self._details else "journal", palette, 16, state="default"
+            )
+            self._icon_refs.append(toggle_icon)
+            self.toggle.configure(image=toggle_icon)
 
     def _show_chart(self) -> None:
         self._details = False
@@ -255,7 +364,16 @@ class DashboardPanel(ttk.Frame):
         self._select_content()
 
     def _select_content(self) -> None:
-        self.toggle.configure(text=tr(self.language, "back_chart" if self._details else "all_metrics"))
+        self.toggle.configure(text=" " + tr(self.language, "back_chart" if self._details else "all_metrics"))
+        if hasattr(self, "_icons"):
+            toggle_icon = self._icons.get(
+                "trend" if self._details else "journal",
+                self._palette_provider(),
+                16,
+                state="default",
+            )
+            self._icon_refs.append(toggle_icon)
+            self.toggle.configure(image=toggle_icon)
         selected = self.day_chart if self.view_var.get() == self._daily_label else self.chart_host
         for frame in (self.details, self.day_chart, self.chart_host):
             if frame is (self.details if self._details else selected):
@@ -298,6 +416,7 @@ class DashboardPanel(ttk.Frame):
         self._update_metrics()
         self._update_insights()
         self._apply_text_palette()
+        self._refresh_chrome_icons()
         self.refresh_chart()
 
     def refresh_chart(self) -> None:
@@ -351,12 +470,18 @@ class DashboardPanel(ttk.Frame):
 
     def _cancel_resize(self) -> None:
         if self._resize_id:
-            self.chart_host.after_cancel(self._resize_id)
+            try:
+                self.chart_host.after_cancel(self._resize_id)
+            except tk.TclError:
+                pass
             self._resize_id = None
 
     def destroy(self) -> None:
-        """Release the Tcl timer before a profile or language change removes its host."""
+        """Release Tcl timers and retained icon caches before removal."""
         self._cancel_resize()
+        if hasattr(self, "_icons"):
+            self._icons.clear()
+            self._icon_refs.clear()
         super().destroy()
 
     def _schedule_fit(self, _event: tk.Event) -> None:
@@ -407,7 +532,7 @@ class DashboardPanel(ttk.Frame):
             self._error_callback(tr(self.language, "export_chart_error"), exc)
 
     def apply_theme(self) -> None:
-        """Refresh embedded chart and sidebar colors after a theme change.
+        """Refresh embedded chart, chrome icons, and sidebar colors after a theme change.
 
         Returns:
             None.
@@ -415,7 +540,10 @@ class DashboardPanel(ttk.Frame):
         Example:
             >>> panel.apply_theme()  # doctest: +SKIP
         """
+        if hasattr(self, "_icons"):
+            self._icons.clear()
         self._apply_text_palette()
+        self._refresh_chrome_icons()
         self.refresh_chart()
 
     def selected_preferences(self) -> tuple[int, str]:
@@ -603,11 +731,13 @@ class DashboardPanel(ttk.Frame):
 
     def _apply_text_palette(self) -> None:
         palette = self._palette_provider()
+        surface = blend_hex(palette["panel"], palette["panel_alt"], 0.65)
+        border = blend_hex(palette["panel_alt"], palette["border"], 0.72)
         self.insight_text.configure(
-            background=palette["panel_alt"],
+            background=surface,
             foreground=palette["text"],
             insertbackground=palette["text"],
-            highlightbackground=palette["panel_alt"],
+            highlightbackground=border,
             highlightcolor=palette["accent"],
             selectbackground=palette["accent_alt"],
             selectforeground="#ffffff",

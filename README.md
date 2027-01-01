@@ -34,6 +34,16 @@
 
 ---
 
+## A week on the desktop
+
+The weekly view puts today's progress beside the previous week. Select **Water** to change the chart, or open **Command Center** to compare daily totals with the goal. The desktop journal stores its records in SQLite.
+
+[![A week of sample steps with six logged days and a comparison to the previous week](docs/desktop/2027-01-01/week.png)](docs/desktop/2027-01-01/week.png)
+
+[<img src="docs/desktop/2027-01-01/trends.png" width="49%" alt="Command Center showing step and water trends in a fictional journal">](docs/desktop/2027-01-01/trends.png) [<img src="docs/desktop/2027-01-01/coach.png" width="49%" alt="The coach explains recommendations using a seeded training journal">](docs/desktop/2027-01-01/coach.png)
+
+*Windows source preview with synthetic profiles. The 4.4.0 download and browser sample have their own layouts.*
+
 ## At a glance
 
 | | |

@@ -91,7 +91,9 @@ class RecommendationsPanel(ttk.Frame):
             reduced_motion=self.settings.reduce_motion,
             language=language,
         )
-        self.orbit.pack(side=end_side)
+        # Reserve space for the activity graphic before sizing the translated heading.
+        self.orbit.pack(side=end_side, before=title)
+        title.bind("<Configure>", lambda event: self._wrap_copy(event, inset=8, limit=760), add="+")
 
         body = ttk.Frame(self, style="Panel.TFrame", padding=(18, 2, 18, 18))
         body.grid(row=1, column=0, sticky="nsew")
@@ -180,6 +182,15 @@ class RecommendationsPanel(ttk.Frame):
         self.canvas.configure(background=palette["bg"])
         self._render_cards()
 
+    @staticmethod
+    def _wrap_copy(event: tk.Event[tk.Misc], *, inset: int = 44, limit: int = 940) -> None:
+        # The scroll area only moves vertically. Keep both card margins (18 px each)
+        # and a small font allowance inside the viewport, including the final warning.
+        width = min(limit, max(120, event.width - inset))
+        for child in event.widget.winfo_children():
+            if isinstance(child, ttk.Label):
+                child.configure(wraplength=width)
+
     def _render_cards(self) -> None:
         for child in self.cards.winfo_children():
             child.destroy()
@@ -234,6 +245,8 @@ class RecommendationsPanel(ttk.Frame):
         ttk.Label(
             disclaimer, text=disclaimer_text, style="CardTitle.TLabel", wraplength=940, justify=justify
         ).pack(anchor=anchor)
+        for section in self.cards.winfo_children():
+            section.bind("<Configure>", self._wrap_copy, add="+")
 
     def _refresh_current(self) -> None:
         self.refresh(self.entries, self.settings, self.profile)
