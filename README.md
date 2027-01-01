@@ -80,7 +80,7 @@ the file. The transfer is manual. Keep exported files private.
 <details>
 <summary>Reproduce the transfer check with synthetic records</summary>
 
-Use Node.js 22.13 or newer and Python 3.13. Run from the repository root.
+Use Node.js 22.22.2+ (or 24.15+) and Python 3.13. Run from the repository root.
 
 ~~~bash
 npm ci --prefix web --ignore-scripts
