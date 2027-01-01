@@ -52,7 +52,7 @@ The weekly view puts today's progress beside the previous week. Select **Water**
 | **Try it** | [Browser sample](https://liriothteltanion.github.io/NovaFit/) · [Windows build 4.4.0](https://github.com/LiriothTeltanion/NovaFit/releases/tag/v4.4.0) · [run from source](#-windows-quickstart) |
 | **My part** | Product, Python code, interface in English, Spanish and Hebrew, analytics, backups, tests and releases. |
 | **Built with** | Python, Tkinter and SQLite on desktop. React 19, TypeScript, Dexie and Vite on the web. |
-| **Checks** | 161 Python tests in the Windows and Ubuntu matrix, 43 web tests, and a [workout transfer check](scripts/verify_workout_transfer.py). [Run the browser checks](web/README.md#verification). |
+| **Checks** | 185 Python tests in the Windows and Ubuntu matrix, 49 web tests, and a [workout transfer check](scripts/verify_workout_transfer.py). [Run the browser checks](web/README.md#verification). |
 | **Limits** | The demo resets on reload. The journal keeps records in this browser profile. NovaFit gives no medical advice. |
 
 ## 🌄 Browser journal · 0.3.0

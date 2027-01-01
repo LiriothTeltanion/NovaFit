@@ -56,6 +56,14 @@ select {cursor:pointer;}
   .nav:hover .charm, .weather__open:hover .charm, .quick button:hover .charm {transform:translateY(-2px) rotate(-8deg);}
   .button:not(:disabled):hover,.quick button:hover {transform:translateY(-2px);box-shadow:var(--depth);}
 }
+/* Static alternative: with reduced motion, hover keeps its colour and shadow
+   feedback but nothing lifts, tilts or slides. The RTL landscape mirror below
+   is layout, not motion, so it stays. */
+@media (prefers-reduced-motion:reduce) {
+  .button, .weather__open, .icon-button, .nav, .quick button, .charm {transition:none;}
+  .nav:hover .charm, .weather__open:hover .charm, .quick button:hover .charm,
+  .button:not(:disabled):hover, .quick button:hover {transform:none;}
+}
 
 .weather__open, .vista__scene {
   display:flex;align-items:center;gap:7px;min-block-size:44px; cursor:pointer;

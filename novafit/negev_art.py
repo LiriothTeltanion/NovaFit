@@ -2,6 +2,9 @@
 
 An imagined illustration, not a photograph or mapped route. It uses only Pillow
 and standard-library math; no remote assets or personal activity information.
+The artwork is a still image by design, so it is also the static alternative
+shown when a surface honours reduced-motion preferences; the earlier coastal
+scene remains available through ``novafit.horizon.coastal_horizon``.
 """
 
 from __future__ import annotations
@@ -10,16 +13,46 @@ import math
 from itertools import pairwise
 from random import Random
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
+
+# Master canvas the scene is composed on; other sizes are cover-fitted from it.
+MASTER_WIDTH, MASTER_HEIGHT = 1800, 1080
+# Keep the sun, city lights and track vanishing point in frame when a narrower
+# aspect ratio crops the master instead of stretching it.
+_FOCAL_POINT = (0.66, 0.5)
 
 
 def _mix(a: tuple[int, ...], b: tuple[int, ...], t: float) -> tuple[int, ...]:
     return tuple(round(x + (y - x) * t) for x, y in zip(a, b))
 
 
-def negev_panorama(width: int = 1800, height: int = 1080) -> Image.Image:
-    """Render dusk, distant city lights, layered desert rock, and illuminated track."""
-    w, h = 1800, 1080
+def _fit_cover(image: Image.Image, width: int, height: int) -> Image.Image:
+    """Return ``image`` at exactly ``width`` x ``height`` without distortion.
+
+    The master is scaled to cover the target and cropped around the focal
+    point, so circles stay circular at square, portrait and banner ratios.
+    """
+    if image.size == (width, height):
+        return image
+    return ImageOps.fit(image, (width, height), Image.Resampling.LANCZOS, centering=_FOCAL_POINT)
+
+
+def negev_panorama(width: int = MASTER_WIDTH, height: int = MASTER_HEIGHT) -> Image.Image:
+    """Render dusk, distant city lights, layered desert rock, and illuminated track.
+
+    ``width`` and ``height`` are honoured exactly. Ratios other than the
+    master's 5:3 are cover-cropped around the sun and track, never stretched.
+    """
+    if (
+        not isinstance(width, int)
+        or not isinstance(height, int)
+        or isinstance(width, bool)
+        or isinstance(height, bool)
+        or width <= 0
+        or height <= 0
+    ):
+        raise ValueError("panorama width and height must be positive integers")
+    w, h = MASTER_WIDTH, MASTER_HEIGHT
     rng = Random(3142027)
     image = Image.new("RGB", (w, h))
     draw = ImageDraw.Draw(image)
@@ -47,6 +80,24 @@ def negev_panorama(width: int = 1800, height: int = 1080) -> Image.Image:
         a = rng.randint(25, 140)
         r = rng.choice((1, 1, 1, 2))
         draw.ellipse((x, y, x + r, y + r), fill=(190, 230, 255, a))
+    # A faint galactic band arcs over the reading side; denser, dimmer stars
+    # gather along it so the empty upper-left sky still has depth at rest.
+    for i in range(520):
+        t = rng.random()
+        x = 60 + t * 1250 + rng.gauss(0, 46)
+        y = 265 - t * 215 + rng.gauss(0, 26)
+        if 0 <= x < w and 4 <= y < 320:
+            a = rng.randint(22, 96)
+            draw.point((x, y), fill=(176, 216, 255, a))
+    # A handful of brighter stars carry a small cross sparkle, drawn once in
+    # the still image rather than twinkling, so reduced motion loses nothing.
+    for x, y, arm in ((212, 84, 7), (486, 52, 5), (733, 128, 6), (1018, 66, 5), (1512, 96, 6), (1688, 168, 5)):
+        draw.line((x - arm, y, x + arm, y), fill=(205, 238, 255, 120), width=1)
+        draw.line((x, y - arm, x, y + arm), fill=(205, 238, 255, 120), width=1)
+        draw.ellipse((x - 2, y - 2, x + 2, y + 2), fill=(230, 248, 255, 235))
+    # Distant birds cross the last light as simple chevrons; no species claim.
+    for x, y, span in ((392, 318, 13), (448, 296, 10), (512, 330, 8), (1180, 268, 9), (1236, 248, 7)):
+        draw.line((x - span, y, x, y - span // 3, x + span, y), fill=(16, 28, 52, 190), width=2)
     # wispy, broken cloud ribbons illuminated by the last sunlight.
     cloud = Image.new("RGBA", (w, h))
     cd = ImageDraw.Draw(cloud)
@@ -61,6 +112,18 @@ def negev_panorama(width: int = 1800, height: int = 1080) -> Image.Image:
     draw = ImageDraw.Draw(image, "RGBA")
     # warm disk fading into atmospheric haze; no landmark claim.
     draw.ellipse((1304, 390, 1404, 490), fill=(255, 224, 176, 242))
+    # Gentle limb shading and a few soft mottles keep the disk from reading as
+    # a flat sticker while staying an imagined sun, not an observed surface.
+    for inset, alpha in ((6, 26), (14, 20), (24, 14)):
+        draw.arc(
+            (1304 + inset, 390 + inset, 1404 - inset, 490 - inset),
+            start=96,
+            end=252,
+            fill=(214, 138, 116, alpha + 16),
+            width=3,
+        )
+    for x, y, r in ((1338, 424, 9), (1372, 452, 6), (1349, 466, 5), (1386, 418, 4)):
+        draw.ellipse((x - r, y - r // 2, x + r, y + r // 2), fill=(238, 183, 138, 72))
     for y in range(451, 500, 5):
         draw.line((1295, y, 1413, y), fill=(205, 143, 145, 40), width=2)
 
@@ -79,11 +142,22 @@ def negev_panorama(width: int = 1800, height: int = 1080) -> Image.Image:
             )
             points.append((x, int(y)))
         draw.polygon(points + [(w, h), (0, h)], fill=color)
-        draw.line(points, fill=(*_mix(color, (183, 146, 157), 0.16), 200), width=2)
+        # Last-light rim along each crest, warmer on the farther ridges.
+        rim = _mix(color, (255, 183, 150), 0.34 if base < 600 else 0.18)
+        draw.line(points, fill=(*rim, 215), width=2)
+        draw.line([(x, y + 3) for x, y in points], fill=(*rim, 52), width=3)
         return points
 
     ridge(500, 96, 188, (80, 84, 126), 1.3)
     ridge(534, 102, 167, (58, 69, 108), 3.6)
+    # Peach haze settles between the far ridges and the city silhouette.
+    haze = Image.new("RGBA", (w, h))
+    hz = ImageDraw.Draw(haze)
+    for top, alpha in ((522, 34), (548, 46), (574, 30)):
+        hz.rectangle((0, top, w, top + 26), fill=(252, 176, 148, alpha))
+    haze = haze.filter(ImageFilter.GaussianBlur(14))
+    image.paste(haze, (0, 0), haze.getchannel("A"))
+    draw = ImageDraw.Draw(image, "RGBA")
     ridge(570, 112, 240, (39, 57, 91), 5.2)
     # Distant Be'er Sheva-inspired city silhouette (fictional arrangement).
     for x in range(960, 1630, 12):
@@ -123,6 +197,15 @@ def negev_panorama(width: int = 1800, height: int = 1080) -> Image.Image:
         lane = rng.uniform(-0.98, 0.98)
         x, y = ground(t, lane)
         draw.point((x, y), fill=(220, 130, 147, rng.randrange(8, 85)))
+    # A soft dusk sheen runs down the middle lanes toward the vanishing point,
+    # like low sun catching a damp track surface; purely decorative light.
+    sheen = Image.new("RGBA", (w, h))
+    sd = ImageDraw.Draw(sheen)
+    sd.polygon(poly(-0.34, 0.30), fill=(255, 196, 168, 20))
+    sd.polygon(poly(-0.10, 0.08), fill=(190, 240, 255, 16))
+    sheen = sheen.filter(ImageFilter.GaussianBlur(16))
+    image.paste(sheen, (0, 0), sheen.getchannel("A"))
+    draw = ImageDraw.Draw(image, "RGBA")
 
     light = Image.new("RGBA", (w, h))
     ld = ImageDraw.Draw(light)
@@ -163,11 +246,37 @@ def negev_panorama(width: int = 1800, height: int = 1080) -> Image.Image:
                 (x, y, x + d * 6 * scale, y - rng.randrange(4, 19) * scale), fill=(10, 28, 37, 180), width=2
             )
 
+    # Foreground boulders and rosette plants anchor the lower-left corner so
+    # the eye travels from near desert, across the track, to the city lights.
+    for cx, cy, rx, ry in ((96, 1064, 150, 58), (268, 1078, 118, 44), (430, 1068, 84, 34), (24, 1018, 86, 40)):
+        draw.ellipse((cx - rx, cy - ry, cx + rx, cy + ry), fill=(7, 17, 32, 255))
+        draw.arc((cx - rx, cy - ry, cx + rx, cy + ry), start=196, end=338, fill=(96, 140, 168, 150), width=2)
+    for cx, cy, scale in ((168, 1006, 1.0), (356, 1024, 0.72), (64, 946, 0.58), (512, 1046, 0.5)):
+        for angle in range(-78, 79, 13):
+            rad = math.radians(angle - 90)
+            length = (54 - abs(angle) * 0.32) * scale
+            tip = (cx + math.cos(rad) * length, cy + math.sin(rad) * length)
+            draw.line((cx, cy, *tip), fill=(9, 30, 40, 255), width=max(2, round(5 * scale)))
+            draw.line((cx, cy, *tip), fill=(64, 150, 148, 120), width=1)
+    # Scattered pale stones catch the track lights on the near ground.
+    for _ in range(90):
+        x, y = rng.randrange(8, 760), rng.randrange(880, h - 6)
+        if x > ground((y - 582) / (h - 582), -1.18)[0]:
+            continue
+        r = rng.choice((1, 2, 2, 3))
+        draw.ellipse((x, y, x + r, y + r), fill=(150, 190, 208, rng.randrange(40, 130)))
+
     strip = Image.new("L", (w, 1))
     strip.putdata([round(212 * max(0, 1 - (x / 1250) ** 1.45)) for x in range(w)])
     image.paste((8, 19, 43), (0, 0), strip.resize((w, h)))
-    noise = Image.effect_noise((w, h), 12).convert("RGB")
-    image = Image.blend(image, noise, 0.025)
+    # Seeded film grain: Image.effect_noise has no seed and would make every
+    # render differ, breaking the deterministic-artwork promise.
+    grain = Image.frombytes("L", (w, h), rng.randbytes(w * h)).convert("RGB")
+    image = Image.blend(image, grain, 0.025)
+    # A whisper of corner vignette focuses the track without hiding detail.
+    vignette = Image.radial_gradient("L").resize((w, h))
+    vignette = vignette.point([max(0, round((value - 196) * 0.85)) for value in range(256)])
+    image.paste((4, 10, 24), (0, 0), vignette)
     # Discreet geometrical KC-star-LT engraving, independent of system fonts.
     pen = ImageDraw.Draw(image, "RGBA")
     x, y = 1680, 1036
@@ -194,4 +303,4 @@ def negev_panorama(width: int = 1800, height: int = 1080) -> Image.Image:
     pen.line((x + 48, y - 15, x + 48, y, x + 58, y), fill=(190, 227, 242, 180), width=2)
     pen.line((x + 63, y - 15, x + 77, y - 15), fill=(190, 227, 242, 180), width=2)
     pen.line((x + 70, y - 15, x + 70, y), fill=(190, 227, 242, 180), width=2)
-    return image.resize((width, height), Image.Resampling.LANCZOS) if (width, height) != (w, h) else image
+    return _fit_cover(image, width, height)
