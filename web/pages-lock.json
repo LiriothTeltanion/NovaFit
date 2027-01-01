@@ -1,12 +1,12 @@
 {
   "files": {
-    "assets/index-DjanJKNe.js": "4add46a4b44a6d059567356fc9755ef94120fbf43507545246d119d59d2127b1",
     "assets/index-hmuSWx5Q.css": "821280470d5805df238db032e9b8a5f390db4553a3bda40664c882ca76c7d6ae",
-    "index.html": "2e862cdddf7196494f5f85951727b77ad04690579b6f053551ea4cf67b874176",
+    "assets/index-inqlUpqn.js": "28598f9855361329cad7bf91e64d33c0f0ed18f33480a5650ee98505ad42c8c2",
+    "index.html": "a9233e12e1302b1fd22067ae4a0c13eabfd1a68e8cfab091756459a78ba8d5ee",
     "manifest.webmanifest": "acc211da6e85cd95f9e814c0826730072ba3ebca4f4a8943634d74eecb1a1123",
     "novafit-icon-192.png": "a9ba9adf8d78bea9faff911e691a8f09a7e9776c2626126ceeb3dc85827fd7cf",
     "novafit-icon-512.png": "d22f4df8ddd7d0448e28c0d8dd48dd63f6271645423e1bd0505432987d4faa3f",
-    "sw.js": "235dcba62568907383025e156bbeb5c84c185d4b7d00df45c76fd275179140a8"
+    "sw.js": "c2c2b9801e34026a7c5bf3b75d8b0d65b020997cddc3502b641d66ee5433856e"
   },
-  "source": "ca126c4c591df0435ce7e7e77016a43bef14967c00344d6eba776a236b44cc3d"
+  "source": "36f3a5e5b8489d279100612e0be66cf17c5d6406629dcc0e5657b321cf93dfc2"
 }

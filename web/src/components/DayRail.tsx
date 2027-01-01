@@ -35,7 +35,7 @@ export function DayRail({ entries, sessions, today, language }: Props) {
     <div className="dayrail-strip">
       {dates.map((d,i) => <button key={d} type="button" aria-label={text(d)}
         aria-pressed={i === index} onClick={() => select(i)}>
-        <span>{d.slice(-2)}</span>
+        <span>{Number(d.slice(-2))}</span>
         <i data-on={logs.has(d)} /><i data-on={minutes.has(d)} />
       </button>)}
     </div>
