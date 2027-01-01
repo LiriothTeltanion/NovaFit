@@ -2,6 +2,47 @@
 
 All notable NovaFit changes are documented here.
 
+## Negev training studio · 2027-01-01 · Unreleased
+
+Merged in [#39](https://github.com/LiriothTeltanion/NovaFit/pull/39) (`27e1438`). Desktop stays at
+4.4.0 and the browser journal at 0.3.0 until a release is tagged; journal schemas and export formats
+are unchanged.
+
+### Added
+
+- A procedural, deterministic Negev panorama drawn locally with Pillow (fixed seed, no network
+  assets, no personal activity data) across the nine desktop rooms and eight web views. The previous
+  coastal scene is retained as the `coastal_horizon()` fallback.
+- Desktop chapter strip and stage rail, an F2 studio lens for the nine rooms, and Alt+1..9 room
+  shortcuts, with locally drawn sports icons.
+- Responsive training controls with editable duration presets, paired trend comparison, quick draft
+  entry and reuse, and coach/motivation medals.
+- Hebrew RTL mirroring of the landscape, localized visible and accessible duration labels, and day
+  numbers aligned with spoken dates in the seven-day rail.
+
+### Fixed
+
+- `negev_panorama(width, height)` honours its dimensions exactly and cover-crops around the
+  sun/track focal point instead of stretching; invalid sizes raise `ValueError`. The film grain is
+  seeded, so renders are reproducible byte for byte.
+- Web hover under `prefers-reduced-motion` keeps colour and shadow feedback with no transform or
+  transition; the RTL landscape mirror is layout, not motion, and stays.
+
+### Changed
+
+- Web dependencies updated to the latest releases (React 19.3.1, Vite 8.4.6, Vitest 5.1.2,
+  TypeScript 7.1.2, jsdom 31.3.0, `@testing-library/jest-dom` 8.0.0, lucide-react 1.98.0) and the
+  staged bundle regenerated. jsdom 31 raises the Node floor to 22.22.2+ (or 24.15+); jest-dom 8
+  requires Vitest 5.
+- The KC ✦ LT signature in the English, Spanish and Hebrew guides is served from this repository
+  (`assets/readme/`) instead of a pinned hotlink, and the asset manifest now counts 72 assets.
+
+### Verified
+
+- 185 Python tests and 49 web tests, plus the Chromium browser journey in English, Spanish and
+  Hebrew at 320/390/768/1440 px with axe checks and an offline reload.
+- Not done: POCO C71 on-device install and Windows installer signing.
+
 ## 4.4.0 · Windows release and desktop Training Log · 2026-12-30
 
 First packaged Windows build since 4.2.0. It includes the source view of 21 December below and the Training Log.

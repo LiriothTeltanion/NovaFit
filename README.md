@@ -80,7 +80,7 @@ the file. The transfer is manual. Keep exported files private.
 <details>
 <summary>Reproduce the transfer check with synthetic records</summary>
 
-Use Node.js 22.13 or newer and Python 3.13. Run from the repository root.
+Use Node.js 22.22.2+ (or 24.15+) and Python 3.13. Run from the repository root.
 
 ~~~bash
 npm ci --prefix web --ignore-scripts
@@ -895,7 +895,7 @@ MIT License. See [LICENSE](LICENSE).
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/LiriothTeltanion/LiriothTeltanion/bf431e9359c02235126bd863726f793f1b528e57/assets/brand/kc-lt-signature-v3b-on-dark.svg">
-    <img src="https://raw.githubusercontent.com/LiriothTeltanion/LiriothTeltanion/bf431e9359c02235126bd863726f793f1b528e57/assets/brand/kc-lt-signature-v3b-on-light.svg" width="160" alt="Kevin Cusnir / Lirioth Teltanion signature">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/kc-lt-signature-v3b-on-dark.svg">
+    <img src="./assets/readme/kc-lt-signature-v3b-on-light.svg" width="160" alt="Kevin Cusnir / Lirioth Teltanion signature">
   </picture>
 </div>

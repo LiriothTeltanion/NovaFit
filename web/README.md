@@ -51,7 +51,7 @@ An import keeps existing dates, takes the first row for a repeated input date an
 
 ## Verification
 
-Use Node.js 22.13 or newer and Python 3.10–3.14. Run the following from `web/` with the rest of the repository available.
+Use Node.js 22.22.2+ (or 24.15+) and Python 3.10–3.14. Run the following from `web/` with the rest of the repository available.
 
 ```bash
 npm ci
