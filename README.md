@@ -167,8 +167,7 @@ permissions. See [PAGES_AND_RELEASES.md](docs/PAGES_AND_RELEASES.md).
 
 ## ✅ What changed after the reported checker failure
 
-<details>
-<summary>How the audit treats a user database</summary>
+**How the audit treats a user database**
 
 The application tests, smoke checks and profile generation had all passed. The final package audit failed only because it found `NovaFit/data/novafit.db` — a legitimate runtime database created by actual use of the program.
 
@@ -182,8 +181,6 @@ The public showcase and the Windows app have different roles.
 <img src="./assets/distribution-safety-animated.svg" width="100%" alt="Animated diagram showing workspace-safe verification and clean distribution staging" />
 
 This is protected by automated regression tests. The checker no longer asks users to delete their own data to prove that the source package is safe.
-
-</details>
 
 ---
 
@@ -366,8 +363,7 @@ python -m novafit.cli --export-workouts-csv data\training.csv
 
 ## 🧠 Sport & Data Coach
 
-<details>
-<summary>Recommendation families and boundaries</summary>
+**Recommendation families and boundaries**
 
 The recommendation engine uses only the active user’s stored records, configured goals and profile preferences.
 
@@ -394,14 +390,11 @@ Every recommendation includes:
 
 The engine does **not** infer disease, injury, nutrition needs, training zones or medical risk.
 
-</details>
-
 ---
 
 ## ✨ Motivation and Recovery Center
 
-<details>
-<summary>Tools in this workspace</summary>
+**Tools in this workspace**
 
 The Motivation Center uses deterministic local data rather than artificial personality claims.
 
@@ -430,14 +423,11 @@ The routine score is documented and descriptive:
 
 It is not a medical score.
 
-</details>
-
 ---
 
 ## ⌨️ Expanded CLI
 
-<details>
-<summary>Commands and examples</summary>
+**Commands and examples**
 
 The CLI is automation-friendly, colored when supported and readable when ANSI color is disabled.
 
@@ -521,8 +511,6 @@ python -m novafit.cli --weather "Be'er Sheva"
 python -m novafit.cli --export-json data/backup.json
 python -m novafit.cli --export-csv data/backup.csv
 ```
-
-</details>
 
 ---
 
@@ -621,8 +609,7 @@ flowchart LR
 
 ## 🗄️ Multi-user data model
 
-<details>
-<summary>Tables and migration</summary>
+**Tables and migration**
 
 ```sql
 CREATE TABLE profiles (
@@ -668,8 +655,6 @@ A historical `logs` table without `user_id` is migrated by:
 6. dropping the temporary legacy table only after successful copy.
 
 See [docs/DATA_MODEL.md](docs/DATA_MODEL.md) and [docs/MULTI_PROFILE.md](docs/MULTI_PROFILE.md).
-
-</details>
 
 ---
 
@@ -734,8 +719,7 @@ Passing the implemented suite is not a claim of complete line or branch coverage
 
 ## 📦 Distribution safety
 
-<details>
-<summary>Release staging and audit</summary>
+**Release staging and audit**
 
 The integrated checker may run inside an active user workspace. It must therefore preserve `data/novafit.db`.
 
@@ -761,14 +745,11 @@ python tools/package_audit.py --strict-distribution
 
 This directly fixes the contradiction that produced the previous final audit failure.
 
-</details>
-
 ---
 
 ## 📁 Project structure
 
-<details>
-<summary>Folder tree</summary>
+**Folder tree**
 
 ```text
 NovaFit/
@@ -810,14 +791,11 @@ NovaFit/
 └── *.bat
 ```
 
-</details>
-
 ---
 
 ## 📚 Documentation map
 
-<details>
-<summary>All project documents</summary>
+**All project documents**
 
 | Document | Purpose |
 |---|---|
@@ -836,8 +814,6 @@ NovaFit/
 | [CHANGELOG.md](docs/CHANGELOG.md) | Release history |
 | [RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) | Local, privacy and automated release gates |
 
-</details>
-
 ---
 
 ## What I learned
@@ -852,8 +828,7 @@ NovaFit/
 
 ### Completed in 4.2
 
-<details>
-<summary>Completed items</summary>
+**Completed items**
 
 - [x] Multi-user profile isolation
 - [x] EN/ES/HE language selector
@@ -875,8 +850,6 @@ NovaFit/
 - [x] Exact Pages privacy/link audit after green `main` quality
 - [x] Generated project facts consumed by Pages and the GitHub profile
 - [x] One-click standalone Windows release path
-
-</details>
 
 ### Reasonable future work
 
@@ -907,8 +880,7 @@ MIT License. See [LICENSE](LICENSE).
 
 **Build steadily. Read the data honestly. Protect recovery. Keep ownership of the system.** 💙
 
-<details>
-<summary>Earlier desktop design · 4.2</summary>
+**Earlier desktop design · 4.2**
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="./assets/novafit-ultimate-gui.png" />
@@ -916,8 +888,6 @@ MIT License. See [LICENSE](LICENSE).
 </picture>
 
 **NovaFit Ultimate 4.2 · Wellness Intelligence Studio · 2026-07-16**
-
-</details>
 
 </div>
 
