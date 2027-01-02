@@ -36,6 +36,11 @@
 
 ## A week on the desktop
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/negev/steps-still.svg" />
+  <img src="docs/negev/steps.svg" width="100%" alt="צעדים · tze’adim · steps. Seven daily markers light a running trail across the Negev." />
+</picture>
+
 The weekly view puts today's progress beside the previous week. Select **Water** to change the chart, or open **Command Center** to compare daily totals with the goal. The desktop journal stores its records in SQLite.
 
 [![A week of sample steps with six logged days and a comparison to the previous week](docs/desktop/2027-01-01/week.png)](docs/desktop/2027-01-01/week.png)
@@ -56,6 +61,11 @@ The weekly view puts today's progress beside the previous week. Select **Water**
 | **Limits** | The demo resets on reload. The journal keeps records in this browser profile. NovaFit gives no medical advice. |
 
 ## 🌄 Browser journal · 0.3.0
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/negev/water-still.svg" />
+  <img src="docs/negev/water.svg" width="100%" alt="מים · mayim · water. A drop touches a desert pool and sends ripples across the surface." />
+</picture>
 
 [![Browser journal with a mountain lake at sunrise, seven selectable days and sample step and water totals](web/docs/dashboard-en.png)](https://liriothteltanion.github.io/NovaFit/app/?demo=1)
 
@@ -334,6 +344,11 @@ Available calendar ranges:
 ---
 
 ## 🏋️ Training Log
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/negev/training-still.svg" />
+  <img src="docs/negev/training.svg" width="100%" alt="אימון · imun · training. A stopwatch measures an interval over the track at dusk." />
+</picture>
 
 The Training Log adds what a fitness app was missing: the sessions themselves. Each local profile keeps its own
 log of walks, runs, rides, strength, mobility, swimming and sport sessions.
