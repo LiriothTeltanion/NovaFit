@@ -267,5 +267,5 @@ export function Landscape({ day, sky }: { day: string; sky: Sky }) {
     const ctx = canvas.current?.getContext('2d');
     if (ctx) illustrate(ctx, sky, day);
   }, [day, sky]);
-  return <canvas ref={canvas} width={1500} height={500} aria-hidden="true" className="landscape" />;
+  return <canvas key={sky} ref={canvas} width={1500} height={500} aria-hidden="true" className="landscape" />;
 }

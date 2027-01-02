@@ -74,6 +74,31 @@ async function verifyLayout(page, key) {
     issues.push([key, size, nodes]);
   }
 }
+// A click may auto-scroll a covered button into view. Check the untouched first fold first.
+async function verifyMobileScenery(page, lang, width) {
+  // Wait for React to move the day rail out of the fixed navigation after a resize.
+  await page.locator('main .dayrail').waitFor();
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  const scene = page.locator('.vista__scene');
+  const hasClearTarget = await scene.evaluate((button) => {
+    const bounds = button.getBoundingClientRect();
+    const dial = document.querySelector('.field-station')?.getBoundingClientRect();
+    const scenery = document.querySelector('.landscape')?.getBoundingClientRect();
+    if (!dial || !scenery || dial.top < scenery.bottom || bounds.height < 44) return false;
+    const x = bounds.left + bounds.width / 2;
+    for (const y of [bounds.top + 4, bounds.bottom - 4]) {
+      if (!button.contains(document.elementFromPoint(x, y))) return false;
+    }
+    return true;
+  });
+  assert.ok(hasClearTarget, 'Scenery behind metrics or navigation: ' + lang + ' ' + width);
+  for (const key of ['web_lagoon', 'web_starlight', 'web_sunrise']) {
+    await scene.click();
+    assert.equal((await scene.innerText()).trim(), i18n[lang][key]);
+    assert.equal(await page.evaluate(() => window.scrollY), 0, 'Scenery should not require scrolling');
+  }
+}
+
 async function checkAxe(page, key) {
   // Isolated browser QA with a local accessibility checker; no third-party network.
   await page.evaluate(axe.source);
@@ -158,6 +183,7 @@ async function run(browser, url) {
       for (const width of [320, 390, 768, 1440]) {
         await setSize(width);
         await verifyLayout(page, [lang, id, width]);
+        if (id === 'dashboard' && width <= 390) await verifyMobileScenery(page, lang, width);
         if (width === 390 && id === 'dashboard' && lang === 'en')
           await capture(page, 'dashboard-' + lang + '-mobile');
         if (
@@ -274,6 +300,15 @@ async function exerciseDashboard(browser, url) {
   for (const key of ['web_lagoon', 'web_starlight', 'web_sunrise']) {
     await scene.click();
     assert.equal((await scene.innerText()).trim(), i18n.en[key]);
+    const sky = page.locator('.landscape');
+    assert.equal(await sky.evaluate(el => getComputedStyle(el).animationName), 'none');
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    try {
+      await sky.evaluate(el => el.getBoundingClientRect());
+      assert.equal(await sky.evaluate(el => getComputedStyle(el).animationName), 'negev-light');
+    } finally {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+    }
   }
   await checkAxe(page, 'mobile dashboard');
   const open = page.locator('.weather__open');
