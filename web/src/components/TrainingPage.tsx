@@ -1,3 +1,4 @@
+import { DurationInstrument } from './FieldInstruments';
 import { ReuseSession } from './QuickLog';
 import { Ridge } from './Ridge';
 import { detailText } from './coreDetails';
@@ -85,6 +86,7 @@ export function TrainingPage({ language, sessions, today, onAdd, onDelete }: Pro
             {t('workout_minutes')}
             <input inputMode="numeric" value={form.durationMin} onChange={field('durationMin')} required />
           </label>
+          <DurationInstrument value={form.durationMin} language={language} />
           <div className="duration-bank" role="group" aria-label={t('workout_minutes') + ' · 10–60'}>
             {[10, 20, 30, 45, 60].map(minutes => (
               <button key={minutes} type="button"

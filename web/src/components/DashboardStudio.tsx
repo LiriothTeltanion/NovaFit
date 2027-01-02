@@ -1,3 +1,4 @@
+import { FieldDial } from './FieldInstruments';
 import { Charm } from './Charm';
 import type { DailyPoint, Goals } from '../domain/analytics';
 import { tr, type Language } from '../i18n';
@@ -24,12 +25,7 @@ export function Station({ point, goals, language }: { point: DailyPoint; goals: 
       {readings.map(r => {
         const percentage = r.goal > 0 ? Math.max(0,Math.min(100,Math.round(100*r.amount/r.goal))) : 0;
         return <div className="field-station__dial" key={r.icon}>
-          <svg viewBox="0 0 80 80" aria-hidden="true">
-            <circle cx="40" cy="40" r="36" className="field-station__ticks" />
-            <circle cx="40" cy="40" r="31" className="field-station__track" />
-            {point.tracked && <circle cx="40" cy="40" r="31" pathLength="100" className="field-station__arc"
-                strokeDasharray={percentage+' 100'} transform="rotate(-90 40 40)" />}
-          </svg>
+          <FieldDial kind={r.icon} tracked={point.tracked} percentage={percentage} />
           <span className="field-station__symbol"><Charm name={r.icon} /></span>
           <span className="field-station__name">{r.title}</span>
           <strong><bdi>{point.tracked ? nf.format(r.amount) : '—'}</bdi></strong>
