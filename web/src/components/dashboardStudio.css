@@ -36,3 +36,79 @@
  .nf-dashboard .field-station {padding:12px;}
 }
 @media print{.nf-dashboard .vista{display:block;padding:16px;min-block-size:0}.nf-dashboard .field-station{margin-block:12px;inline-size:100%;background:#fff;color:#111}.field-station__caption,.field-station__signature,.field-station__dial small{color:#333}}
+
+/* NovaFit · keep the scenery picker in view above the mobile navigation.
+   The field station retains its data, semantics and normal document flow.
+   The desktop footprint, keyboard order and print styles are unchanged. */
+@media screen and (max-width: 900px) {
+  .nf-dashboard .vista {
+    grid-template-rows: auto clamp(148px, 40vw, 215px) auto;
+    gap: 0;
+    padding: 0;
+  }
+  .nf-dashboard .vista__copy {
+    grid-area: 1 / 1;
+    inline-size: auto;
+    margin: 16px 15px 12px;
+  }
+  .nf-dashboard .landscape {
+    position: relative;
+    grid-area: 2 / 1;
+    inset: auto;
+    block-size: 100%;
+    object-position: 78% center;
+    z-index: 0;
+  }
+  .nf-dashboard .vista__scene {
+    position: relative;
+    grid-area: 2 / 1;
+    place-self: end start;
+    inset: auto;
+    z-index: 1;
+    max-inline-size: calc(100% - 20px);
+    margin: 10px;
+    color: #fff;
+    background-color: #07182fee;
+  }
+  .nf-dashboard .field-station {
+    grid-area: 3 / 1;
+    inline-size: calc(100% - 24px);
+    max-inline-size: none;
+    margin: 8px 12px;
+  }
+  .nf-dashboard .field-station__dial > svg {
+    inline-size: min(100%, 60px);
+  }
+  .nf-dashboard .field-station__readings { margin-block: 8px; }
+}
+@media screen and (min-width: 360px) and (max-width: 900px) {
+  .nf-dashboard .field-station__dial {
+    grid-template-columns: minmax(0, 60px) minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    gap: 0 3px;
+    min-inline-size: 0;
+  }
+  .nf-dashboard .field-station__dial > svg,
+  .nf-dashboard .field-station__symbol { grid-area: 1 / 1 / 3 / 2; }
+  .nf-dashboard .field-station__name { grid-area: 1 / 2; align-self: end; }
+  .nf-dashboard .field-station__dial strong { grid-area: 2 / 2; align-self: start; }
+  .nf-dashboard .field-station__dial small { grid-area: 3 / 1 / auto / -1; }
+  .nf-dashboard .field-station__dial strong,
+  .nf-dashboard .field-station__dial small {
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+  }
+  .nf-dashboard .field-station__symbol .charm { inline-size: 30px; block-size: 30px; }
+}
+
+/* One pass of desert light when the sky changes. No layout animation or render loop. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .nf-dashboard .landscape {
+    animation: negev-light 4.8s ease-in-out both;
+  }
+}
+@keyframes negev-light {
+  0% { filter: brightness(.84) saturate(.9); object-position: 66% 39%; }
+  42% { filter: brightness(1.12) saturate(1.2); }
+  100% { filter: none; }
+}
