@@ -37,9 +37,15 @@
 ## A week on the desktop
 
 <picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/negev/steps-material-ii-still.svg">
+  <img src="docs/negev/steps-material-ii.svg" width="100%" alt="צעדים · tze’adim · steps. Textured running shoes and a fitness watch over the Negev running trail.">
+</picture>
+<br><sub>Material Studio II · 2027-01-02 · original artwork retained below</sub><br>
+<picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/negev/steps-still.svg" />
   <img src="docs/negev/steps.svg" width="100%" alt="צעדים · tze’adim · steps. Seven daily markers light a running trail across the Negev." />
 </picture>
+<br><sub>Edition I · 2027-01-02 · visible historical artwork</sub>
 
 The weekly view puts today's progress beside the previous week. Select **Water** to change the chart, or open **Command Center** to compare daily totals with the goal. The desktop journal stores its records in SQLite.
 
@@ -63,9 +69,15 @@ The weekly view puts today's progress beside the previous week. Select **Water**
 ## 🌄 Browser journal · 0.3.0
 
 <picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/negev/water-material-ii-still.svg">
+  <img src="docs/negev/water-material-ii.svg" width="100%" alt="מים · mayim · water. Glass bottle, translucent water level, drinking glass and hydration dial in the Negev.">
+</picture>
+<br><sub>Material Studio II · 2027-01-02 · original artwork retained below</sub><br>
+<picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/negev/water-still.svg" />
   <img src="docs/negev/water.svg" width="100%" alt="מים · mayim · water. A drop touches a desert pool and sends ripples across the surface." />
 </picture>
+<br><sub>Edition I · 2027-01-02 · visible historical artwork</sub>
 
 [![Browser journal with a mountain lake at sunrise, seven selectable days and sample step and water totals](web/docs/dashboard-en.png)](https://liriothteltanion.github.io/NovaFit/app/?demo=1)
 
@@ -346,9 +358,15 @@ Available calendar ranges:
 ## 🏋️ Training Log
 
 <picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/negev/training-material-ii-still.svg">
+  <img src="docs/negev/training-material-ii.svg" width="100%" alt="אימון · imun · training. Brushed metal stopwatch and dumbbells at dusk in the Negev.">
+</picture>
+<br><sub>Material Studio II · 2027-01-02 · original artwork retained below</sub><br>
+<picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/negev/training-still.svg" />
   <img src="docs/negev/training.svg" width="100%" alt="אימון · imun · training. A stopwatch measures an interval over the track at dusk." />
 </picture>
+<br><sub>Edition I · 2027-01-02 · visible historical artwork</sub>
 
 The Training Log adds what a fitness app was missing: the sessions themselves. Each local profile keeps its own
 log of walks, runs, rides, strength, mobility, swimming and sport sessions.
