@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 240" width="1000" height="240">
+<title>training · imun</title><desc>A stopwatch measures an interval over the track at dusk.</desc>
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#091532"/><stop offset=".57" stop-color="#fa788c"/><stop offset="1" stop-color="#173550"/></linearGradient>
+<linearGradient id="veil"><stop stop-color="#06262e"/><stop offset=".34" stop-color="#091f32"/><stop offset=".66" stop-color="#06142b" stop-opacity="0"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#fffbd5"/><stop offset=".3" stop-color="#fa788c"/><stop offset="1" stop-color="#fa788c" stop-opacity="0"/></radialGradient>
+<clipPath id="edge"><rect width="1000" height="240" rx="23"/></clipPath>
+</defs>
+<style>@media(prefers-reduced-motion:no-preference){
+.stars{animation:glow 3.4s ease-in-out infinite alternate}.run{animation:run 3s linear infinite}
+.wave{animation:glow 1.8s ease-in-out infinite alternate}.drop{animation:fall 3.6s ease-in-out infinite}
+.hand{transform-origin:800px 125px;animation:turn 12s linear infinite}}
+@keyframes glow{from{opacity:.18}to{opacity:1}}@keyframes run{to{stroke-dashoffset:112}}
+@keyframes fall{50%{transform:translateY(15px)}}@keyframes turn{to{transform:rotate(360deg)}}</style>
+<g clip-path="url(#edge)"><rect width="1000" height="240" fill="url(#sky)"/>
+<g class="stars"><circle cx="0" cy="9" r="1.0" fill="white" opacity="0.15"/><circle cx="157" cy="62" r="1.45" fill="white" opacity="0.27"/><circle cx="314" cy="12" r="1.9" fill="white" opacity="0.39"/><circle cx="471" cy="65" r="1.0" fill="white" opacity="0.51"/><circle cx="628" cy="15" r="1.45" fill="white" opacity="0.15"/><circle cx="785" cy="68" r="1.9" fill="white" opacity="0.27"/><circle cx="942" cy="18" r="1.0" fill="white" opacity="0.39"/><circle cx="105" cy="71" r="1.45" fill="white" opacity="0.51"/><circle cx="262" cy="21" r="1.9" fill="white" opacity="0.15"/><circle cx="419" cy="74" r="1.0" fill="white" opacity="0.27"/><circle cx="576" cy="24" r="1.45" fill="white" opacity="0.39"/><circle cx="733" cy="77" r="1.9" fill="white" opacity="0.51"/><circle cx="890" cy="27" r="1.0" fill="white" opacity="0.15"/><circle cx="53" cy="80" r="1.45" fill="white" opacity="0.27"/><circle cx="210" cy="30" r="1.9" fill="white" opacity="0.39"/><circle cx="367" cy="83" r="1.0" fill="white" opacity="0.51"/><circle cx="524" cy="33" r="1.45" fill="white" opacity="0.15"/><circle cx="681" cy="86" r="1.9" fill="white" opacity="0.27"/><circle cx="838" cy="36" r="1.0" fill="white" opacity="0.39"/><circle cx="1" cy="89" r="1.45" fill="white" opacity="0.51"/><circle cx="158" cy="39" r="1.9" fill="white" opacity="0.15"/><circle cx="315" cy="92" r="1.0" fill="white" opacity="0.27"/><circle cx="472" cy="42" r="1.45" fill="white" opacity="0.39"/><circle cx="629" cy="95" r="1.9" fill="white" opacity="0.51"/><circle cx="786" cy="45" r="1.0" fill="white" opacity="0.15"/><circle cx="943" cy="98" r="1.45" fill="white" opacity="0.27"/><circle cx="106" cy="48" r="1.9" fill="white" opacity="0.39"/><circle cx="263" cy="101" r="1.0" fill="white" opacity="0.51"/><circle cx="420" cy="51" r="1.45" fill="white" opacity="0.15"/><circle cx="577" cy="104" r="1.9" fill="white" opacity="0.27"/><circle cx="734" cy="54" r="1.0" fill="white" opacity="0.39"/><circle cx="891" cy="107" r="1.45" fill="white" opacity="0.51"/><circle cx="54" cy="57" r="1.9" fill="white" opacity="0.15"/><circle cx="211" cy="110" r="1.0" fill="white" opacity="0.27"/><circle cx="368" cy="60" r="1.45" fill="white" opacity="0.39"/><circle cx="525" cy="10" r="1.9" fill="white" opacity="0.51"/><circle cx="682" cy="63" r="1.0" fill="white" opacity="0.15"/></g>
+<circle cx="560" cy="112" r="108" fill="url(#halo)"/><circle cx="560" cy="112" r="36" fill="#fff0bf"/>
+<path fill="#504160" d="M300 136L492 88 530 91 565 126 620 101 676 130 709 120 782 142 840 102 876 106 919 58 980 62 1000 23V240H300Z"/>
+<path fill="#202b50" d="M290 95L487 113 544 141 596 129 706 161 829 125 855 134 945 88 1000 102V240H290Z"/>
+<path fill="#0b1b34" d="M300 131Q528 141 638 171T1000 132V240H300Z"/>
+<path stroke="#ffcd91" stroke-width="10" d="M780 19h40M800 19v18M863 59l15-15"/><circle cx="800" cy="125" r="88" fill="#081c34" stroke="#ffcd91" stroke-width="5"/><circle cx="800" cy="125" r="73" fill="none" stroke="#ffe4cc" stroke-width="10" stroke-dasharray="2.2 5.445"/><path class="hand" stroke="#fa788c" stroke-width="6" stroke-linecap="round" d="M800 125l35-49"/><circle cx="800" cy="125" r="9" fill="#ffcd91"/><rect width="1000" height="240" fill="url(#veil)"/>
+<g font-family="Segoe UI,Arial,sans-serif" font-weight="700">
+<text x="44" y="44" fill="#ffcd91" font-size="19" letter-spacing="4">NOVA FIT  /  03</text>
+<text x="42" y="139" fill="#f1ffff" font-size="92">אימון</text>
+<text x="44" y="202" font-size="34" fill="#ffcd91">imun<tspan fill="#deefff">  ·  training</tspan></text></g>
+<rect x="1" y="1" width="998" height="238" rx="23" fill="none" stroke="#ffcd91" stroke-opacity=".45" stroke-width="2"/></g></svg>
