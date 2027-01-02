@@ -1,0 +1,43 @@
+/* Instrument surfaces are decorative and never intercept the form or dashboard controls. */
+.field-instrument { overflow: visible; filter: drop-shadow(0 3px 4px #04111b88); }
+.nf-dashboard .field-station__dial .field-station__symbol {
+  display:grid; place-items:center; inline-size:24px; block-size:24px;
+  align-self:center; justify-self:center; transform:translate(31px,32px);
+  border-radius:999px; border:1px solid #628c9d; background:#092233; box-shadow:0 1px 4px #031423a8;
+  pointer-events:none;
+}
+.nf-dashboard .field-station__dial .field-station__symbol .charm {
+  inline-size:21px; block-size:21px;
+}
+.duration-instrument {
+  background:linear-gradient(125deg,#152e42,#0b202d 50%,#142f38);
+  border:1px solid #5f8b91; border-radius:14px; padding:6px 12px;
+  box-shadow:0 3px 8px #0614232b,inset 0 1px #ddfffb26;
+  color:#effffe; display:grid;grid-template-columns:minmax(0,88px) minmax(0,1fr);
+  align-items:center;gap:12px; min-inline-size:0;
+}
+.duration-instrument svg {inline-size:100%;block-size:auto;filter:drop-shadow(0 3px 2px #020b14a8)}
+.duration-instrument__readout {min-inline-size:0; display:grid; gap:5px; font-variant-numeric:tabular-nums;}
+.duration-instrument__readout span {font-size:.76rem; font-weight:700; color:#dbf4ec; overflow-wrap:anywhere}
+.duration-instrument__readout strong {font-size:clamp(1.2rem,2vw,1.8rem); font-family:monospace; line-height:1.1; color:#b2ffd8; text-align:start; overflow-wrap:anywhere}
+.duration-instrument__readout small {font-size:.66rem;font-weight:600;color:#daebe6}
+.duration-instrument__ruler {block-size:8px;border-radius:3px;overflow:hidden;border:1px solid #729c95;background:repeating-linear-gradient(90deg,#244b50 0 8px,#426d72 8px 9px);}
+.duration-instrument__ruler i {display:block;block-size:100%;background:linear-gradient(90deg,#519e80,#a2ffe3);}
+@media screen and (max-width:900px) {
+  .nf-dashboard .field-station__dial .field-station__symbol {inline-size:16px;block-size:16px;transform:translate(20px,20px);}
+  .nf-dashboard .field-station__dial .field-station__symbol .charm {inline-size:14px;block-size:14px;}
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .field-instrument--steps.field-instrument--recorded .field-instrument__runner { animation:field-track-stride 2.7s ease-in-out infinite; transform-box:fill-box; transform-origin:center;}
+  .field-instrument__surface {animation:field-current 3.6s ease-in-out infinite;}
+  .field-instrument__bubbles {animation:field-bubbles 3.8s linear infinite;}
+  .field-instrument__arc,.duration-instrument__arc {transition:stroke-dasharray .45s ease;}
+  .duration-instrument__ruler i {transition:inline-size .3s ease;}
+}
+@keyframes field-track-stride {0%,100%{transform:translate(-1px,0) rotate(-1deg);}50%{transform:translate(2px,-2px) rotate(2deg);}}
+@keyframes field-current {0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+@keyframes field-bubbles {0%{transform:translateY(7px);opacity:0}30%{opacity:.58}100%{transform:translateY(-12px);opacity:0}}
+@media print {
+ .duration-instrument {background:#fff;color:#111;box-shadow:none;}
+ .duration-instrument__readout span,.duration-instrument__readout strong,.duration-instrument__readout small {color:#111;}
+}
